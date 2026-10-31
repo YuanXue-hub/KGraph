@@ -162,6 +162,20 @@ KGraph/
 
 本地开发用前两份（localhost），Docker 部署用后两份（host.docker.internal 或外部 IP），互不干扰。
 
+## 测试
+
+```bash
+# Java 单元测试（纯函数，不需要 MySQL / Neo4j / Redis）
+./mvnw -Dtest=ResultUtilsTest test
+
+# Python 单元测试（不需要 LLM / Neo4j）
+cd pybackend
+python3 -m unittest test.test_splitter test.test_extraction_validator \
+  test.test_evaluation_intrinsic test.test_extraction_json -v
+```
+
+> `pybackend/test/test_rt_filter.py`、`test_semantica_eel.py` 是需要 Neo4j 或外部 Semantica 包的集成脚本，不纳入单元测试。
+
 ## License
 
-MIT
+MIT（见 [LICENSE](LICENSE)）
