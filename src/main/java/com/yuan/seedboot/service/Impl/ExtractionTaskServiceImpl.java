@@ -45,6 +45,12 @@ public class ExtractionTaskServiceImpl extends ServiceImpl<ExtractionTaskMapper,
     private GraphRelationTypeService graphRelationTypeService;
 
     @Resource
+    private GraphOntologyService graphOntologyService;
+
+    @Resource
+    private GraphModelService graphModelService;
+
+    @Resource
     private PythonServiceClient pythonServiceClient;
 
     @Override
@@ -56,12 +62,13 @@ public class ExtractionTaskServiceImpl extends ServiceImpl<ExtractionTaskMapper,
         // 1. 获取语料文本
         String text = resolveInputText(request);
 
-        // 2. 组装 ontology（优先使用自定义实体/关系类型，否则查模型本体）
+        // 2. 组装 ontology
+        //    优先级：自定义类型 > 请求指定 ontologyId > 模型默认 ontologyId > 模型旧表实体/关系类型
         Map<String, Object> ontology;
         if (CollUtil.isNotEmpty(request.getCustomEntityTypes()) || CollUtil.isNotEmpty(request.getCustomRelationTypes())) {
             ontology = buildCustomOntology(request.getCustomEntityTypes(), request.getCustomRelationTypes());
         } else {
-            ontology = buildOntology(request.getModelId());
+            ontology = resolveOntology(request.getOntologyId(), request.getModelId());
         }
 
         // 3. 创建任务记录（初始状态：进行中）
@@ -264,6 +271,41 @@ public class ExtractionTaskServiceImpl extends ServiceImpl<ExtractionTaskMapper,
     }
 
     /**
+     * 解析抽取所用本体。
+     * 优先级：请求指定 ontologyId > 模型默认 ontologyId > 模型旧表实体/关系类型。
+     * 若本体表中实体/关系类型为空，则回退到模型旧表（graph_entity_type/graph_relation_type）。
+     */
+    private Map<String, Object> resolveOntology(Long requestOntologyId, Long modelId) {
+        // 1. 确定本体 ID：请求指定优先，否则取模型默认
+        Long ontologyId = requestOntologyId;
+        if (ontologyId == null) {
+            try {
+                GraphModel model = graphModelService.getById(modelId);
+                if (model != null && model.getOntologyId() != null) {
+                    ontologyId = model.getOntologyId();
+                }
+            } catch (Exception e) {
+                log.warn("获取模型默认 ontologyId 失败, modelId={}", modelId, e);
+            }
+        }
+
+        // 2. 从本体表构建
+        if (ontologyId != null) {
+            Map<String, Object> ontology = graphOntologyService.buildOntologyJson(ontologyId);
+            List<?> ents = (List<?>) ontology.get("entities");
+            List<?> rels = (List<?>) ontology.get("relations");
+            if (CollUtil.isNotEmpty(ents) || CollUtil.isNotEmpty(rels)) {
+                return ontology;
+            }
+            // 本体为空，回退旧表
+            log.info("本体 {} 实体/关系类型为空，回退到模型旧表配置", ontologyId);
+        }
+
+        // 3. 回退：模型旧表
+        return buildOntology(modelId);
+    }
+
+    /**
      * 组装本体 JSON
      * {entities:[{name, properties:[{name,type,...]}], relations:[{name, source, target, properties:[...]}]}
      */
@@ -394,6 +436,17 @@ public class ExtractionTaskServiceImpl extends ServiceImpl<ExtractionTaskMapper,
         ThrowUtils.throwIf(id == null || id <= 0, ErrorCode.PARAMS_ERROR);
         ExtractionTask task = this.getById(id);
         ThrowUtils.throwIf(ObjUtil.isNull(task), ErrorCode.NOT_FOUND_ERROR, "抽取任务不存在");
+        // 若任务关联了语料且未存储原文，自动回填语料内容，便于前端直接展示原文标注
+        if (task.getCorpusId() != null && StrUtil.isBlank(task.getInputText())) {
+            try {
+                Corpus corpus = corpusService.getById(task.getCorpusId());
+                if (corpus != null) {
+                    task.setInputText(corpus.getContent());
+                }
+            } catch (Exception e) {
+                log.warn("回填抽取任务原文失败, taskId={}, corpusId={}", id, task.getCorpusId(), e);
+            }
+        }
         return task;
     }
 }

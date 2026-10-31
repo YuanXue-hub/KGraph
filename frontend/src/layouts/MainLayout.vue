@@ -54,6 +54,11 @@
           </el-menu-item>
         </el-sub-menu>
 
+        <el-menu-item index="/ontology">
+          <el-icon><Connection /></el-icon>
+          <span>本体管理</span>
+        </el-menu-item>
+
         <el-menu-item index="/corpus">
           <el-icon><Document /></el-icon>
           <span>语料管理</span>

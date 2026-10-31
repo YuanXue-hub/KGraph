@@ -115,17 +115,19 @@
           <!-- 底部时间轴：点击时间节点查看该时刻的图谱快照 -->
           <div class="time-axis" v-if="timeAxis.length">
             <div class="time-axis-track">
-              <div class="time-axis-line"></div>
-              <div
-                v-for="t in timeAxis"
-                :key="t"
-                class="time-axis-node"
-                :class="{ active: snapshotTime === t }"
-                @click="onTimePointClick(t)"
-                :title="`时间快照：${t}`"
-              >
-                <div class="time-axis-dot"></div>
-                <div class="time-axis-label">{{ t }}</div>
+              <div class="time-axis-inner">
+                <div class="time-axis-line"></div>
+                <div
+                  v-for="t in timeAxis"
+                  :key="t"
+                  class="time-axis-node"
+                  :class="{ active: snapshotTime === t }"
+                  @click="onTimePointClick(t)"
+                  :title="`时间快照：${t}`"
+                >
+                  <div class="time-axis-dot"></div>
+                  <div class="time-axis-label">{{ t }}</div>
+                </div>
               </div>
             </div>
           </div>
@@ -301,7 +303,7 @@ import { onBeforeUnmount, onMounted, ref, computed, nextTick, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Search, Refresh, FullScreen, Coin, Connection, Close, Clock } from '@element-plus/icons-vue'
 import * as echarts from 'echarts'
-import { projectApi, modelApi, exploreApi } from '@/api'
+import { projectApi, modelApi, exploreApi, ontologyApi } from '@/api'
 import { G6Adapter } from '@/utils/graph/G6Adapter'
 import { FG3DAdapter } from '@/utils/graph/FG3DAdapter'
 import type { GraphAdapter, GraphEdge, GraphKind, GraphNode } from '@/utils/graph/types'
@@ -398,6 +400,10 @@ let pieChart: any = null
 let resizeObserver: ResizeObserver | null = null
 const nodeSet = new Map<string, GraphNode>()
 const edgeSet = new Map<string, GraphEdge>()
+
+// 本体实体类型颜色/图标映射（全局，覆盖所有本体）
+const typeColorMap = new Map<string, string>()
+const typeIconMap = new Map<string, string>()
 
 const modelGrouped = computed(() => {
   const map: Record<string, ModelInfo[]> = {}
@@ -567,9 +573,55 @@ function transformEdge(e: any, key?: string): GraphEdge {
 const TYPE_COLORS = ['#409eff', '#67c23a', '#e6a23c', '#f56c6c', '#909399', '#9c27b0', '#00bcd4', '#ff9800', '#795548', '#607d8b']
 function getColorByType(type?: string) {
   if (!type) return '#409eff'
+  // 优先使用本体配置的颜色
+  const ontologyColor = typeColorMap.get(type)
+  if (ontologyColor) return ontologyColor
   let hash = 0
   for (let i = 0; i < type.length; i++) hash = type.charCodeAt(i) + ((hash << 5) - hash)
   return TYPE_COLORS[Math.abs(hash) % TYPE_COLORS.length]
+}
+
+/**
+ * 加载所有本体的实体类型配置，构建 type -> color/icon 全局映射。
+ * 图谱探索时节点颜色/图标优先使用本体配置，保证与本体管理一致。
+ */
+async function loadOntologyTypeConfig() {
+  try {
+    const res: any = await ontologyApi.list()
+    const ontologies = res.data || []
+    for (const ont of ontologies) {
+      try {
+        const etRes: any = await ontologyApi.entityTypes(ont.id)
+        const ets = etRes.data || []
+        for (const et of ets) {
+          if (et.entityName) {
+            if (et.color) typeColorMap.set(et.entityName, et.color)
+            if (et.icon) typeIconMap.set(et.entityName, et.icon)
+          }
+        }
+      } catch {
+        // 单个本体加载失败不影响其他
+      }
+    }
+    // 刷新已有节点颜色
+    refreshNodeColors()
+  } catch {
+    // 忽略
+  }
+}
+
+function refreshNodeColors() {
+  let changed = false
+  nodeSet.forEach((n) => {
+    const type = n.dataType || n.group
+    const color = getColorByType(type)
+    if (n.color !== color) {
+      n.color = color
+      n.style = { ...n.style, fill: color }
+      changed = true
+    }
+  })
+  if (changed) refreshGraph()
 }
 
 function ensureAdapter() {
@@ -965,6 +1017,7 @@ watch([selectedItem, detailMode], () => {
 
 onMounted(async () => {
   await loadProjectsAndModels()
+  loadOntologyTypeConfig()
   window.addEventListener('resize', handleResize)
   // 监听画布容器尺寸变化：时间线/详情面板收起、窗口缩放时自动同步 G6 画布尺寸，
   // 避免 CSS width 过渡结束后留下空白区域
@@ -1497,19 +1550,25 @@ onBeforeUnmount(() => {
 
 .time-axis-track {
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 0;
-  padding: 18px 4px 4px;
   overflow-x: auto;
   overflow-y: hidden;
   min-height: 52px;
 }
 
+.time-axis-inner {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0;
+  padding: 18px 4px 4px;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
 .time-axis-line {
   position: absolute;
-  left: 8px;
-  right: 8px;
+  left: 0;
+  right: 0;
   top: 24px;
   height: 2px;
   background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));

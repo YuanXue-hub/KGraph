@@ -44,6 +44,11 @@ public class ExtractionRequest implements Serializable {
     private List<String> customRelationTypes;
 
     /**
+     * 本体 ID（可选，优先于模型默认 ontologyId；为空时取模型绑定的默认本体）
+     */
+    private Long ontologyId;
+
+    /**
      * 抽取 LLM 模型 id（可选，llm_model 表 id，空则用 Python 服务默认配置）
      */
     private Long llmModelId;

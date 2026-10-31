@@ -21,6 +21,9 @@ public class GraphModel {
     @TableField("modelDescription")
     private String modelDescription;
 
+    @TableField("ontologyId")
+    private Long ontologyId;
+
     @TableField("version")
     private Integer version;
 

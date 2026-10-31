@@ -22,5 +22,10 @@ public class GraphModelUpdateRequest implements Serializable {
      */
     private String modelDescription;
 
+    /**
+     * 默认本体 ID（可选）
+     */
+    private Long ontologyId;
+
     private static final long serialVersionUID = 1L;
 }

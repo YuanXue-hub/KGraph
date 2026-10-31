@@ -9,18 +9,21 @@
             history-title="抽取历史记录"
           >
             <template #config>
-              <el-tabs v-model="activeConfigTab" class="config-tabs">
-                <el-tab-pane label="抽取配置" name="extract">
-                  <el-form label-width="100px" class="ext-form">
-                    <el-form-item label="所属项目">
-                      <el-select v-model="projectId" placeholder="选择项目" filterable style="width: 100%" @change="onProjectChange">
-                        <el-option v-for="p in projects" :key="p.id" :label="p.projectName" :value="p.id" />
-                      </el-select>
-                    </el-form-item>
+              <el-form label-width="100px" class="ext-form">
+                <el-form-item label="图谱模型">
+                  <el-select v-model="modelId" placeholder="选择图谱模型" filterable style="width: 100%" @change="onModelChange">
+                    <el-option v-for="m in models" :key="m.id" :label="m.modelName" :value="m.id" />
+                  </el-select>
+                </el-form-item>
 
-                    <el-form-item label="图谱模型">
-                      <el-select v-model="modelId" placeholder="请先选择项目" filterable style="width: 100%" @change="onModelChange">
-                        <el-option v-for="m in models" :key="m.id" :label="m.modelName" :value="m.id" />
+                    <el-form-item label="知识本体">
+                      <el-select v-model="ontologyId" placeholder="选择本体（不选则使用默认自定义实体关系）" filterable clearable style="width: 100%" @change="onOntologyChange">
+                        <el-option v-for="o in ontologyList" :key="o.id" :label="o.name" :value="o.id">
+                          <span style="display: inline-flex; justify-content: space-between; width: 100%; gap: 8px;">
+                            <span>{{ o.name }}</span>
+                            <el-tag v-if="o.domain" size="small" type="info">{{ o.domain }}</el-tag>
+                          </span>
+                        </el-option>
                       </el-select>
                     </el-form-item>
 
@@ -68,79 +71,6 @@
                       </el-button>
                     </el-form-item>
                   </el-form>
-                </el-tab-pane>
-
-                <el-tab-pane label="实体关系配置" name="ontology">
-                  <div class="ontology-config">
-                    <div class="ontology-section">
-                      <h4 class="ontology-title">实体类型</h4>
-                      <p class="ontology-sub">从模型加载: {{ modelEntityTypes.length }} 个 | 自定义: {{ customEntityTypes.length }} 个</p>
-                      <div class="tag-list">
-                        <el-tag
-                          v-for="t in modelEntityTypes"
-                          :key="'m-' + t"
-                          closable
-                          type="info"
-                          size="large"
-                          @close="removeModelEntity(t)"
-                          class="ontology-tag"
-                        >{{ t }}</el-tag>
-                        <el-tag
-                          v-for="(t, i) in customEntityTypes"
-                          :key="'c-' + i"
-                          closable
-                          type="primary"
-                          size="large"
-                          @close="customEntityTypes.splice(i, 1)"
-                          class="ontology-tag"
-                        >{{ t }}</el-tag>
-                      </div>
-                      <div class="tag-input-row">
-                        <el-input v-model="newEntityType" placeholder="输入实体类型名称" @keyup.enter="addEntityType" />
-                        <el-button type="primary" @click="addEntityType">添加</el-button>
-                      </div>
-                    </div>
-
-                    <el-divider />
-
-                    <div class="ontology-section">
-                      <h4 class="ontology-title">关系类型</h4>
-                      <p class="ontology-sub">从模型加载: {{ modelRelationTypes.length }} 个 | 自定义: {{ customRelationTypes.length }} 个</p>
-                      <div class="tag-list">
-                        <el-tag
-                          v-for="t in modelRelationTypes"
-                          :key="'m-' + t"
-                          closable
-                          type="info"
-                          size="large"
-                          @close="removeModelRelation(t)"
-                          class="ontology-tag"
-                        >{{ t }}</el-tag>
-                        <el-tag
-                          v-for="(t, i) in customRelationTypes"
-                          :key="'c-' + i"
-                          closable
-                          type="success"
-                          size="large"
-                          @close="customRelationTypes.splice(i, 1)"
-                          class="ontology-tag"
-                        >{{ t }}</el-tag>
-                      </div>
-                      <div class="tag-input-row">
-                        <el-input v-model="newRelationType" placeholder="输入关系类型名称" @keyup.enter="addRelationType" />
-                        <el-button type="success" @click="addRelationType">添加</el-button>
-                      </div>
-                    </div>
-
-                    <el-divider />
-
-                    <div class="ontology-actions">
-                      <el-button @click="clearOntologyConfig">清空配置</el-button>
-                      <el-button type="primary" @click="activeConfigTab = 'extract'">返回抽取</el-button>
-                    </div>
-                  </div>
-                </el-tab-pane>
-              </el-tabs>
             </template>
 
             <template #result-extra>
@@ -155,12 +85,14 @@
               <el-empty v-if="!result" description="点击「开始抽取」查看结果" />
 
               <div v-else class="ext-result">
-                <div v-if="highlightedText" class="ext-highlight-box">
-                  <h4 class="ext-section-title">原文标注</h4>
-                  <div class="ext-highlight-text" v-html="highlightedText"></div>
-                </div>
+                <el-tabs class="ext-result-tabs">
+                  <el-tab-pane label="原文标注">
+                    <div v-if="highlightedText" class="ext-highlight-box">
+                      <div class="ext-highlight-text" v-html="highlightedText"></div>
+                    </div>
+                    <el-empty v-else description="无原文标注" :image-size="80" />
+                  </el-tab-pane>
 
-                <el-tabs class="mt-12">
                   <el-tab-pane :label="`实体列表 (${entities.length})`">
                     <el-table :data="pagedEntities" border>
                       <el-table-column type="index" width="60" align="center" :index="(i: number) => (entityPage - 1) * ENTITY_PAGE_SIZE + i + 1" />
@@ -232,6 +164,12 @@
                   </template>
                 </el-table-column>
                 <el-table-column prop="modelId" label="模型ID" min-width="110" align="center" />
+                <el-table-column label="语料" min-width="120" align="center">
+                  <template #default="{ row }">
+                    <span v-if="row.corpusId">{{ corpusTitleMap[row.corpusId] || '#' + row.corpusId }}</span>
+                    <span v-else style="color: #c0c4cc;">手动输入</span>
+                  </template>
+                </el-table-column>
                 <el-table-column prop="duration" label="耗时(ms)" min-width="90" align="center" />
                 <el-table-column prop="status" label="状态" min-width="70" align="center">
                   <template #default="{ row }">
@@ -625,7 +563,7 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Refresh } from '@element-plus/icons-vue'
 import * as echarts from 'echarts'
-import { projectApi, modelApi, corpusApi, extractionApi, entityTypeApi, relationTypeApi } from '@/api'
+import { projectApi, modelApi, corpusApi, extractionApi, ontologyApi } from '@/api'
 import { exportExtractionTask } from '@/utils/export'
 import ExtractionLayout from '@/components/ExtractionLayout.vue'
 
@@ -651,7 +589,12 @@ interface ExtractResult {
 const projects = ref<Project[]>([])
 const models = ref<ModelInfo[]>([])
 const corpusList = ref<Corpus[]>([])
-const projectId = ref<number | undefined>()
+
+const corpusTitleMap = computed(() => {
+  const m: Record<string, string> = {}
+  for (const c of corpusList.value) m[String(c.id)] = c.title || ''
+  return m
+})
 const modelId = ref<number | undefined>()
 const corpusId = ref<number | undefined>()
 const corpusMode = ref<'corpus' | 'manual'>('manual')
@@ -692,13 +635,8 @@ watch(extractLlmModelId, (v) => {
 })
 
 // 实体关系配置
-const activeConfigTab = ref('extract')
-const modelEntityTypes = ref<string[]>([])
-const modelRelationTypes = ref<string[]>([])
-const customEntityTypes = ref<string[]>([])
-const customRelationTypes = ref<string[]>([])
-const newEntityType = ref('')
-const newRelationType = ref('')
+const ontologyList = ref<any[]>([])
+const ontologyId = ref<number | undefined>()
 
 const history = ref<any[]>([])
 const historyLoading = ref(false)
@@ -774,9 +712,16 @@ function extractRecords(res: any): any[] {
 async function loadProjects() {
   const res = await projectApi.list({ pageNum: 1, pageSize: 100 })
   projects.value = extractRecords(res).slice().reverse()
-  if (projects.value.length > 0 && !projectId.value) {
-    projectId.value = projects.value[0].id
-    await onProjectChange()
+}
+
+async function loadModels() {
+  models.value = []
+  modelId.value = undefined
+  const mRes = await modelApi.list()
+  models.value = extractRecords(mRes)
+  if (models.value.length > 0) {
+    modelId.value = models.value[0].id
+    await onModelChange()
   }
 }
 
@@ -794,28 +739,6 @@ function projectNameById(pid: any): string {
   if (!pid) return ''
   const p = projects.value.find((x) => x.id === pid || String(x.id) === String(pid))
   return p?.projectName || ''
-}
-
-async function onProjectChange() {
-  models.value = []
-  corpusList.value = []
-  modelId.value = undefined
-  corpusId.value = undefined
-  inputText.value = ''
-  if (!projectId.value) {
-    await loadCorpusList()
-    return
-  }
-  const [mRes] = await Promise.all([
-    modelApi.list(projectId.value),
-    loadCorpusList(),
-  ])
-  models.value = extractRecords(mRes)
-  // 自动选择第一个模型并加载本体
-  if (models.value.length > 0) {
-    modelId.value = models.value[0].id
-    await onModelChange()
-  }
 }
 
 async function loadCorpusContent(id: number | undefined) {
@@ -843,68 +766,27 @@ async function onCorpusModeChange(mode: 'corpus' | 'manual') {
 }
 
 async function onModelChange() {
-  modelEntityTypes.value = []
-  modelRelationTypes.value = []
-  customEntityTypes.value = []
-  customRelationTypes.value = []
+  ontologyId.value = undefined
   if (!modelId.value) return
+  // 选择模型后自动加载该模型的默认本体
+  const model = models.value.find(m => m.id === modelId.value)
+  const defaultOntologyId = (model as any)?.ontologyId
+  if (defaultOntologyId) {
+    ontologyId.value = defaultOntologyId
+  }
+}
+
+function onOntologyChange() {
+  // 切换本体时无需额外处理，抽取时直接传 ontologyId
+}
+
+async function loadOntologyList() {
   try {
-    const [eRes, rRes] = await Promise.all([
-      entityTypeApi.list(modelId.value),
-      relationTypeApi.list(modelId.value)
-    ])
-    modelEntityTypes.value = (eRes.data || []).map((e: any) => e.entityName).filter(Boolean)
-    modelRelationTypes.value = (rRes.data || []).map((r: any) => r.relationName).filter(Boolean)
+    const res: any = await ontologyApi.list()
+    ontologyList.value = res.data || []
   } catch {
-    // 加载失败忽略
+    ontologyList.value = []
   }
-}
-
-function addEntityType() {
-  const name = newEntityType.value.trim()
-  if (!name) return
-  if (modelEntityTypes.value.includes(name) || customEntityTypes.value.includes(name)) {
-    ElMessage.warning('该实体类型已存在')
-    return
-  }
-  customEntityTypes.value.push(name)
-  newEntityType.value = ''
-}
-
-function addRelationType() {
-  const name = newRelationType.value.trim()
-  if (!name) return
-  if (modelRelationTypes.value.includes(name) || customRelationTypes.value.includes(name)) {
-    ElMessage.warning('该关系类型已存在')
-    return
-  }
-  customRelationTypes.value.push(name)
-  newRelationType.value = ''
-}
-
-function removeModelEntity(name: string) {
-  modelEntityTypes.value = modelEntityTypes.value.filter(t => t !== name)
-}
-
-function removeModelRelation(name: string) {
-  modelRelationTypes.value = modelRelationTypes.value.filter(t => t !== name)
-}
-
-function clearOntologyConfig() {
-  customEntityTypes.value = []
-  customRelationTypes.value = []
-  newEntityType.value = ''
-  newRelationType.value = ''
-}
-
-function getEffectiveEntityTypes(): string[] | undefined {
-  const all = [...modelEntityTypes.value, ...customEntityTypes.value]
-  return all.length > 0 ? all : undefined
-}
-
-function getEffectiveRelationTypes(): string[] | undefined {
-  const all = [...modelRelationTypes.value, ...customRelationTypes.value]
-  return all.length > 0 ? all : undefined
 }
 
 function parseResult(data: any): ExtractResult | null {
@@ -934,14 +816,15 @@ async function handleExtract() {
   extracting.value = true
   stepActive.value = 2
   try {
+    // 选择了本体则用本体，否则不传 ontologyId，后端使用默认自定义实体关系
+    const model = models.value.find(m => m.id === modelId.value)
     const res = await extractionApi.llm({
-      projectId: projectId.value,
+      projectId: (model as any)?.projectId,
       modelId: modelId.value,
       corpusId: corpusMode.value === 'corpus' ? corpusId.value : undefined,
       inputText: corpusMode.value === 'manual' ? inputText.value : undefined,
       mode: 'zero_shot',
-      customEntityTypes: getEffectiveEntityTypes(),
-      customRelationTypes: getEffectiveRelationTypes(),
+      ontologyId: ontologyId.value,
       llmModelId: extractLlmModelId.value
     })
     result.value = parseResult(res.data)
@@ -974,7 +857,16 @@ async function loadHistory() {
 
 async function viewHistory(row: any) {
   const res = await extractionApi.get(row.id)
-  result.value = parseResult(res.data)
+  const data = res.data as any
+  result.value = parseResult(data)
+  // 自动关联抽取时使用的语料，便于原文标注展示
+  if (data?.corpusId) {
+    corpusMode.value = 'corpus'
+    corpusId.value = data.corpusId
+  } else {
+    corpusMode.value = 'manual'
+    corpusId.value = undefined
+  }
   currentHistoryId.value = row.id
   stepActive.value = 4
 }
@@ -1723,11 +1615,14 @@ async function handleEvaluate() {
 
 onMounted(() => {
   loadProjects()
+  loadModels()
+  loadCorpusList()
   loadHistory()
   loadExtractLlmModels()
   loadEvalHistory()
   loadEvalRecords()
   loadEvalLlmModels()
+  loadOntologyList()
 })
 </script>
 
@@ -1766,13 +1661,37 @@ onMounted(() => {
   flex-wrap: wrap;
 }
 
+/* 抽取结果面板 body 减小顶部留白，高度跟随左侧配置面板 */
+:deep(.ext-panel--result) {
+  min-height: 0;
+}
+
+:deep(.ext-panel--result .ext-panel-body) {
+  padding-top: 8px;
+}
+
+/* tab 头固定，仅内容区滚动 */
 .ext-result {
   max-height: 560px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ext-result-tabs {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.ext-result-tabs :deep(.el-tabs__content) {
+  flex: 1;
   overflow: auto;
+  min-height: 0;
 }
 
 .ext-highlight-box {
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .ext-section-title {
@@ -1864,102 +1783,6 @@ onMounted(() => {
 
 .corpus-content {
   width: 100%;
-}
-
-/* 实体关系配置 */
-.config-tabs :deep(.el-tabs__header) {
-  margin-bottom: 18px;
-}
-
-.config-tabs :deep(.el-tabs__item) {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-2);
-}
-
-.config-tabs :deep(.el-tabs__item.is-active) {
-  color: var(--brand-primary);
-  font-weight: 600;
-}
-
-.config-tabs :deep(.el-tabs__active-bar) {
-  background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
-  height: 3px;
-  border-radius: 2px;
-}
-
-.ontology-config {
-  padding: 4px 0;
-}
-
-.ontology-section {
-  margin-bottom: 12px;
-  padding: 16px;
-  background: var(--bg-soft);
-  border: 1px solid var(--border-2);
-  border-radius: var(--r-md);
-}
-
-.ontology-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-1);
-  margin-bottom: 4px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.ontology-title::before {
-  content: '';
-  width: 3px;
-  height: 14px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, var(--brand-primary), var(--brand-accent));
-}
-
-.ontology-sub {
-  font-size: 12px;
-  color: var(--text-3);
-  margin-bottom: 12px;
-}
-
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-  min-height: 36px;
-  padding: 10px;
-  background: var(--bg-card);
-  border-radius: var(--r-md);
-  border: 1px dashed var(--border-1);
-}
-
-.ontology-tag {
-  border-radius: var(--r-sm);
-}
-
-.tag-input-row {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  margin-top: 12px;
-}
-
-.tag-input-row > :deep(.el-input) {
-  flex: 1 1 auto;
-}
-
-.tag-input-row > :deep(.el-button) {
-  min-width: 88px;
-}
-
-.ontology-actions {
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-  margin-top: 8px;
 }
 
 /* ==================== 页面级 Tab ==================== */

@@ -50,6 +50,12 @@ public class GraphModelServiceImpl extends ServiceImpl<GraphModelMapper, GraphMo
     @Resource
     private GraphRelationPropertyService graphRelationPropertyService;
 
+    @Resource
+    private GraphOntologyService graphOntologyService;
+
+    @Resource
+    private Neo4jService neo4jService;
+
     @Override
     public GraphModel addModel(GraphModelAddRequest request, User loginUser) {
         ThrowUtils.throwIf(request == null, ErrorCode.PARAMS_ERROR);
@@ -105,6 +111,8 @@ public class GraphModelServiceImpl extends ServiceImpl<GraphModelMapper, GraphMo
         ThrowUtils.throwIf(ObjUtil.isNull(model), ErrorCode.NOT_FOUND_ERROR, "模型不存在");
         // 级联清理实体类型+属性、关系类型+属性
         clearModelRelationsAndEntities(id);
+        // 清理 Neo4j 中该模型的所有节点及关系
+        neo4jService.deleteByModelId(id);
         return this.removeById(id);
     }
 
@@ -224,13 +232,17 @@ public class GraphModelServiceImpl extends ServiceImpl<GraphModelMapper, GraphMo
         GraphModelVO vo = new GraphModelVO();
         BeanUtils.copyProperties(model, vo);
 
+        // 若模型绑定了本体，则实体/关系类型来自本体（模型的实体关系配置即本体配置）
+        if (model.getOntologyId() != null) {
+            vo.setEntityTypes(buildOntologyEntityTypeVOs(model.getOntologyId()));
+            vo.setRelationTypes(buildOntologyRelationTypeVOs(model.getOntologyId()));
+            return vo;
+        }
+
         // 实体类型 + 属性
         List<GraphEntityType> entityTypes = graphEntityTypeService.listByModelId(modelId);
         List<EntityTypeVO> entityTypeVOList = new ArrayList<>();
         if (CollUtil.isNotEmpty(entityTypes)) {
-            // 一次性查所有实体 id -> 属性列表
-            List<Long> entityTypeIds = entityTypes.stream().map(GraphEntityType::getId).collect(Collectors.toList());
-            // 简化：循环查每个实体类型属性
             for (GraphEntityType entityType : entityTypes) {
                 EntityTypeVO entityTypeVO = new EntityTypeVO();
                 BeanUtils.copyProperties(entityType, entityTypeVO);
@@ -244,7 +256,6 @@ public class GraphModelServiceImpl extends ServiceImpl<GraphModelMapper, GraphMo
         List<GraphRelationType> relationTypes = graphRelationTypeService.listByModelId(modelId);
         List<RelationTypeVO> relationTypeVOList = new ArrayList<>();
         if (CollUtil.isNotEmpty(relationTypes)) {
-            // 构建 实体 id -> 名称 映射
             Map<Long, String> entityIdToName = entityTypes.stream()
                     .collect(Collectors.toMap(GraphEntityType::getId, GraphEntityType::getEntityName, (a, b) -> a));
             for (GraphRelationType relationType : relationTypes) {
@@ -259,6 +270,54 @@ public class GraphModelServiceImpl extends ServiceImpl<GraphModelMapper, GraphMo
         vo.setRelationTypes(relationTypeVOList);
 
         return vo;
+    }
+
+    /**
+     * 将本体实体类型转换为 EntityTypeVO（兼容前端实体关系配置页）
+     */
+    private List<EntityTypeVO> buildOntologyEntityTypeVOs(Long ontologyId) {
+        List<EntityTypeVO> list = new ArrayList<>();
+        List<GraphOntologyEntityType> ets = graphOntologyService.listEntityTypes(ontologyId);
+        if (CollUtil.isEmpty(ets)) return list;
+        for (GraphOntologyEntityType e : ets) {
+            EntityTypeVO vo = new EntityTypeVO();
+            vo.setId(e.getId());
+            vo.setEntityName(e.getEntityName());
+            vo.setDescription(e.getDescription());
+            vo.setColor(e.getColor());
+            vo.setIcon(e.getIcon());
+            vo.setSortOrder(e.getSortOrder());
+            // 本体实体类型暂不支持属性
+            vo.setProperties(new ArrayList<>());
+            list.add(vo);
+        }
+        return list;
+    }
+
+    /**
+     * 将本体关系类型转换为 RelationTypeVO（兼容前端实体关系配置页）
+     */
+    private List<RelationTypeVO> buildOntologyRelationTypeVOs(Long ontologyId) {
+        List<RelationTypeVO> list = new ArrayList<>();
+        List<GraphOntologyEntityType> ets = graphOntologyService.listEntityTypes(ontologyId);
+        Map<Long, String> idToName = ets.stream()
+                .collect(Collectors.toMap(GraphOntologyEntityType::getId, GraphOntologyEntityType::getEntityName, (a, b) -> a));
+        List<GraphOntologyRelationType> rts = graphOntologyService.listRelationTypes(ontologyId);
+        if (CollUtil.isEmpty(rts)) return list;
+        for (GraphOntologyRelationType r : rts) {
+            RelationTypeVO vo = new RelationTypeVO();
+            vo.setId(r.getId());
+            vo.setRelationName(r.getRelationName());
+            vo.setDescription(r.getDescription());
+            vo.setSourceEntityTypeId(r.getSourceEntityTypeId());
+            vo.setTargetEntityTypeId(r.getTargetEntityTypeId());
+            vo.setSortOrder(r.getSortOrder());
+            vo.setSourceEntityName(r.getSourceEntityTypeId() != null ? idToName.get(r.getSourceEntityTypeId()) : null);
+            vo.setTargetEntityName(r.getTargetEntityTypeId() != null ? idToName.get(r.getTargetEntityTypeId()) : null);
+            vo.setProperties(new ArrayList<>());
+            list.add(vo);
+        }
+        return list;
     }
 
     @Override

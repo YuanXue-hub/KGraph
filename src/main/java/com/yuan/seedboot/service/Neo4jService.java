@@ -569,7 +569,35 @@ public class Neo4jService {
     }
 
     /**
-     * 删除实体节点（及其关联关系）
+     * 按模型 ID 删除该模型下的所有节点及其关系
+     *
+     * @param modelId 模型 ID
+     * @return 删除的节点数
+     */
+    public int deleteByModelId(Long modelId) {
+        if (modelId == null) {
+            return 0;
+        }
+        Map<String, Object> params = new HashMap<>();
+        params.put("modelId", modelId);
+        try (Session session = neo4jDriver.session()) {
+            // 先统计，再 DETACH DELETE（删除后变量不可用，需两段式）
+            Result countResult = session.run(
+                    "MATCH (n:Entity) WHERE n.modelId = $modelId RETURN count(n) AS cnt", params);
+            int cnt = countResult.hasNext() ? countResult.next().get("cnt").asInt() : 0;
+            if (cnt > 0) {
+                session.run("MATCH (n:Entity) WHERE n.modelId = $modelId DETACH DELETE n", params).consume();
+            }
+            log.info("Neo4j 按模型删除图数据, modelId={}, deletedNodes={}", modelId, cnt);
+            return cnt;
+        } catch (Exception e) {
+            log.error("Neo4j 按模型删除图数据失败, modelId={}", modelId, e);
+            throw e;
+        }
+    }
+
+    /**
+     * 删除实体节点及其关联关系
      *
      * @param nodeId 节点 elementId
      * @return 是否删除成功

@@ -65,6 +65,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '语料管理' }
       },
       {
+        path: '/ontology',
+        name: 'Ontology',
+        component: () => import('@/views/Ontology.vue'),
+        meta: { title: '本体管理' }
+      },
+      {
         path: '/explore',
         name: 'Explore',
         component: () => import('@/views/Explore.vue'),

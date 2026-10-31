@@ -1,5 +1,6 @@
 package com.yuan.seedboot.service.Impl;
 
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
@@ -9,15 +10,21 @@ import com.yuan.seedboot.exception.BusinessException;
 import com.yuan.seedboot.exception.ErrorCode;
 import com.yuan.seedboot.exception.ThrowUtils;
 import com.yuan.seedboot.mapper.GraphProjectMapper;
+import com.yuan.seedboot.model.entity.GraphModel;
 import com.yuan.seedboot.model.entity.GraphProject;
 import com.yuan.seedboot.model.entity.User;
 import com.yuan.seedboot.model.request.GraphProjectAddRequest;
 import com.yuan.seedboot.model.request.GraphProjectQueryRequest;
 import com.yuan.seedboot.model.request.GraphProjectUpdateRequest;
+import com.yuan.seedboot.service.GraphModelService;
 import com.yuan.seedboot.service.GraphProjectService;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  * @description 针对表【graph_project(图谱项目)】的数据库操作Service实现
@@ -26,6 +33,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class GraphProjectServiceImpl extends ServiceImpl<GraphProjectMapper, GraphProject>
         implements GraphProjectService {
+
+    @Resource
+    private GraphModelService graphModelService;
 
     @Override
     public GraphProject addProject(GraphProjectAddRequest request, User loginUser) {
@@ -67,10 +77,19 @@ public class GraphProjectServiceImpl extends ServiceImpl<GraphProjectMapper, Gra
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public boolean deleteProject(Long id) {
         ThrowUtils.throwIf(id == null || id <= 0, ErrorCode.PARAMS_ERROR);
         GraphProject project = this.getById(id);
         ThrowUtils.throwIf(ObjUtil.isNull(project), ErrorCode.NOT_FOUND_ERROR, "项目不存在");
+        // 级联删除该项目下的所有图谱模型（含实体类型、关系类型、属性等子数据）
+        List<GraphModel> models = graphModelService.list(
+                new QueryWrapper<GraphModel>().eq("projectId", id));
+        if (CollUtil.isNotEmpty(models)) {
+            for (GraphModel model : models) {
+                graphModelService.deleteModel(model.getId());
+            }
+        }
         return this.removeById(id);
     }
 }

@@ -116,10 +116,10 @@ export const projectApi = {
 
 /* ============ 模型 ============ */
 export const modelApi = {
-  add(data: { projectId: number | string; modelName: string; modelDescription?: string; version?: number }) {
+  add(data: { projectId: number | string; modelName: string; modelDescription?: string; version?: number; ontologyId?: number }) {
     return request({ url: '/model/add', method: 'post', data })
   },
-  update(data: { id: number | string; modelName: string; modelDescription?: string }) {
+  update(data: { id: number | string; modelName: string; modelDescription?: string; ontologyId?: number }) {
     return request({ url: '/model/update', method: 'post', data })
   },
   delete(id: number | string) {
@@ -131,7 +131,7 @@ export const modelApi = {
   copy(data: { id: number | string; newModelName: string; newVersion?: number }) {
     return request({ url: '/model/copy', method: 'post', data })
   },
-  list(projectId: number | string) {
+  list(projectId?: number | string) {
     return request({ url: '/model/list', method: 'get', params: { projectId, pageNum: 1, pageSize: 100 } })
   },
   detail(modelId: number | string) {
@@ -234,6 +234,51 @@ export const relationTypeApi = {
       params: { relationTypeId }
     })
   }
+}
+
+/* ============ 本体管理 ============ */
+export const ontologyApi = {
+  list(domain?: string) {
+    return request({ url: '/ontology/list', method: 'get', params: { domain } })
+  },
+  detail(id: number | string) {
+    return request({ url: '/ontology/detail', method: 'get', params: { id } })
+  },
+  add(data: { name: string; description?: string; domain?: string }) {
+    return request({ url: '/ontology/add', method: 'post', data })
+  },
+  update(data: { id: number | string; name?: string; description?: string; domain?: string }) {
+    return request({ url: '/ontology/update', method: 'post', data })
+  },
+  delete(id: number | string) {
+    return request({ url: '/ontology/delete', method: 'post', data: { id } })
+  },
+  // 实体类型
+  entityTypes(ontologyId: number | string) {
+    return request({ url: '/ontology/entityType/list', method: 'get', params: { ontologyId } })
+  },
+  addEntityType(data: { ontologyId: number | string; entityName: string; description?: string; color?: string; icon?: string; sortOrder?: number }) {
+    return request({ url: '/ontology/entityType/add', method: 'post', data })
+  },
+  updateEntityType(id: number | string, data: { entityName?: string; description?: string; color?: string; icon?: string; sortOrder?: number }) {
+    return request({ url: '/ontology/entityType/update', method: 'post', params: { id }, data })
+  },
+  deleteEntityType(id: number | string) {
+    return request({ url: '/ontology/entityType/delete', method: 'post', data: { id } })
+  },
+  // 关系类型
+  relationTypes(ontologyId: number | string) {
+    return request({ url: '/ontology/relationType/list', method: 'get', params: { ontologyId } })
+  },
+  addRelationType(data: { ontologyId: number | string; relationName: string; description?: string; sourceEntityTypeId?: number | string; targetEntityTypeId?: number | string; sortOrder?: number }) {
+    return request({ url: '/ontology/relationType/add', method: 'post', data })
+  },
+  updateRelationType(id: number | string, data: { relationName?: string; description?: string; sourceEntityTypeId?: number | string; targetEntityTypeId?: number | string; sortOrder?: number }) {
+    return request({ url: '/ontology/relationType/update', method: 'post', params: { id }, data })
+  },
+  deleteRelationType(id: number | string) {
+    return request({ url: '/ontology/relationType/delete', method: 'post', data: { id } })
+  },
 }
 
 /* ============ 关系属性 ============ */
@@ -412,6 +457,7 @@ export const extractionApi = {
     mode?: string
     customEntityTypes?: string[]
     customRelationTypes?: string[]
+    ontologyId?: number
     llmModelId?: number
   }) {
     return request({ url: '/extraction/llm', method: 'post', data, timeout: 300000 })
