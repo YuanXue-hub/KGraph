@@ -1,0 +1,775 @@
+{
+  "entities": [
+    {
+      "name": "HS-2023-0310交货确认单",
+      "evidenceText": "合同编号：HS-2023-0310",
+      "type": "合同",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司",
+      "evidenceText": "北京华盛科技有限公司",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司",
+      "evidenceText": "上海远景贸易有限公司",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "王强",
+      "evidenceText": "王强（仓库主管）",
+      "type": "人物",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海市浦东新区世纪大道100号远景公司仓库",
+      "evidenceText": "上海市浦东新区世纪大道 100 号远景公司仓库",
+      "type": "地点",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "集成电路芯片（IC-X200）",
+      "evidenceText": "集成电路芯片 | IC-X200",
+      "type": "货物",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "电容器（CAP-100uF）",
+      "evidenceText": "电容器 | CAP-100uF",
+      "type": "货物",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "电阻器（RES-10K）",
+      "evidenceText": "电阻器 | RES-10K",
+      "type": "货物",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "连接器（CON-TYPEC）",
+      "evidenceText": "连接器 | CON-TYPEC",
+      "type": "货物",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "120.00元",
+      "evidenceText": "120.00",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "15.00元",
+      "evidenceText": "15.00",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "2.50元",
+      "evidenceText": "2.50",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "50.00元",
+      "evidenceText": "50.00",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "600,000元",
+      "evidenceText": "600,000",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "150,000元",
+      "evidenceText": "150,000",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "50,000元",
+      "evidenceText": "50,000",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "400,000元",
+      "evidenceText": "400,000",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "1,200,000.00元",
+      "evidenceText": "人民币壹佰贰拾万元整（¥1,200,000.00）",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "2023年4月15日",
+      "evidenceText": "2023 年 4 月 15 日",
+      "type": "日期",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司向上海远景贸易有限公司交付集成电路芯片等货物",
+      "evidenceText": "交货日期：2023 年 4 月 15 日",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司收货并确认货物数量、规格与合同约定一致且质量合格",
+      "evidenceText": "本人已收到上述全部货物，经检验数量、规格与合同约定一致，质量合格。",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司检验货物并确认数量、规格与合同约定一致、质量合格",
+      "evidenceText": "经检验数量、规格与合同约定一致，质量合格",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "货物已全部入库且无损坏、无短缺",
+      "evidenceText": "货物已全部入库，无损坏、无短缺。",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "王强签字确认收货",
+      "evidenceText": "收货人（签字）：王强（仓库主管）",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司盖章确认收货",
+      "evidenceText": "收货方（盖章）：上海远景贸易有限公司",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    }
+  ],
+  "relations": [
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "发货方为",
+      "tail": "HS-2023-0310交货确认单",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "发货方：北京华盛科技有限公司",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "收货方为",
+      "tail": "HS-2023-0310交货确认单",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "收货方：上海远景贸易有限公司",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "交货",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "发货方：北京华盛科技有限公司\n收货方：上海远景贸易有限公司",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司向上海远景贸易有限公司交付集成电路芯片等货物",
+      "relation": "发生于",
+      "tail": "2023年4月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "交货日期：2023 年 4 月 15 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司向上海远景贸易有限公司交付集成电路芯片等货物",
+      "relation": "交货地点为",
+      "tail": "上海市浦东新区世纪大道100号远景公司仓库",
+      "subjectType": "事件",
+      "objectType": "地点",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "交货地点：上海市浦东新区世纪大道 100 号远景公司仓库",
+      "evidenceSpans": []
+    },
+    {
+      "head": "HS-2023-0310交货确认单",
+      "relation": "交货日期为",
+      "tail": "2023年4月15日",
+      "subjectType": "合同",
+      "objectType": "日期",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "交货日期：2023 年 4 月 15 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "HS-2023-0310交货确认单",
+      "relation": "交货地点为",
+      "tail": "上海市浦东新区世纪大道100号远景公司仓库",
+      "subjectType": "合同",
+      "objectType": "地点",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "交货地点：上海市浦东新区世纪大道 100 号远景公司仓库",
+      "evidenceSpans": []
+    },
+    {
+      "head": "HS-2023-0310交货确认单",
+      "relation": "涉及货物",
+      "tail": "集成电路芯片（IC-X200）",
+      "subjectType": "合同",
+      "objectType": "货物",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "1 | 集成电路芯片 | IC-X200 | 片 | 5000 | 120.00 | 600,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "HS-2023-0310交货确认单",
+      "relation": "涉及货物",
+      "tail": "电容器（CAP-100uF）",
+      "subjectType": "合同",
+      "objectType": "货物",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "2 | 电容器 | CAP-100uF | 个 | 10000 | 15.00 | 150,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "HS-2023-0310交货确认单",
+      "relation": "涉及货物",
+      "tail": "电阻器（RES-10K）",
+      "subjectType": "合同",
+      "objectType": "货物",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "3 | 电阻器 | RES-10K | 个 | 20000 | 2.50 | 50,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "HS-2023-0310交货确认单",
+      "relation": "涉及货物",
+      "tail": "连接器（CON-TYPEC）",
+      "subjectType": "合同",
+      "objectType": "货物",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "4 | 连接器 | CON-TYPEC | 个 | 8000 | 50.00 | 400,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "集成电路芯片（IC-X200）",
+      "relation": "数量为",
+      "tail": "5000片",
+      "subjectType": "货物",
+      "objectType": null,
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "1 | 集成电路芯片 | IC-X200 | 片 | 5000 | 120.00 | 600,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "集成电路芯片（IC-X200）",
+      "relation": "单价为",
+      "tail": "120.00元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "1 | 集成电路芯片 | IC-X200 | 片 | 5000 | 120.00 | 600,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "集成电路芯片（IC-X200）",
+      "relation": "金额为",
+      "tail": "600,000元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "1 | 集成电路芯片 | IC-X200 | 片 | 5000 | 120.00 | 600,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "电容器（CAP-100uF）",
+      "relation": "数量为",
+      "tail": "10000个",
+      "subjectType": "货物",
+      "objectType": null,
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "2 | 电容器 | CAP-100uF | 个 | 10000 | 15.00 | 150,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "电容器（CAP-100uF）",
+      "relation": "单价为",
+      "tail": "15.00元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "2 | 电容器 | CAP-100uF | 个 | 10000 | 15.00 | 150,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "电容器（CAP-100uF）",
+      "relation": "金额为",
+      "tail": "150,000元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "2 | 电容器 | CAP-100uF | 个 | 10000 | 15.00 | 150,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "电阻器（RES-10K）",
+      "relation": "数量为",
+      "tail": "20000个",
+      "subjectType": "货物",
+      "objectType": null,
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "3 | 电阻器 | RES-10K | 个 | 20000 | 2.50 | 50,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "电阻器（RES-10K）",
+      "relation": "单价为",
+      "tail": "2.50元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "3 | 电阻器 | RES-10K | 个 | 20000 | 2.50 | 50,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "电阻器（RES-10K）",
+      "relation": "金额为",
+      "tail": "150,000元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "3 | 电阻器 | RES-10K | 个 | 20000 | 2.50 | 50,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "连接器（CON-TYPEC）",
+      "relation": "数量为",
+      "tail": "8000个",
+      "subjectType": "货物",
+      "objectType": null,
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "4 | 连接器 | CON-TYPEC | 个 | 8000 | 50.00 | 400,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "连接器（CON-TYPEC）",
+      "relation": "单价为",
+      "tail": "50.00元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "4 | 连接器 | CON-TYPEC | 个 | 8000 | 50.00 | 400,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "连接器（CON-TYPEC）",
+      "relation": "金额为",
+      "tail": "600,000元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "4 | 连接器 | CON-TYPEC | 个 | 8000 | 50.00 | 400,000",
+      "evidenceSpans": []
+    },
+    {
+      "head": "HS-2023-0310交货确认单",
+      "relation": "涉及金额",
+      "tail": "1,200,000.00元",
+      "subjectType": "合同",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "合计：人民币壹佰贰拾万元整（¥1,200,000.00）",
+      "evidenceSpans": []
+    },
+    {
+      "head": "王强",
+      "relation": "签字确认",
+      "tail": "HS-2023-0310交货确认单",
+      "subjectType": "人物",
+      "objectType": "合同",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "收货人（签字）：王强（仓库主管）",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "盖章确认",
+      "tail": "HS-2023-0310交货确认单",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "收货方（盖章）：上海远景贸易有限公司",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司收货并确认货物数量、规格与合同约定一致且质量合格",
+      "relation": "涉及合同",
+      "tail": "HS-2023-0310交货确认单",
+      "subjectType": "事件",
+      "objectType": "合同",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "本人已收到上述全部货物，经检验数量、规格与合同约定一致，质量合格。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "王强",
+      "relation": "收货确认",
+      "tail": "上海远景贸易有限公司收货并确认货物数量、规格与合同约定一致且质量合格",
+      "subjectType": "人物",
+      "objectType": "事件",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "本人已收到上述全部货物，经检验数量、规格与合同约定一致，质量合格。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司收货并确认货物数量、规格与合同约定一致且质量合格",
+      "relation": "发生于",
+      "tail": "2023年4月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "日期：2023 年 4 月 15 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "王强签字确认收货",
+      "relation": "发生于",
+      "tail": "2023年4月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "日期：2023 年 4 月 15 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司盖章确认收货",
+      "relation": "发生于",
+      "tail": "2023年4月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "日期：2023 年 4 月 15 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "确认",
+      "tail": "货物已全部入库且无损坏、无短缺",
+      "subjectType": "当事人",
+      "objectType": "事件",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.7,
+      "evidenceText": "备注：货物已全部入库，无损坏、无短缺。",
+      "evidenceSpans": []
+    }
+  ],
+  "timeAnchors": [
+    {
+      "evidenceText": "2023 年 4 月 15 日",
+      "type": "DATE",
+      "normISO": "2023-04-15",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023 年 4 月 15 日",
+      "type": "DATE",
+      "normISO": "2023-04-15",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    }
+  ],
+  "coreferenceChains": [
+    {
+      "canonicalName": "HS-2023-0310交货确认单",
+      "aliases": [
+        "交货确认单",
+        "合同编号HS-2023-0310",
+        "合同编号：HS-2023-0310"
+      ]
+    },
+    {
+      "canonicalName": "北京华盛科技有限公司",
+      "aliases": [
+        "发货方"
+      ]
+    },
+    {
+      "canonicalName": "上海远景贸易有限公司",
+      "aliases": [
+        "收货方",
+        "远景公司"
+      ]
+    },
+    {
+      "canonicalName": "王强",
+      "aliases": [
+        "收货人",
+        "本人",
+        "仓库主管"
+      ]
+    },
+    {
+      "canonicalName": "上海市浦东新区世纪大道100号远景公司仓库",
+      "aliases": [
+        "远景公司仓库"
+      ]
+    },
+    {
+      "canonicalName": "集成电路芯片（IC-X200）",
+      "aliases": [
+        "集成电路芯片",
+        "IC-X200"
+      ]
+    },
+    {
+      "canonicalName": "电容器（CAP-100uF）",
+      "aliases": [
+        "电容器",
+        "CAP-100uF"
+      ]
+    },
+    {
+      "canonicalName": "电阻器（RES-10K）",
+      "aliases": [
+        "电阻器",
+        "RES-10K"
+      ]
+    },
+    {
+      "canonicalName": "连接器（CON-TYPEC）",
+      "aliases": [
+        "连接器",
+        "CON-TYPEC"
+      ]
+    },
+    {
+      "canonicalName": "1,200,000.00元",
+      "aliases": [
+        "人民币壹佰贰拾万元整",
+        "¥1,200,000.00"
+      ]
+    }
+  ],
+  "causalEdges": [],
+  "qualityReport": [
+    {
+      "level": "INFO",
+      "code": "PIPELINE_TWO_STAGE",
+      "message": "[Semantica 式两阶段] 阶段1 节点抽取: 实体×25、时间锚点×2、指代链别名×20"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_NAME_SUBSTRING_MATCHED",
+      "message": "关系引用 'HS-2023-0310' 名称包含匹配到 canonical='HS-2023-0310交货确认单' (type=合同)"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_SELF_LOOP_DROPPED",
+      "message": "自环关系已丢弃: HS-2023-0310交货确认单 -[合同编号为]-> HS-2023-0310交货确认单"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_SELF_LOOP_DROPPED",
+      "message": "自环关系已丢弃: 王强 -[担任]-> 王强"
+    },
+    {
+      "level": "WARNING",
+      "code": "W3_ENTITY_NEAR_DUP",
+      "message": "近邻合并 (sim=0.88)：关系中 '400,000元'→'600,000元'（同类型 金额）；宽松策略：实体节点仍不删除"
+    },
+    {
+      "level": "WARNING",
+      "code": "W3_ENTITY_NEAR_DUP",
+      "message": "近邻合并 (sim=0.93)：关系中 '50,000元'→'150,000元'（同类型 金额）；宽松策略：实体节点仍不删除"
+    },
+    {
+      "level": "WARNING",
+      "code": "W3_ENTITY_NEAR_DUP",
+      "message": "近邻合并 (sim=0.88)：关系中 '上海远景贸易有限公司检验货物并确认数量、规格与合同约定一致、质量合格'→'上海远景贸易有限公司收货并确认货物数量、规格与合同约定一致且质量合格'（同类型 事件）；宽松策略：实体节点仍不删除"
+    }
+  ],
+  "qualityStats": {
+    "PIPELINE_TWO_STAGE": 1,
+    "REL_NAME_SUBSTRING_MATCHED": 1,
+    "REL_SELF_LOOP_DROPPED": 2,
+    "relations_extracted": 32,
+    "W3_ENTITY_NEAR_DUP": 3
+  },
+  "tokenConsumed": 22096,
+  "duration": 89652,
+  "writeCount": {
+    "entities": 25,
+    "timeAnchors": 2,
+    "relations": 32,
+    "causalEdges": 0,
+    "missing_nodes_created": 4
+  }
+}

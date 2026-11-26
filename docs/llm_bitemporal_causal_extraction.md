@@ -32,16 +32,16 @@
 └──────────────────────┬───────────────────────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ Step 2 · 质量校验墙 W1~W5（第一遍）                              │
-│   W1 span 合法性 + signalWord 对齐 → W2 时态一致 + 倒序交换       │
-│   → W3 实体消歧去重 → W4 因果 DAG（无因果跳过）→ W5 低置信剔除      │
+│ Step 2 · 质量校验墙 W1/W2/W3/W5（第一遍）                         │
+│   W1 span 合法性 → W2 时态一致 + 倒序交换                        │
+│   → W3 实体消歧去重 → W5 低置信标记（不补边、不改因果）              │
 └──────────────────────┬───────────────────────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────────────────────┐
 │ Step 3 · T2 因果专门抽取（LLM 第二遍，条件：len(text)≥12 且有实体） │
 │   build_t2_messages(text, t1_payload)                           │
 │   → 仅输出 causalEdges，必须带原文 signalWord 才输出              │
-│   → 单条因果 schema 非法只丢该条；合并后再跑 W4+W5                 │
+│   → 单条因果 schema 非法只丢该条；合并后再跑 W5                    │
 │   → T2 整体失败不阻塞 T1，记 ERROR 继续入库                       │
 └──────────────────────┬───────────────────────────────────────┘
                        ▼
@@ -133,11 +133,8 @@ P1 只实现 **VT（有效时间，Valid Time = 事实在现实世界的生效�
 | `UNKNOWN` | 不可比 / 缺锚点 | 默认兜底 |
 > 如果 LLM 填了 `CAUSE_BEFORE_EFFECT` 但实际锚点比出来是 `cause > effect`，校验墙降级为 `UNKNOWN` 并发 `W2_CAUSAL_VT_ORDER_WRONG` 告警。
 
-### 4.3 DAG 无环保证（W4）
-因果图不允许存在环（A→B→C→A 这种「自证因果」是典型幻觉模式）。处理策略：
-1. Kahn 拓扑排序，能全排序即 DAG
-2. 存在环时，按「当前置信度最低的边」优先删除，重复直到 DAG
-3. 每条被删除的边都记 `DROPPED W4_CAUSAL_CYCLE_BROKEN`
+### 4.3 因果图不再做 DAG 环改写（W4 已移除）
+当前校验墙只保留抽取结果：不删除因果边、不降低置信度、不修改 `vt_order`。若 LLM 输出 A→B→C→A，原样入库；图查询侧需自行做环保护。
 
 ---
 
@@ -172,26 +169,26 @@ T1 已识别的事件类实体：
 
 ---
 
-## 6. 质量校验墙（W1~W5，Semantica 式确定性治理）
+## 6. 质量校验墙（W1/W2/W3/W5，Semantica 式确定性治理）
 
 文件：[`core/extraction_validator.py`](file:///Users/Yuan/xy_workspace/2.projects/java/KGraph/pybackend/core/extraction_validator.py)
 
-分层执行顺序：`W1 → W2 → W3 → W4 → W5`。每条规则都写入 `QualityReport.issues[]`，最终随 API 返回，用于前端「质量问题清单」审核视图。
+分层执行顺序：`W1 → W2 → W3 → W5`。不自动补边、不做因果环改写，只保留最终抽取结果。每条规则都写入 `QualityReport.issues[]`，最终随 API 返回，用于前端「质量问题清单」审核视图；所有条目均保留入库。
 
 | 步骤 | 规则 ID | 严重度 | 行为 |
 |---|---|---|---|
-| **W1 span 合法性** | `W1_ENTITY_SPAN_OOB` | DROPPED | 实体越界 → 删实体 |
-| | `W1_ENTITY_MENTION_MISMATCH` | WARNING | mention 与切片不一致 → 修正 mention，保留 |
-| | `W1_ANCHOR_SPAN_OOB` / `EXPR_MISMATCH` | WARNING | 锚点归零 / 修正 expr |
-| | `W1_RELATION_SPAN_BAD` | DROPPED | 关系任一证据越界或空 → 整条关系删 |
-| | `W1_CAUSAL_SPAN_BAD` | DROPPED | 因果证据越界或空 → 整条因果删 |
-| | `W1_CAUSAL_SIGNAL_MISSING` | **DROPPED** | signalWord 逐字不在任何 evidence span 内 → 硬删（防幻觉关键墙） |
-| **W2 时态一致** | `W2_RELATION_VT_INVERTED` | WARNING | vt_from>vt_to → 交换两端，保留 |
+| **W1 span 合法性** | `W1_ENTITY_SPAN_OOB` | WARNING | 实体 span 越界 → 夹紧到合法范围，保留 |
+| | `W1_ANCHOR_SPAN_OOB` | WARNING | 时间锚点 span 越界 → 夹紧，保留 |
+| | `W1_RELATION_NO_EVIDENCE` | WARNING | 关系无 `evidenceText` → 保留，证据留空 |
+| | `W1_RELATION_SPAN_CLAMPED` | WARNING | 关系证据 span 越界 → 夹紧，保留 |
+| | `W1_CAUSAL_NO_EVIDENCE` / `W1_CAUSAL_SPAN_CLAMPED` | WARNING | 因果无证据 / span 越界 → 保留并夹紧 |
+| **W2 时态一致** | `W2_RELATION_VT_INVERTED` | WARNING | vt_from>vt_to → 交换两端及 precision，保留 |
 | | `W2_CAUSAL_VT_ORDER_WRONG` | WARNING | cause>effect → vt_order 降级 UNKNOWN |
-| **W3 实体消歧** | `W3_ENTITY_DEDUP` | WARNING | canonical+type 全相同 → 合并 span |
-| | `W3_ENTITY_NEAR_DUP` | WARNING | Jaccard≥0.85（开关可控 `ENABLE_NEAR_DUP`）→ 长名胜出，关系/因果同步做别名替换 |
-| **W4 因果 DAG** | `W4_CAUSAL_CYCLE_BROKEN` | DROPPED | 存在环 → 反复删最低置信边直到 DAG |
-| **W5 低置信** | `W5_RELATION_CONF_LOW` / `W5_CAUSAL_CONF_LOW` | DROPPED | confidence<0.30 → 硬丢弃 |
+| **W3 实体消歧** | `W3_ENTITY_DEDUP` | WARNING | canonical+type 全相同 → 合并重复实体 |
+| | `W3_ENTITY_NEAR_DUP` | WARNING | 同类型相似度 ≥0.85 → 关系/因果引用替换为标准名，实体节点保留 |
+| **W5 低置信** | `W5_RELATION_CONF_LOW` / `W5_CAUSAL_CONF_LOW` | WARNING | confidence<0.10 → 标记 `lowConfidence=true`，仍入库 |
+
+> W3.5 事件承接补边、W3.6 孤立实体补边、W4 因果 DAG 环改写均已移除。
 
 ---
 
@@ -261,8 +258,8 @@ CREATE (ca)-[c:CAUSES {direction:'FORWARD', signalWord:'导致', vt_order:'CAUSE
 |---|---|---|
 | 0 | 调 `_collect_prior_entities()` 尝试 KOS+DL 先验 | 失败记 `PRIOR_*_SKIP` WARNING，不阻塞 |
 | 1 | `build_t1_messages` → `_llm_call_with_retry` → `t1_json["causalEdges"]=[]` | 结构解析失败 → 带错误提示 2nd retry，仍失败 → 500 |
-| 2 | `run_quality_pipeline(t1_payload, text)`（W1~W5 全跑） | 内置修复，不对外抛 |
-| 3 | `len(text)≥12 且 T1 有实体` 时跑 T2 → 合并 causalEdges → 再跑 W4+W5 | T2 失败记 ERROR，T1 结果照常入库 |
+| 2 | `run_quality_pipeline(t1_payload, text)`（W1/W2/W3/W5） | 内置修复，不对外抛 |
+| 3 | `len(text)≥12 且 T1 有实体` 时跑 T2 → 合并 causalEdges → 再跑 W5 | T2 失败记 ERROR，T1 结果照常入库 |
 | 4 | 先验失败合并到 qualityReport | - |
 | 5 | `graph_writer.write_llm_extracted(payload, modelId, docId)` | 抛 500 Neo4j 写入失败 |
 | 6 | `_to_api_payload` → 返回 ExtractionResult | - |
@@ -356,7 +353,7 @@ CREATE (ca)-[c:CAUSES {direction:'FORWARD', signalWord:'导致', vt_order:'CAUSE
 |---|---|---|
 | `core/extraction_schema.py` | **新增** | Pydantic 结构 + 阈值常量（单源） |
 | `core/prompt_builder.py` | **重写** | T1/T2 两阶段 Prompt，含先验注入 + Few-Shot + 强 JSON 约束 |
-| `core/extraction_validator.py` | **新增** | W1~W5 质量校验墙 + QualityReport 语义 |
+| `core/extraction_validator.py` | **新增** | W1/W2/W3/W5 质量校验墙 + QualityReport 语义 |
 | `core/graph_writer.py` | **类重命名**（老 `write()` 不动） | `write_llm_extracted()` 双时态 + 因果 + 时态版本化 CREATE |
 | `models/schemas.py` | 扩展字段 | ExtractionRequest 新增 `kosConfig/dlConfig/docId/docMetadata`；ExtractionResult 新增 `timeAnchors/causalEdges/qualityReport/qualityStats/tokenConsumed/duration/writeCount` |
 | `api/extraction.py` | **重构主流程**（KOS/DL/结构化三分支零改动） | `/api/extract` LLM 分支走 T1→校验→T2→校验→写库；提供 `_collect_prior_entities` 只读先验 |
@@ -372,7 +369,6 @@ CREATE (ca)-[c:CAUSES {direction:'FORWARD', signalWord:'导致', vt_order:'CAUSE
 | T1 先验注入上限 | 40 条实体 | `_format_prior_priors(max_items=40)`，避免 prompt 膨胀 |
 | Pydantic 结构修正重试 | 1 次（共 2 次机会） | `_llm_call_with_retry(last_error=...)` |
 | span 校验开销 | O(N) 纯 Python | 文本 10k 级别可忽略 |
-| W4 因果破环循环 | 上限 1000 次 | 实际几十跳因果链 < 1ms |
 | Neo4j 写入 | N 次独立 Cypher（非批量） | P2 可改 `UNWIND` 批量，当前单文档 N<500 够用 |
 
 ---

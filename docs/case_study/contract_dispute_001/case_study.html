@@ -1,0 +1,360 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Case Study · 北京华盛科技有限公司诉上海远景贸易有限公司买卖合同纠纷</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17212b;--muted:#66707a;--line:#e3e7ec;
+--brand:#1f5eff;--ok:#0f9d58;--warn:#d93025;--amber:#b06000;--pill:#eef2f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 24px 80px}
+header{background:linear-gradient(135deg,#0f1b2d 0%,#1b2d4a 55%,#1f3f7a 100%);color:#fff;
+border-radius:18px;padding:34px 36px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;
+border-radius:50%;background:rgba(90,150,255,.25)}
+header .tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+background:rgba(255,255,255,.16);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+h1{font-size:29px;line-height:1.3;margin:0 0 10px;font-weight:700}
+header .sub{color:#c9d6ea;font-size:14px}
+.chips{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+padding:5px 11px;border-radius:999px;font-size:12.5px;color:#e8eeff}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:18px 0 8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 13px}
+.kpi .v{font-size:24px;font-weight:750;letter-spacing:-.02em}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+.kpi.bad .v{color:var(--warn)}
+.kpi.good .v{color:var(--ok)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-top:18px}
+h2{font-size:19px;margin:0 0 6px;display:flex;align-items:center;gap:9px}
+h2 .n{display:inline-flex;width:26px;height:26px;border-radius:8px;background:var(--pill);
+color:var(--brand);font-size:13px;align-items:center;justify-content:center;font-weight:700}
+.lead{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;background:#fafbfd;position:sticky;top:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:var(--ok);font-weight:600}
+.bad{color:var(--warn);font-weight:600}
+.amber{color:var(--amber);font-weight:600}
+.bars{margin-top:6px}
+.bar{display:grid;grid-template-columns:92px 1fr 46px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
+.track{height:9px;background:#eef1f6;border-radius:99px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#5b8cff,#1f5eff);border-radius:99px}
+.fill.w{background:linear-gradient(90deg,#f0b16a,#d9822b)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.conf{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:12px;padding:16px 18px;margin:14px 0}
+.conf h3{margin:0 0 4px;font-size:16px}
+.badge{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#fdecea;color:var(--warn);font-weight:700}
+.claim{background:#fafbfd;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.claim .who{color:var(--muted);font-size:12px}
+.claim .q{margin-top:4px}
+.kv{font-size:13.5px;margin:6px 0}
+.kv b{color:#0f1b2d}
+.finding{border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#fcfdff}
+.finding .hd{font-weight:700;font-size:14px}
+.finding .hd span{color:var(--warn);font-variant-numeric:tabular-nums}
+.finding ul{margin:8px 0 0 18px;padding:0;color:#3a4652;font-size:13px}
+.tl{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;background:var(--pill);color:#41505f}
+.pill.bad{background:#fdecea;color:var(--warn)}
+.pill.good{background:#e7f7ee;color:var(--ok)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+footer{color:var(--muted);font-size:12.5px;margin-top:26px;text-align:center}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.two{grid-template-columns:1fr}}
+</style></head><body><div class='wrap'>
+<header>
+<div class='tag'>KGraph Case Study · 真实卷宗</div>
+<h1>北京华盛科技有限公司诉上海远景贸易有限公司买卖合同纠纷</h1>
+<div class='sub'>案件编号 （2024）京0105民初12345号 ｜ 第三人 深圳鼎盛担保有限公司 ｜ 7 份卷宗（起诉状摘要 / 合同 / 回单 / 交货确认单 / 催款函 / 聊天记录 / 对账单）</div>
+<div class='chips'>
+<span class='chip'>LLM 两阶段抽取</span>
+<span class='chip'>W1/W2/W3/W5 校验</span>
+<span class='chip'>不补边 · 不改因果</span>
+<span class='chip'>双时态 + 证据溯源</span>
+<span class='chip'>SeedBoot Python LLM 两阶段抽取</span>
+</div></header>
+<div class='kpis'>
+<div class='kpi '><div class='v'>7</div><div class='l'>份卷宗</div></div>
+<div class='kpi '><div class='v'>162</div><div class='l'>归一实体（原始 202）</div></div>
+<div class='kpi '><div class='v'>275</div><div class='l'>条关系</div></div>
+<div class='kpi good'><div class='v'>100.0%</div><div class='l'>关系证据可回溯</div></div>
+<div class='kpi '><div class='v'>90.0%</div><div class='l'>关键事实覆盖</div></div>
+<div class='kpi bad'><div class='v'>60.0%</div><div class='l'>关键事件日期准确</div></div>
+</div>
+<section><h2><span class='n'>0</span>一句话结论</h2>
+<p class='lead'>这份报告要回答的问题：KGraph 能不能把一堆卷宗变成一份可复核的案件事实底稿？</p>
+<p>在 <b>7 份 / 4,614 字</b>的卷宗上，用 <b>176,596 tokens / 698s（约 11.6 分钟）</b> 产出 <b>162 个归一实体</b>、<b>275</b> 条关系、<b>58</b> 个时间锚点。证据可回溯率 <b class='ok'>100%</b>，关键事实覆盖 <b>90.0%</b>，自动检出 <b>4 个跨文书矛盾</b>；同时暴露 <b>值改写（引用混淆 + W3 近邻合并）</b>、日期挂错、跨文档实体未归一三类工程缺陷。</p>
+<div class='grid2'>
+<div class='finding'><div class='hd'>可以交付的东西</div><ul><li>当事人 / 角色 / 称谓对照</li><li>合同金额与收付链路（120 万 → 35 万 → 85 万）</li><li>货物明细逐项核对（10/12 正确，2 项为 W3 改写所致）</li><li>44 个去重事件时间线，15 条事件被标出原文应有日期（17/52 条日期链接可疑）</li><li>4 个矛盾，每条都带双方原文引用与复核结论</li></ul></div>
+<div class='finding'><div class='hd'>不能交付的东西</div><ul><li>法律结论（是否胜诉、责任比例）</li><li>自动因果链（因果边 0 条：按设计不生成）</li><li>免人工的 W3 值改写与日期挂错（错误是系统性的）</li><li>跨文档同一主体自动合并（Neo4j 中仍是多节点）</li></ul></div>
+</div></section>
+<section><h2><span class='n'>1</span>素材与抽取成本</h2>
+<p class='lead'>逐份调用 <code>POST /api/extract</code>，原始响应原样保存在 <code>raw/</code>，未做任何人工修改。</p>
+<table><thead><tr><th>文档</th><th>类型</th><th class='num'>字数</th><th class='num'>实体</th><th class='num'>关系</th><th class='num'>锚点</th><th class='num'>tokens</th><th class='num'>耗时</th></tr></thead><tbody>
+<tr><td>00_案件说明</td><td>起诉状摘要</td><td class='num'>732</td><td class='num'>23</td><td class='num'>24</td><td class='num'>10</td><td class='num'>23,543</td><td class='num'>97.2s</td></tr>
+<tr><td>01_买卖合同</td><td>买卖合同</td><td class='num'>915</td><td class='num'>32</td><td class='num'>41</td><td class='num'>9</td><td class='num'>28,109</td><td class='num'>109.1s</td></tr>
+<tr><td>02_付款凭证</td><td>银行回单</td><td class='num'>331</td><td class='num'>12</td><td class='num'>15</td><td class='num'>2</td><td class='num'>14,944</td><td class='num'>62.3s</td></tr>
+<tr><td>03_交货确认单</td><td>交货确认单</td><td class='num'>498</td><td class='num'>25</td><td class='num'>32</td><td class='num'>2</td><td class='num'>22,096</td><td class='num'>89.7s</td></tr>
+<tr><td>04_催款函</td><td>催款函</td><td class='num'>651</td><td class='num'>38</td><td class='num'>41</td><td class='num'>11</td><td class='num'>29,023</td><td class='num'>113.2s</td></tr>
+<tr><td>05_微信聊天记录</td><td>聊天记录</td><td class='num'>899</td><td class='num'>42</td><td class='num'>71</td><td class='num'>17</td><td class='num'>34,040</td><td class='num'>134.6s</td></tr>
+<tr><td>06_对账单</td><td>对账单</td><td class='num'>588</td><td class='num'>30</td><td class='num'>51</td><td class='num'>7</td><td class='num'>24,841</td><td class='num'>92.2s</td></tr>
+<tr><td><b>合计</b></td><td>7 份</td><td class='num'><b>4,614</b></td><td class='num'><b>202</b></td><td class='num'><b>275</b></td><td class='num'><b>58</b></td><td class='num'><b>176,596</b></td><td class='num'><b>698.2s</b></td></tr>
+</tbody></table>
+<p class='note'>平均 25,228 tokens / 99.7s 每份；约 38,273 tokens / 千字。成本主要来自两阶段 Prompt 与实体表注入。</p>
+</section>
+<section><h2><span class='n'>2</span>当事人与角色</h2>
+<p class='lead'>图谱按 (canonicalName, type, modelId) 去重；下表的“称谓”是抽取到的原始表面形式。</p>
+<p class='note' style='margin:-6px 0 14px'>202 次实体输出 → 171 个不同称谓（跨文档同名合并 31）→ 162 个归一节点（别名词典再合并 9 个）。</p>
+<div class='two'><div><table><thead><tr><th>主体</th><th>案件角色</th><th>抽取到的称谓</th></tr></thead><tbody>
+<tr><td><b>北京华盛科技有限公司</b></td><td>原告 / 卖方 / 甲方</td><td>北京华盛科技有限公司、华盛公司</td></tr>
+<tr><td><b>上海远景贸易有限公司</b></td><td>被告 / 买方 / 乙方</td><td>上海远景贸易有限公司、远景公司</td></tr>
+<tr><td><b>深圳鼎盛担保有限公司</b></td><td>第三人（保证人，诉讼中主张连带保证）</td><td>深圳鼎盛担保有限公司、鼎盛公司</td></tr>
+<tr><td><b>中国工商银行</b></td><td>付款账户开户行（证据出具方）</td><td>中国工商银行</td></tr>
+</tbody></table></div><div>
+<div class='finding'><div class='hd'>原文明确写出的职务关系</div><ul>
+<li>张明 — 担任法定代表人 → 北京华盛科技有限公司 <span class='pill'>01_买卖合同 · 0.9</span></li>
+<li>李华 — 担任法定代表人 → 上海远景贸易有限公司 <span class='pill'>01_买卖合同 · 0.9</span></li>
+<li>王强 — 签字确认 → HS-2023-0310交货确认单 <span class='pill'>03_交货确认单 · 0.9</span></li>
+<li>王强 — 收货确认 → 上海远景贸易有限公司收货并确认货物数量、规格与合同约定一致且质量合格 <span class='pill'>03_交货确认单 · 0.8</span></li>
+<li>李华 — 担任总经理 → 上海远景贸易有限公司 <span class='pill'>04_催款函 · 0.85</span></li>
+<li>赵磊 — 担任销售经理 → 北京华盛科技有限公司 <span class='pill'>04_催款函 · 0.8</span></li>
+<li>陈静 — 担任财务联系人 → 北京华盛科技有限公司 <span class='pill'>06_对账单 · 0.8</span></li>
+</ul></div>
+<p class='note'>“李总”在聊天中同时指 李华（远景总经理）与 鼎盛公司李总；图谱未强行合并，作为待人工确认的指代歧义保留。</p>
+</div></div></section>
+<section><h2><span class='n'>3</span>合同与金额</h2>
+<p class='lead'><b>HS-2023-0310 / 电子产品买卖合同</b> · 签订 2023-03-10 · 总价 ¥1,200,000 · 收货后 30 日内付清（即 2023-05-15 前）</p>
+<table><thead><tr><th>金额项</th><th class='num'>数值</th><th>日期</th><th>证据来源</th><th>跨文档一致性</th></tr></thead><tbody>
+<tr><td>合同总价</td><td class='num'>¥1,200,000</td><td>—</td><td>01/04/06/00</td><td class='ok'>一致</td></tr>
+<tr><td>已付首付款</td><td class='num'>¥350,000</td><td>2023-05-20</td><td>02 银行回单 / 06 对账单</td><td class='ok'>一致</td></tr>
+<tr><td>欠款本金</td><td class='num'>¥850,000</td><td>—</td><td>00/04/06</td><td class='ok'>一致</td></tr>
+<tr><td>违约金（截至 2023-07-01）</td><td class='num'>¥19,975</td><td>—</td><td>06 对账单（47 天 × 0.05%）</td><td class='amber'>与 04/00 起算日口径冲突</td></tr>
+<tr><td>欠款合计（截至 2023-07-01）</td><td class='num'>¥869,975</td><td>—</td><td>06 对账单</td><td class='ok'>一致</td></tr>
+</tbody></table>
+<p class='note'>金额链路与 4 份文书一致：合同 1,200,000 − 已付 350,000 = 欠款 850,000；截至 2023-07-01 违约金 19,975，合计 869,975。</p>
+</section>
+<section><h2><span class='n'>4</span>货物明细：原文 vs 抽取</h2>
+<p class='lead'>10/12 项属性正确（83.3%）。2/2 处错误可在 W3 改写记录里对上 —— 抽取值本身被质量层改过，不是模型抄错行。</p>
+<table><thead><tr><th>品名</th><th>规格</th><th class='num'>数量</th><th class='num'>单价</th><th class='num'>原文金额</th><th>抽取核对</th></tr></thead><tbody>
+<tr><td>集成电路芯片</td><td>IC-X200</td><td class='num'>5000</td><td class='num'>¥120</td><td class='num'>¥600,000</td><td class='ok'>✅ 一致</td></tr>
+<tr><td>电容器</td><td>CAP-100uF</td><td class='num'>10000</td><td class='num'>¥15</td><td class='num'>¥150,000</td><td class='ok'>✅ 一致</td></tr>
+<tr><td>电阻器</td><td>RES-10K</td><td class='num'>20000</td><td class='num'>¥2.50</td><td class='num'>¥50,000</td><td class='bad'>❌ 金额 抽取 ¥150,000（应为 ¥50,000）</td></tr>
+<tr><td>连接器</td><td>CON-TYPEC</td><td class='num'>8000</td><td class='num'>¥50</td><td class='num'>¥400,000</td><td class='bad'>❌ 金额 抽取 ¥600,000（应为 ¥400,000）</td></tr>
+</tbody></table>
+<p class='note'>错误链路：LLM 原始抽取 50,000 / 400,000 正确 → W3 近邻消歧把 50,000元 合并到 150,000元、400,000元 合并到 600,000元 → 关系里的引用被改写。定性结论是<b>质量层引入</b>，而非表格解析问题。</p>
+</section>
+<section><h2><span class='n'>5</span>事件时间线</h2>
+<p class='lead'>44 个去重事件；17/52 条日期链接可疑，去重后 <b class='bad'>15</b> 条时间线事件被标记，并给出原文应有日期。完整版见 <code>timeline.csv</code>。</p>
+<div class='tl'><table><thead><tr><th>日期</th><th>事件</th><th>来源</th><th>核对</th></tr></thead><tbody>
+<tr><td class='num'>2023-03-10</td><td>上海远景贸易有限公司与北京华盛科技有限公司签订电子产品买卖合同</td><td><span class='pill'>06_对账单</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-03-10</td><td>北京华盛科技有限公司与上海远景贸易有限公司签订《电子产品买卖合同》</td><td><span class='pill'>00_案件说明、04_催款函</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-04-15</td><td>上海远景贸易有限公司应在收到货物后30日内付清剩余货款850,000元</td><td><span class='pill'>04_催款函</span></td><td><span class='pill bad'>⚠ 应为 2023-05-15</span></td></tr>
+<tr><td class='num'>2023-04-15</td><td>上海远景贸易有限公司收货并确认货物数量、规格与合同约定一致且质量合格</td><td><span class='pill'>03_交货确认单</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-04-15</td><td>上海远景贸易有限公司盖章确认收货</td><td><span class='pill'>03_交货确认单</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-04-15</td><td>上海远景贸易有限公司签收全部货物</td><td><span class='pill'>06_对账单</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-04-15</td><td>北京华盛科技有限公司向上海远景贸易有限公司交付全部货物</td><td><span class='pill'>04_催款函、06_对账单</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-04-15</td><td>北京华盛科技有限公司向上海远景贸易有限公司交付集成电路芯片等货物</td><td><span class='pill'>03_交货确认单</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-04-15</td><td>王强签字确认收货</td><td><span class='pill'>03_交货确认单</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-04-18</td><td>华盛公司向远景公司交付货物并由王主管签署交货确认单</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-04-18</td><td>李华安排远景公司仓库验收货物</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-04-18</td><td>赵磊要求远景公司于2023年5月15日前支付剩余货款85万元</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-05-15</td><td>上海远景贸易有限公司应按日万分之五支付逾期付款违约金</td><td><span class='pill'>04_催款函</span></td><td><span class='pill bad'>⚠ 应为 2023-05-16</span></td></tr>
+<tr><td class='num'>2023-05-15</td><td>上海远景贸易有限公司支付首付款350,000元</td><td><span class='pill'>04_催款函</span></td><td><span class='pill bad'>⚠ 应为 2023-05-20</span></td></tr>
+<tr><td class='num'>2023-05-15</td><td>李华以未全检为由请求缓付尾款</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill bad'>⚠ 应为 2023-05-08</span></td></tr>
+<tr><td class='num'>2023-05-15</td><td>李华承诺2023年8月底前付清尾款</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill bad'>⚠ 应为 2023-07-05</span></td></tr>
+<tr><td class='num'>2023-05-15</td><td>李华称远景公司已于2023年5月初支付首付款</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill bad'>⚠ 应为 2023-05-22</span></td></tr>
+<tr><td class='num'>2023-05-15</td><td>赵磊主张交货确认单已签署质量合格</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill bad'>⚠ 应为 2023-05-08</span></td></tr>
+<tr><td class='num'>2023-05-15</td><td>赵磊催告远景公司尾款及保证协议未到位</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill bad'>⚠ 应为 2023-07-05</span></td></tr>
+<tr><td class='num'>2023-05-15</td><td>赵磊告知合同约定收货后30天内付款并说明质量问题走售后流程不影响付款义务</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill bad'>⚠ 应为 2023-05-08</span></td></tr>
+<tr><td class='num'>2023-05-15</td><td>赵磊查明首付款于2023年5月20日到账</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill bad'>⚠ 会话日 2023-05-22</span></td></tr>
+<tr><td class='num'>2023-05-15</td><td>赵磊确认收到远景公司首付款35万元</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill bad'>⚠ 应为 2023-05-22</span></td></tr>
+<tr><td class='num'>2023-05-15</td><td>赵磊表示华盛公司已多次给予远景公司付款宽限</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill bad'>⚠ 应为 2023-07-05</span></td></tr>
+<tr><td class='num'>2023-05-15</td><td>赵磊警告若2023年7月15日前未收到款将走法律程序</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill bad'>⚠ 会话日 2023-07-05</span></td></tr>
+<tr><td class='num'>2023-05-15</td><td>远景公司使用部分货物发现集成电路芯片质量不稳定并有芯片烧毁</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill bad'>⚠ 应为 2023-05-08</span></td></tr>
+<tr><td class='num'>2023-05-16</td><td>上海远景贸易有限公司逾期未付应收余款850,000.00元</td><td><span class='pill'>06_对账单</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-05-16</td><td>北京华盛科技有限公司向上海远景贸易有限公司发出催款函</td><td><span class='pill'>04_催款函</span></td><td><span class='pill bad'>⚠ 应为 2023-06-15</span></td></tr>
+<tr><td class='num'>2023-05-20</td><td>上海远景贸易有限公司向北京华盛科技有限公司支付首付款350,000.00元</td><td><span class='pill'>06_对账单</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-05-20</td><td>上海远景贸易有限公司向北京华盛科技有限公司跨行转账支付合同首期货款（交易成功）</td><td><span class='pill'>02_付款凭证</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-06-10</td><td>李华以远景公司现金流紧张为由请求宽限付款</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-06-10</td><td>李华提议由鼎盛公司李总为尾款提供担保</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-06-10</td><td>赵磊催告远景公司支付逾期尾款85万元</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-06-10</td><td>赵磊提示远景公司合同约定违约金</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-06-20</td><td>李华确认收到催款函并称正在安排付款</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-06-20</td><td>李华称鼎盛公司李总基本同意担保并拟签署保证协议</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-06-20</td><td>赵磊询问李华是否收到催款函</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-06-20</td><td>赵磊询问鼎盛公司担保事项进展</td><td><span class='pill'>05_微信聊天记录</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-06-22</td><td>北京华盛科技有限公司要求上海远景贸易有限公司在收到本函后7日内支付剩余货款850,000元</td><td><span class='pill'>04_催款函</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-07-01</td><td>北京华盛科技有限公司向上海远景贸易有限公司出具对账单</td><td><span class='pill'>06_对账单</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-07-01</td><td>北京华盛科技有限公司指定陈静为财务联系人</td><td><span class='pill'>06_对账单</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-07-01</td><td>北京华盛科技有限公司确认上海远景贸易有限公司欠款合计869,975.00元</td><td><span class='pill'>06_对账单</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-07-01</td><td>北京华盛科技有限公司要求上海远景贸易有限公司在收到对账单后3日内联系</td><td><span class='pill'>06_对账单</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-07-01</td><td>北京华盛科技有限公司要求上海远景贸易有限公司尽快安排付款</td><td><span class='pill'>06_对账单</span></td><td><span class='pill good'>✓</span></td></tr>
+<tr><td class='num'>2023-07-01</td><td>北京华盛科技有限公司计算截至2023年7月1日应付违约金19,975.00元</td><td><span class='pill'>06_对账单</span></td><td><span class='pill good'>✓</span></td></tr>
+</tbody></table></div>
+<div class='two' style='margin-top:14px'>
+<div class='finding'><div class='hd'>关键事件日期核对 <span>6/10</span></div><ul>
+<li>✅ 2023-03-10 签订合同 → 实际 2023-03-10</li>
+<li>✅ 2023-04-15 交货（交货确认单） → 实际 2023-04-15</li>
+<li>✅ 2023-04-18 微信确认收货 → 实际 2023-04-18</li>
+<li>❌ 2023-05-08 质量异议（芯片烧毁） → 实际 2023-05-15</li>
+<li>✅ 2023-05-20 首付款到账（对账单口径） → 实际 2023-05-20</li>
+<li>✅ 2023-06-10 催告尾款 → 实际 2023-06-10</li>
+<li>❌ 2023-06-15 发出催款函 → 实际 2023-05-16</li>
+<li>✅ 2023-07-01 对账 → 实际 2023-07-01</li>
+<li>❌ 2023-07-05 起诉警告 → 实际 2023-05-15</li>
+<li>❌ 2023-07-05 承诺 8 月底付清 → 实际 2023-05-15</li>
+</ul></div>
+<div class='finding'><div class='hd'>偏差模式（按改写链拆分）</div><ul><li><b>第一级 · 关系引用混淆匹配</b>（10 次，全部涉及日期）：5/8→5/20、5/22→5/20、7/5→7/15，Jaccard≈0.88~1.00 直接把关系引用吸到别的日期实体。</li><li><b>第二级 · W3 近邻合并</b>（9 次日期合并）：再把这些日期二次合并到 5/15、4/15、5/16。</li><li>两级串联后，<b>17/52</b> 条日期链接错位；逐条都能复现完整改写链（见质量发现 Q2）。</li><li>结论：先断开关系引用的混淆匹配，再给 W3 加值类型硬约束；两步都是确定性的，不需要换模型。</li></ul></div>
+</div></section>
+<section><h2><span class='n'>6</span>跨文书矛盾</h2>
+<p class='lead'>每条矛盾都保留双方表述，不做调和；图谱只负责“同时呈现 + 指回证据”。</p>
+<div class='conf'><div><span class='badge'>严重度 高</span> <span class='pill'>时间矛盾</span></div><h3>C1 · 首付款支付时间：&#x27;5 月初&#x27; vs 银行回单 &#x27;5 月 20 日&#x27;</h3>
+<p class='kv'><b>为什么重要：</b>直接影响&#x27;是否逾期&#x27;与违约金起算，也影响被告抗辩可信度</p>
+<div class='claim'><div class='who'>05_微信聊天记录 · 李华</div><div><b>5 月初就打过去了，怎么才到账</b></div><div class='q'>“李华：应该的，5 月初就打过去了，怎么才到账？”</div></div>
+<div class='claim'><div class='who'>05_微信聊天记录 · 赵磊</div><div><b>查账为 5 月 20 日到账</b></div><div class='q'>“赵磊：我们查到是 5 月 20 号到账的。”</div></div>
+<div class='claim'><div class='who'>02_付款凭证 · 银行回单</div><div><b>交易日期 2023-05-20 14:32:18</b></div><div class='q'>“交易日期：2023-05-20”</div></div>
+<p class='kv'><b>图谱表现：</b>02 银行回单与 06 对账单把到账日写为 2023-05-20；但 05 的&#x27;首付款35万元 --到账于--&gt; 2023年5月15日&#x27;把日期挂错，矛盾点在图谱里反而被掩盖</p>
+<p class='kv'><b>复核结论：</b>以银行回单为准：2023-05-20 到账；&#x27;5 月初&#x27;为被告方口头陈述</p></div>
+<div class='conf'><div><span class='badge'>严重度 高</span> <span class='pill'>事实矛盾</span></div><h3>C2 · 货物质量：&#x27;质量合格&#x27; vs &#x27;芯片烧毁&#x27;</h3>
+<p class='kv'><b>为什么重要：</b>决定被告能否以质量瑕疵抗辩、能否主张减价/退货，是本案核心争点</p>
+<div class='claim'><div class='who'>03_交货确认单 · 远景公司（盖章）</div><div><b>检验数量、规格一致，质量合格；无损坏、无短缺</b></div><div class='q'>“本人已收到上述全部货物，经检验数量、规格与合同约定一致，质量合格。”</div></div>
+<div class='claim'><div class='who'>05_微信聊天记录 · 李华</div><div><b>使用部分货物后发现芯片个别质量不稳定，有几块烧了</b></div><div class='q'>“李华：这批货我们用了一部分，发现集成电路芯片有个别质量不稳定，有几块烧了。”</div></div>
+<div class='claim'><div class='who'>05_微信聊天记录 · 李华</div><div><b>当时未全检，后来使用才发现</b></div><div class='q'>“李华：当时没全检，后来用的时候才发现的。”</div></div>
+<p class='kv'><b>图谱表现：</b>03 的事件&#x27;收货并确认质量合格&#x27;与 05 的事件&#x27;发现质量不稳定/芯片烧毁&#x27;均完整保留，未做任何调和或删除</p>
+<p class='kv'><b>复核结论：</b>书证（交货确认单）优先，但被告质量异议已形成书面/聊天记录，需鉴定或售后记录佐证</p></div>
+<div class='conf'><div><span class='badge'>严重度 高</span> <span class='pill'>状态矛盾</span></div><h3>C3 · 担保是否已生效：诉状称&#x27;已提供连带保证&#x27; vs 聊天记录&#x27;仅口头同意&#x27;</h3>
+<p class='kv'><b>为什么重要：</b>决定第三人鼎盛公司是否承担连带责任；若无书面保证合同，诉请第 3 项缺乏依据</p>
+<div class='claim'><div class='who'>00_案件说明 · 起诉状</div><div><b>第三人鼎盛公司为被告债务提供连带责任保证</b></div><div class='q'>“第三人鼎盛公司为被告上述债务提供连带责任保证。”</div></div>
+<div class='claim'><div class='who'>05_微信聊天记录 · 李华（6/20）</div><div><b>李总基本同意，过两天签保证协议</b></div><div class='q'>“李华：李总那边基本同意了，过两天签个保证协议。”</div></div>
+<div class='claim'><div class='who'>05_微信聊天记录 · 赵磊（7/5）</div><div><b>保证协议仍未收到</b></div><div class='q'>“赵磊：已经 7 月份了，尾款还是没到账，保证协议也没收到。”</div></div>
+<p class='kv'><b>图谱表现：</b>00 的&#x27;深圳鼎盛担保有限公司 --担保--&gt; 上海远景贸易有限公司&#x27; 与 05 的&#x27;鼎盛公司李总 --拟担保--&gt; 尾款85万元&#x27;、&#x27;--拟签署--&gt; 保证协议&#x27; 同时存在，图谱未把&#x27;拟担保&#x27;升级成&#x27;已担保&#x27;</p>
+<p class='kv'><b>复核结论：</b>诉状表述与沟通记录不一致，需调取保证合同；否则只能主张缔约过失/保证意向</p></div>
+<div class='conf'><div><span class='badge'>严重度 中</span> <span class='pill'>口径矛盾</span></div><h3>C4 · 违约金起算日：催款函/对账单 2023-05-16 vs 起诉状 2023-06-16</h3>
+<p class='kv'><b>为什么重要：</b>影响违约金金额：按日万分之五计，1 个月约 12,750 元；属于原告诉请口径不一致</p>
+<div class='claim'><div class='who'>04_催款函 · 催款函</div><div><b>自 2023 年 5 月 16 日起计算</b></div><div class='q'>“贵司应按日万分之五支付逾期付款违约金，自 2023 年 5 月 16 日起计算至实际清偿之日止”</div></div>
+<div class='claim'><div class='who'>06_对账单 · 对账单</div><div><b>逾期 47 天（自 2023-05-16 起算），违约金 19,975 元</b></div><div class='q'>“逾期天数：47 天（自 2023 年 5 月 16 日起算）”</div></div>
+<div class='claim'><div class='who'>00_案件说明 · 起诉状</div><div><b>自 2023 年 6 月 16 日起计算</b></div><div class='q'>“按日万分之五，自 2023 年 6 月 16 日起计算至实际清偿之日止”</div></div>
+<p class='kv'><b>图谱表现：</b>04 的 &#x27;--应付违约金--&gt;&#x27; vt 起点为 2023-05-16；00 的&#x27;逾期付款违约金&#x27;作为金额实体被抽出，但&#x27;2023-06-16&#x27;未成为其属性边（诉请口径未结构化）</p>
+<p class='kv'><b>复核结论：</b>以合同约定与催款函为准（2023-05-16 起算）；起诉状改为 6-16 起算属于让步/口径调整，需在诉状中说明</p></div>
+</section>
+<section><h2><span class='n'>7</span>可信度指标</h2>
+<p class='lead'>所有指标都有金标准与分母，可随数据重算；口径写在表内。</p>
+<table><thead><tr><th>指标</th><th class='num'>分子/分母</th><th class='num'>结果</th><th>口径</th></tr></thead><tbody>
+<tr><td>实体证据可回溯</td><td class='num'>202/202</td><td class='num good'>100.0%</td><td>证据原文去空白/标点后完全命中原文</td></tr>
+<tr><td>关系证据可回溯</td><td class='num'>275/275</td><td class='num good'>100.0%</td><td>同上；不做模糊匹配</td></tr>
+<tr><td>关键事实覆盖</td><td class='num'>9/10</td><td class='num '>90.0%</td><td>10 条金标准事实，从合同号到诉请金额</td></tr>
+<tr><td>货物属性准确</td><td class='num'>10/12</td><td class='num bad'>83.3%</td><td>交货确认单原表 12 项属性</td></tr>
+<tr><td>关键事件日期准确</td><td class='num'>6/10</td><td class='num bad'>60.0%</td><td>10 个关键事件的实际“发生于”日期</td></tr>
+<tr><td>日期链接正确</td><td class='num'>35/52</td><td class='num bad'>67.3%</td><td>证据原文日期 + 聊天时间戳双重核对</td></tr>
+<tr><td>本体类型符合</td><td class='num'>149/162</td><td class='num '>92.0%</td><td>本体 6 类；额外出现地点/机构/人物/文件</td></tr>
+<tr><td>业务谓词占比</td><td class='num'>137/275</td><td class='num bad'>49.8%</td><td>通用槽位谓词（发生于/涉及…）占全部关系</td></tr>
+</tbody></table>
+<div class='two' style='margin-top:16px'><div><h3 style='font-size:14px;margin:0 0 8px'>实体类型分布</h3><div class='bars'>
+<div class='bar'><span>事件</span><div class='track'><div class='fill' style='width:100.0%'></div></div><span class='num'>79</span></div>
+<div class='bar'><span>金额</span><div class='track'><div class='fill' style='width:39.2%'></div></div><span class='num'>31</span></div>
+<div class='bar'><span>日期</span><div class='track'><div class='fill' style='width:22.8%'></div></div><span class='num'>18</span></div>
+<div class='bar'><span>合同</span><div class='track'><div class='fill' style='width:11.4%'></div></div><span class='num'>9</span></div>
+<div class='bar'><span>当事人</span><div class='track'><div class='fill' style='width:8.9%'></div></div><span class='num'>7</span></div>
+<div class='bar'><span>货物</span><div class='track'><div class='fill' style='width:6.3%'></div></div><span class='num'>5</span></div>
+<div class='bar'><span>地点</span><div class='track'><div class='fill' style='width:7.6%'></div></div><span class='num'>6</span></div>
+<div class='bar'><span>机构</span><div class='track'><div class='fill' style='width:5.1%'></div></div><span class='num'>4</span></div>
+<div class='bar'><span>人物</span><div class='track'><div class='fill' style='width:2.5%'></div></div><span class='num'>2</span></div>
+<div class='bar'><span>文件</span><div class='track'><div class='fill' style='width:1.3%'></div></div><span class='num'>1</span></div>
+</div></div><div><h3 style='font-size:14px;margin:0 0 8px'>Top 谓词</h3><div class='bars'>
+<div class='bar'><span>发生于</span><div class='track'><div class='fill w' style='width:100.0%'></div></div><span class='num'>48</span></div>
+<div class='bar'><span>涉及金额</span><div class='track'><div class='fill w' style='width:89.6%'></div></div><span class='num'>43</span></div>
+<div class='bar'><span>涉及合同</span><div class='track'><div class='fill w' style='width:56.2%'></div></div><span class='num'>27</span></div>
+<div class='bar'><span>涉及货物</span><div class='track'><div class='fill w' style='width:35.4%'></div></div><span class='num'>17</span></div>
+<div class='bar'><span>签订</span><div class='track'><div class='fill' style='width:16.7%'></div></div><span class='num'>8</span></div>
+<div class='bar'><span>交货</span><div class='track'><div class='fill' style='width:12.5%'></div></div><span class='num'>6</span></div>
+<div class='bar'><span>付款</span><div class='track'><div class='fill' style='width:10.4%'></div></div><span class='num'>5</span></div>
+<div class='bar'><span>签署</span><div class='track'><div class='fill' style='width:8.3%'></div></div><span class='num'>4</span></div>
+<div class='bar'><span>欠款</span><div class='track'><div class='fill' style='width:8.3%'></div></div><span class='num'>4</span></div>
+<div class='bar'><span>催款</span><div class='track'><div class='fill' style='width:8.3%'></div></div><span class='num'>4</span></div>
+</div><p class='note'>橙色为通用槽位谓词，共 137/275（49.8%），业务谓词不足一半。</p></div></div>
+</section>
+<section><h2><span class='n'>8</span>质量发现（全部可复核）</h2>
+<p class='lead'>以下问题全部可用 <code>quality_findings.json</code> 复算；不是主观评价。</p>
+<div class='finding'><div class='hd'>Q0 W3 近邻消歧把不同日期/金额合并成同一实体，并改写关系引用 <span>16 处（16/22 次近邻合并）</span></div>
+<ul>
+<li>docId: 00_案件说明；type: amount</li>
+<li>docId: 01_买卖合同；type: amount</li>
+<li>docId: 03_交货确认单；type: amount</li>
+</ul>
+<p class='note'>字符集 Jaccard/SequenceMatcher 对只差数字的字符串几乎满分：&#x27;2023年5月16日&#x27; vs &#x27;2023年5月15日&#x27; 字符集合相同 → sim=1.00；&#x27;50,000元&#x27; vs &#x27;150,000元&#x27; → sim=0.93。合并后关系里的引用被替换，证据句里的原文值却仍是旧值，审计时表现为&#x27;日期/金额挂错&#x27;。</p>
+</div>
+<div class='finding'><div class='hd'>Q1 W3 事件名合并会改变论元归属，并可能产生自环 <span>2 处</span></div>
+<ul>
+<li>docId: 01_买卖合同；relation: 上海远景贸易有限公司向北京华盛科技有限公司支付剩余货款人民币850,000元 --涉及金额--&gt; 首付款人民币350,000元；problem: 事件 &#x27;支付剩余货款 850,000&#x27; 被挂上 &#x27;首付款 350,000&#x27; 金额：两个事件名相似度 0.91，W3 把它们合并后论元归属改变</li>
+<li>docId: 04_催款函；relation: 电子产品买卖合同第二条第三款 --属于--&gt; 电子产品买卖合同第二条第三款；problem: 自环边：&#x27;电子产品买卖合同第二条&#x27; 与 &#x27;…第二条第三款&#x27; 被合并后，关系两端变成同一条款（W3 之后没有自环兜底）</li>
+</ul>
+</div>
+<div class='finding'><div class='hd'>Q2 事件日期挂错：&#x27;发生于&#x27; 的目标日期与证据原文日期不一致 <span>17 处（17/52）</span></div>
+<ul>
+<li>docId: 04_催款函；event: 上海远景贸易有限公司应在收到货物后30日内付清剩余货款850,000元；linkedDate: 2023-04-15；expectedDate: 2023-05-15；w3: 2023年5月15日→2023年4月15日；chain: 2023年5月15日(w3)</li>
+<li>docId: 04_催款函；event: 上海远景贸易有限公司支付首付款350,000元；linkedDate: 2023-05-15；expectedDate: 2023-05-20；w3: 2023年5月20日→2023年5月15日；chain: 2023年5月20日(w3)</li>
+<li>docId: 04_催款函；event: 北京华盛科技有限公司向上海远景贸易有限公司发出催款函；linkedDate: 2023-05-16；expectedDate: 2023-06-15；w3: 2023年6月15日→2023年5月16日；chain: 2023年6月15日(w3)</li>
+</ul>
+<p class='note'>17/17 条的链接日期都能由改写链完整复现：13 条是『关系引用混淆匹配（Jaccard≥0.80/名称包含）→ W3 近邻合并』的二次改写，其余 4 条为单次 W3 合并；无法归因到改写的 0 条</p>
+</div>
+<div class='finding'><div class='hd'>Q3 货物金额错挂：W3 把 50,000/400,000 改写成 150,000/600,000 <span>2 处（10/12）</span></div>
+<ul>
+<li>goods: 电阻器；attribute: 金额；expected: 50000.0；extracted: 150000.0；w3: 50,000元→150,000元；relation: 电阻器（RES-10K） --金额为--&gt; 150,000元</li>
+<li>goods: 连接器；attribute: 金额；expected: 400000.0；extracted: 600000.0；w3: 400,000元→600,000元；relation: 连接器（CON-TYPEC） --金额为--&gt; 600,000元</li>
+</ul>
+<p class='note'>两处错误的原值都以 loser 出现在 W3 改写记录里，说明 LLM 原始抽取的金额是对的；错误由质量层引入，而非表格串行</p>
+</div>
+<div class='finding'><div class='hd'>Q4 实体类型漂移（本体外类型） <span>13 处（13/162）</span></div>
+<ul>
+<li>type: 地点；count: 6</li>
+<li>type: 机构；count: 4</li>
+<li>type: 人物；count: 2</li>
+</ul>
+<p class='note'>本体仅定义 当事人/金额/合同/货物/日期/事件；模型额外产出 地点、机构、人物、文件，属于合理但不受控的扩展</p>
+</div>
+<div class='finding'><div class='hd'>Q5 跨文档实体碎片化 <span>9 处（归并后 162 个节点 / 原始表面形式 171）</span></div>
+<ul>
+<li>canonical: 北京华盛科技有限公司；surfaces: [&#x27;北京华盛科技有限公司&#x27;, &#x27;华盛公司&#x27;]</li>
+<li>canonical: 上海远景贸易有限公司；surfaces: [&#x27;上海远景贸易有限公司&#x27;, &#x27;远景公司&#x27;]</li>
+<li>canonical: 深圳鼎盛担保有限公司；surfaces: [&#x27;深圳鼎盛担保有限公司&#x27;, &#x27;鼎盛公司&#x27;]</li>
+</ul>
+<p class='note'>图谱按 (canonicalName,type,modelId) MERGE，&#x27;华盛公司&#x27; 与 &#x27;北京华盛科技有限公司&#x27; 在 Neo4j 中仍是两个节点</p>
+</div>
+<div class='finding'><div class='hd'>Q6 谓词以&#x27;通用槽位&#x27;为主，业务谓词稀疏 <span>137 处（137/275）</span></div>
+<ul>
+<li>predicate: 发生于；count: 48</li>
+<li>predicate: 涉及金额；count: 43</li>
+<li>predicate: 涉及合同；count: 27</li>
+</ul>
+<p class='note'>落地业务需要把&#x27;涉及金额/发生于&#x27;装配成业务模板（如 付款(合同, 金额, 日期)），否则图谱不可直接用于问答/核赔</p>
+</div>
+<div class='finding'><div class='hd'>Q7 低置信关系需人工复核 <span>4 处（4/275）</span></div>
+<ul>
+<li>docId: 02_付款凭证；relation: 中国工商银行 --出具--&gt; 中国工商银行电子回单</li>
+<li>docId: 05_微信聊天记录；relation: 华盛公司与远景公司之间的货物买卖合同 --约定--&gt; 赵磊告知合同约定收货后30天内付款并说明质量问题走售后流程不影响付款义务</li>
+<li>docId: 06_对账单；relation: 上海远景贸易有限公司 --签收--&gt; 电子产品</li>
+</ul>
+</div>
+<div class='finding'><div class='hd'>Q8 关系引用混淆匹配：把关系里的日期/名称改写成另一个实体 <span>10 处（10 次改写，其中 10 次涉及日期）</span></div>
+<ul>
+<li>docId: 05_微信聊天记录</li>
+<li>docId: 05_微信聊天记录</li>
+<li>docId: 05_微信聊天记录</li>
+</ul>
+<p class='note'>_parse_relations 在对齐 subject/object 时，第 3 级用『名称包含』、第 4 级用 Jaccard≥0.80，两者都会把只有数字不同的日期（5/8→5/20、5/22→5/20、7/5→7/15）直接吸附到别的实体；随后 W3 再把它们二次合并到 5/15，最终造成 13 条日期错挂。</p>
+</div>
+</section>
+<section><h2><span class='n'>9</span>这件事的产品含义</h2>
+<p class='lead'>从“抽取平台”到“可交付的案件事实底稿”，差的是后处理与业务模板，不是模型。</p>
+<div class='grid2'><div class='finding'><div class='hd'>已经能卖的交付物</div><ul><li><b>案件事实底稿</b>：主体、金额、货物、时间线，逐条可回原文</li><li><b>矛盾清单</b>：4 类冲突（时间/事实/状态/口径），带双方引文与复核建议</li><li><b>证据索引</b>：每条关系带 docId + evidenceText，可直接挂回卷宗页码</li><li><b>可审计的抽取</b>：100% 证据命中率，人工只复核被标记的 17 条日期与 2 项金额</li></ul></div>
+<div class='finding'><div class='hd'>还不能卖的部分</div><ul><li>W3 值改写造成的日期/金额系统性错误（P0，见下一节）</li><li>跨文档同一主体仍是多节点，聚合查询会重复计数</li><li>因果链 0 条：按你的要求不补边，需要人工确认或后续图算法</li><li>谓词泛化：近一半关系是“涉及金额/发生于”，无法直接支撑业务问答</li></ul></div></div>
+<table style='margin-top:16px'><thead><tr><th>优先级</th><th>问题</th><th>动作</th><th>验收标准</th></tr></thead><tbody>
+<tr><td>P0</td><td>值改写（W3 16 次 + 引用混淆 10 次）</td><td>阶段 2 引用对齐与 W3 共用一个值类型防火墙：日期/金额/编号只允许完全相等合并；改写后证据必须仍含新引用；别名做传递闭包 + 自环兜底</td><td>值改写 = 0，货物属性 12/12</td></tr>
+<tr><td>P0</td><td>日期挂错 17/52</td><td>阶段 2 注入文档内日期锚点；W2.5 校验“事件日期 ∈ 证据/锚点日期集合”（只标记不补边）</td><td>关键事件日期准确率 ≥ 90%</td></tr>
+<tr><td>P0</td><td>跨文档实体碎片化</td><td>全局别名词典 + 类型一致 MERGE + 审核别名表</td><td>同一主体在 Neo4j 中只有 1 个节点</td></tr>
+<tr><td>P1</td><td>谓词泛化</td><td>按业务模板（付款/交货/担保/催告）做谓词归一与槽位装配</td><td>业务谓词占比 ≥ 70%</td></tr>
+<tr><td>P1</td><td>矛盾检测依赖人工规则</td><td>把 4 类矛盾抽象为可配置规则（时间/主体/金额/状态）</td><td>新案件零配置可跑</td></tr>
+</tbody></table></section>
+<footer>数据来源：docs/case_study/contract_dispute_001 · 由 build_case_view.py / render_case_study.py 生成，所有数字来自 metrics.json</footer>
+</div></body></html>

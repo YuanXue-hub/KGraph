@@ -1,0 +1,2504 @@
+{
+  "entities": [
+    {
+      "name": "交货确认单",
+      "evidenceText": "交货确认单",
+      "type": "合同",
+      "span": {
+        "start": 0,
+        "end": 4
+      },
+      "evidenceSpans": [
+        {
+          "start": 0,
+          "end": 4
+        }
+      ]
+    },
+    {
+      "name": "HS-2023-0310合同",
+      "evidenceText": "合同编号：HS-2023-0310",
+      "type": "合同",
+      "span": {
+        "start": 7,
+        "end": 23
+      },
+      "evidenceSpans": [
+        {
+          "start": 7,
+          "end": 23
+        }
+      ]
+    },
+    {
+      "name": "2023年4月15日",
+      "evidenceText": "交货日期：2023 年 4 月 15 日",
+      "type": "日期",
+      "span": {
+        "start": 25,
+        "end": 44
+      },
+      "evidenceSpans": [
+        {
+          "start": 25,
+          "end": 44
+        }
+      ]
+    },
+    {
+      "name": "上海市浦东新区世纪大道100号远景公司仓库",
+      "evidenceText": "交货地点：上海市浦东新区世纪大道 100 号远景公司仓库",
+      "type": "地点",
+      "span": {
+        "start": 46,
+        "end": 73
+      },
+      "evidenceSpans": [
+        {
+          "start": 46,
+          "end": 73
+        }
+      ]
+    },
+    {
+      "name": "北京华盛科技有限公司",
+      "evidenceText": "发货方：北京华盛科技有限公司",
+      "type": "当事人",
+      "span": {
+        "start": 76,
+        "end": 89
+      },
+      "evidenceSpans": [
+        {
+          "start": 76,
+          "end": 89
+        }
+      ]
+    },
+    {
+      "name": "上海远景贸易有限公司",
+      "evidenceText": "收货方：上海远景贸易有限公司",
+      "type": "当事人",
+      "span": {
+        "start": 91,
+        "end": 104
+      },
+      "evidenceSpans": [
+        {
+          "start": 91,
+          "end": 104
+        }
+      ]
+    },
+    {
+      "name": "集成电路芯片 IC-X200",
+      "evidenceText": "1 | 集成电路芯片 | IC-X200 | 片 | 5000 | 120.00 | 600,000",
+      "type": "货物",
+      "span": {
+        "start": 154,
+        "end": 203
+      },
+      "evidenceSpans": [
+        {
+          "start": 154,
+          "end": 203
+        }
+      ]
+    },
+    {
+      "name": "电容器 CAP-100uF",
+      "evidenceText": "2 | 电容器 | CAP-100uF | 个 | 10000 | 15.00 | 150,000",
+      "type": "货物",
+      "span": {
+        "start": 205,
+        "end": 253
+      },
+      "evidenceSpans": [
+        {
+          "start": 205,
+          "end": 253
+        }
+      ]
+    },
+    {
+      "name": "电阻器 RES-10K",
+      "evidenceText": "3 | 电阻器 | RES-10K | 个 | 20000 | 2.50 | 50,000",
+      "type": "货物",
+      "span": {
+        "start": 255,
+        "end": 299
+      },
+      "evidenceSpans": [
+        {
+          "start": 255,
+          "end": 299
+        }
+      ]
+    },
+    {
+      "name": "连接器 CON-TYPEC",
+      "evidenceText": "4 | 连接器 | CON-TYPEC | 个 | 8000 | 50.00 | 400,000",
+      "type": "货物",
+      "span": {
+        "start": 301,
+        "end": 348
+      },
+      "evidenceSpans": [
+        {
+          "start": 301,
+          "end": 348
+        }
+      ]
+    },
+    {
+      "name": "HS-2023-0310合同项下全部货物",
+      "evidenceText": "上述全部货物",
+      "type": "货物",
+      "span": {
+        "start": 392,
+        "end": 397
+      },
+      "evidenceSpans": [
+        {
+          "start": 392,
+          "end": 397
+        }
+      ]
+    },
+    {
+      "name": "120.00元",
+      "evidenceText": "120.00",
+      "type": "金额",
+      "span": {
+        "start": 188,
+        "end": 193
+      },
+      "evidenceSpans": [
+        {
+          "start": 188,
+          "end": 193
+        }
+      ]
+    },
+    {
+      "name": "600,000元",
+      "evidenceText": "600,000",
+      "type": "金额",
+      "span": {
+        "start": 197,
+        "end": 203
+      },
+      "evidenceSpans": [
+        {
+          "start": 197,
+          "end": 203
+        }
+      ]
+    },
+    {
+      "name": "15.00元",
+      "evidenceText": "15.00",
+      "type": "金额",
+      "span": {
+        "start": 239,
+        "end": 243
+      },
+      "evidenceSpans": [
+        {
+          "start": 239,
+          "end": 243
+        }
+      ]
+    },
+    {
+      "name": "150,000元",
+      "evidenceText": "150,000",
+      "type": "金额",
+      "span": {
+        "start": 247,
+        "end": 253
+      },
+      "evidenceSpans": [
+        {
+          "start": 247,
+          "end": 253
+        }
+      ]
+    },
+    {
+      "name": "2.50元",
+      "evidenceText": "2.50",
+      "type": "金额",
+      "span": {
+        "start": 287,
+        "end": 290
+      },
+      "evidenceSpans": [
+        {
+          "start": 287,
+          "end": 290
+        }
+      ]
+    },
+    {
+      "name": "50,000元",
+      "evidenceText": "50,000",
+      "type": "金额",
+      "span": {
+        "start": 248,
+        "end": 253
+      },
+      "evidenceSpans": [
+        {
+          "start": 248,
+          "end": 253
+        }
+      ]
+    },
+    {
+      "name": "50.00元",
+      "evidenceText": "50.00",
+      "type": "金额",
+      "span": {
+        "start": 334,
+        "end": 338
+      },
+      "evidenceSpans": [
+        {
+          "start": 334,
+          "end": 338
+        }
+      ]
+    },
+    {
+      "name": "400,000元",
+      "evidenceText": "400,000",
+      "type": "金额",
+      "span": {
+        "start": 342,
+        "end": 348
+      },
+      "evidenceSpans": [
+        {
+          "start": 342,
+          "end": 348
+        }
+      ]
+    },
+    {
+      "name": "人民币壹佰贰拾万元整（¥1,200,000.00）",
+      "evidenceText": "人民币壹佰贰拾万元整（¥1,200,000.00）",
+      "type": "金额",
+      "span": {
+        "start": 354,
+        "end": 378
+      },
+      "evidenceSpans": [
+        {
+          "start": 354,
+          "end": 378
+        }
+      ]
+    },
+    {
+      "name": "王强",
+      "evidenceText": "收货人（签字）：王强（仓库主管）",
+      "type": "当事人",
+      "span": {
+        "start": 441,
+        "end": 456
+      },
+      "evidenceSpans": [
+        {
+          "start": 441,
+          "end": 456
+        }
+      ]
+    },
+    {
+      "name": "北京华盛科技有限公司向上海远景贸易有限公司发货",
+      "evidenceText": "发货方：北京华盛科技有限公司\n收货方：上海远景贸易有限公司",
+      "type": "事件",
+      "span": {
+        "start": 76,
+        "end": 104
+      },
+      "evidenceSpans": [
+        {
+          "start": 76,
+          "end": 104
+        }
+      ]
+    },
+    {
+      "name": "北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付HS-2023-0310合同项下货物",
+      "evidenceText": "合同编号：HS-2023-0310\n交货日期：2023 年 4 月 15 日\n交货地点：上海市浦东新区世纪大道 100 号远景公司仓库\n发货方：北京华盛科技有限公司\n收货方：上海远景贸易有限公司",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司收到全部货物",
+      "evidenceText": "本人已收到上述全部货物",
+      "type": "事件",
+      "span": {
+        "start": 387,
+        "end": 397
+      },
+      "evidenceSpans": [
+        {
+          "start": 387,
+          "end": 397
+        }
+      ]
+    },
+    {
+      "name": "上海远景贸易有限公司检验货物数量、规格与合同约定一致且质量合格",
+      "evidenceText": "经检验数量、规格与合同约定一致，质量合格",
+      "type": "事件",
+      "span": {
+        "start": 399,
+        "end": 418
+      },
+      "evidenceSpans": [
+        {
+          "start": 399,
+          "end": 418
+        }
+      ]
+    },
+    {
+      "name": "王强签收货物",
+      "evidenceText": "收货人（签字）：王强（仓库主管）",
+      "type": "事件",
+      "span": {
+        "start": 441,
+        "end": 456
+      },
+      "evidenceSpans": [
+        {
+          "start": 441,
+          "end": 456
+        }
+      ]
+    },
+    {
+      "name": "全部货物已入库且无损坏无短缺",
+      "evidenceText": "货物已全部入库，无损坏、无短缺",
+      "type": "事件",
+      "span": {
+        "start": 481,
+        "end": 495
+      },
+      "evidenceSpans": [
+        {
+          "start": 481,
+          "end": 495
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "head": "交货确认单",
+      "relation": "对应合同",
+      "tail": "HS-2023-0310合同",
+      "subjectType": "合同",
+      "objectType": "合同",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "合同编号：HS-2023-0310",
+      "evidenceSpans": [
+        {
+          "start": 7,
+          "end": 23
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "交货确认单"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "HS-2023-0310合同"
+      }
+    },
+    {
+      "head": "交货确认单",
+      "relation": "记载交货日期",
+      "tail": "2023年4月15日",
+      "subjectType": "合同",
+      "objectType": "日期",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "交货日期：2023 年 4 月 15 日",
+      "evidenceSpans": [
+        {
+          "start": 25,
+          "end": 44
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "交货确认单"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "2023年4月15日"
+      }
+    },
+    {
+      "head": "交货确认单",
+      "relation": "记载交货地点",
+      "tail": "上海市浦东新区世纪大道100号远景公司仓库",
+      "subjectType": "合同",
+      "objectType": "地点",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "交货地点：上海市浦东新区世纪大道 100 号远景公司仓库",
+      "evidenceSpans": [
+        {
+          "start": 46,
+          "end": 73
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "交货确认单"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "上海市浦东新区世纪大道100号远景公司仓库"
+      }
+    },
+    {
+      "head": "交货确认单",
+      "relation": "记载发货方",
+      "tail": "北京华盛科技有限公司",
+      "subjectType": "合同",
+      "objectType": "当事人",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "发货方：北京华盛科技有限公司",
+      "evidenceSpans": [
+        {
+          "start": 76,
+          "end": 89
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "交货确认单"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "北京华盛科技有限公司"
+      }
+    },
+    {
+      "head": "交货确认单",
+      "relation": "记载收货方",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "合同",
+      "objectType": "当事人",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "收货方：上海远景贸易有限公司",
+      "evidenceSpans": [
+        {
+          "start": 91,
+          "end": 104
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "交货确认单"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "上海远景贸易有限公司"
+      }
+    },
+    {
+      "head": "交货确认单",
+      "relation": "涉及货物",
+      "tail": "集成电路芯片 IC-X200",
+      "subjectType": "合同",
+      "objectType": "货物",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "1 | 集成电路芯片 | IC-X200 | 片 | 5000 | 120.00 | 600,000",
+      "evidenceSpans": [
+        {
+          "start": 154,
+          "end": 203
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "交货确认单"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "集成电路芯片 IC-X200"
+      }
+    },
+    {
+      "head": "集成电路芯片 IC-X200",
+      "relation": "单价为",
+      "tail": "120.00元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "1 | 集成电路芯片 | IC-X200 | 片 | 5000 | 120.00 | 600,000",
+      "evidenceSpans": [
+        {
+          "start": 154,
+          "end": 203
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "集成电路芯片 IC-X200"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "120.00元"
+      }
+    },
+    {
+      "head": "集成电路芯片 IC-X200",
+      "relation": "金额为",
+      "tail": "600,000元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "1 | 集成电路芯片 | IC-X200 | 片 | 5000 | 120.00 | 600,000",
+      "evidenceSpans": [
+        {
+          "start": 154,
+          "end": 203
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "集成电路芯片 IC-X200"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "600,000元"
+      }
+    },
+    {
+      "head": "交货确认单",
+      "relation": "涉及货物",
+      "tail": "电容器 CAP-100uF",
+      "subjectType": "合同",
+      "objectType": "货物",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "2 | 电容器 | CAP-100uF | 个 | 10000 | 15.00 | 150,000",
+      "evidenceSpans": [
+        {
+          "start": 205,
+          "end": 253
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "交货确认单"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "电容器 CAP-100uF"
+      }
+    },
+    {
+      "head": "电容器 CAP-100uF",
+      "relation": "单价为",
+      "tail": "15.00元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "2 | 电容器 | CAP-100uF | 个 | 10000 | 15.00 | 150,000",
+      "evidenceSpans": [
+        {
+          "start": 205,
+          "end": 253
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "电容器 CAP-100uF"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "15.00元"
+      }
+    },
+    {
+      "head": "电容器 CAP-100uF",
+      "relation": "金额为",
+      "tail": "150,000元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "2 | 电容器 | CAP-100uF | 个 | 10000 | 15.00 | 150,000",
+      "evidenceSpans": [
+        {
+          "start": 205,
+          "end": 253
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "电容器 CAP-100uF"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "150,000元"
+      }
+    },
+    {
+      "head": "交货确认单",
+      "relation": "涉及货物",
+      "tail": "电阻器 RES-10K",
+      "subjectType": "合同",
+      "objectType": "货物",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "3 | 电阻器 | RES-10K | 个 | 20000 | 2.50 | 50,000",
+      "evidenceSpans": [
+        {
+          "start": 255,
+          "end": 299
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "交货确认单"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "电阻器 RES-10K"
+      }
+    },
+    {
+      "head": "电阻器 RES-10K",
+      "relation": "单价为",
+      "tail": "2.50元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "3 | 电阻器 | RES-10K | 个 | 20000 | 2.50 | 50,000",
+      "evidenceSpans": [
+        {
+          "start": 255,
+          "end": 299
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "电阻器 RES-10K"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "2.50元"
+      }
+    },
+    {
+      "head": "电阻器 RES-10K",
+      "relation": "金额为",
+      "tail": "50,000元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "3 | 电阻器 | RES-10K | 个 | 20000 | 2.50 | 50,000",
+      "evidenceSpans": [
+        {
+          "start": 255,
+          "end": 299
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "电阻器 RES-10K"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "50,000元"
+      }
+    },
+    {
+      "head": "交货确认单",
+      "relation": "涉及货物",
+      "tail": "连接器 CON-TYPEC",
+      "subjectType": "合同",
+      "objectType": "货物",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "4 | 连接器 | CON-TYPEC | 个 | 8000 | 50.00 | 400,000",
+      "evidenceSpans": [
+        {
+          "start": 301,
+          "end": 348
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "交货确认单"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "连接器 CON-TYPEC"
+      }
+    },
+    {
+      "head": "连接器 CON-TYPEC",
+      "relation": "单价为",
+      "tail": "50.00元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "4 | 连接器 | CON-TYPEC | 个 | 8000 | 50.00 | 400,000",
+      "evidenceSpans": [
+        {
+          "start": 301,
+          "end": 348
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "连接器 CON-TYPEC"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "50.00元"
+      }
+    },
+    {
+      "head": "连接器 CON-TYPEC",
+      "relation": "金额为",
+      "tail": "400,000元",
+      "subjectType": "货物",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "4 | 连接器 | CON-TYPEC | 个 | 8000 | 50.00 | 400,000",
+      "evidenceSpans": [
+        {
+          "start": 301,
+          "end": 348
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "连接器 CON-TYPEC"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "400,000元"
+      }
+    },
+    {
+      "head": "交货确认单",
+      "relation": "合计金额为",
+      "tail": "人民币壹佰贰拾万元整（¥1,200,000.00）",
+      "subjectType": "合同",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "合计：人民币壹佰贰拾万元整（¥1,200,000.00）",
+      "evidenceSpans": [
+        {
+          "start": 351,
+          "end": 378
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "交货确认单"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "人民币壹佰贰拾万元整（¥1,200,000.00）"
+      }
+    },
+    {
+      "head": "北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付HS-2023-0310合同项下货物",
+      "relation": "执行主体",
+      "tail": "北京华盛科技有限公司",
+      "subjectType": "事件",
+      "objectType": "当事人",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "发货方：北京华盛科技有限公司",
+      "evidenceSpans": [
+        {
+          "start": 76,
+          "end": 89
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付HS-2023-0310合同项下货物"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "北京华盛科技有限公司"
+      }
+    },
+    {
+      "head": "北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付HS-2023-0310合同项下货物",
+      "relation": "作用对象",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "事件",
+      "objectType": "当事人",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "收货方：上海远景贸易有限公司",
+      "evidenceSpans": [
+        {
+          "start": 91,
+          "end": 104
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付HS-2023-0310合同项下货物"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "上海远景贸易有限公司"
+      }
+    },
+    {
+      "head": "北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付HS-2023-0310合同项下货物",
+      "relation": "发生于",
+      "tail": "2023年4月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "交货日期：2023 年 4 月 15 日",
+      "evidenceSpans": [
+        {
+          "start": 25,
+          "end": 44
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付HS-2023-0310合同项下货物"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "2023年4月15日"
+      }
+    },
+    {
+      "head": "北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付HS-2023-0310合同项下货物",
+      "relation": "涉及合同",
+      "tail": "HS-2023-0310合同",
+      "subjectType": "事件",
+      "objectType": "合同",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "合同编号：HS-2023-0310",
+      "evidenceSpans": [
+        {
+          "start": 7,
+          "end": 23
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付HS-2023-0310合同项下货物"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "HS-2023-0310合同"
+      }
+    },
+    {
+      "head": "王强",
+      "relation": "收到",
+      "tail": "HS-2023-0310合同项下全部货物",
+      "subjectType": "当事人",
+      "objectType": "货物",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "本人已收到上述全部货物，经检验数量、规格与合同约定一致，质量合格。",
+      "evidenceSpans": [
+        {
+          "start": 387,
+          "end": 419
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "王强"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "HS-2023-0310合同项下全部货物"
+      }
+    },
+    {
+      "head": "王强",
+      "relation": "检验",
+      "tail": "HS-2023-0310合同项下全部货物",
+      "subjectType": "当事人",
+      "objectType": "货物",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "本人已收到上述全部货物，经检验数量、规格与合同约定一致，质量合格。",
+      "evidenceSpans": [
+        {
+          "start": 387,
+          "end": 419
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "王强"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "HS-2023-0310合同项下全部货物"
+      }
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "收到",
+      "tail": "HS-2023-0310合同项下全部货物",
+      "subjectType": "当事人",
+      "objectType": "货物",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.75,
+      "evidenceText": "本人已收到上述全部货物，经检验数量、规格与合同约定一致，质量合格。",
+      "evidenceSpans": [
+        {
+          "start": 387,
+          "end": 419
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "上海远景贸易有限公司"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "HS-2023-0310合同项下全部货物"
+      }
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "检验",
+      "tail": "HS-2023-0310合同项下全部货物",
+      "subjectType": "当事人",
+      "objectType": "货物",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.75,
+      "evidenceText": "本人已收到上述全部货物，经检验数量、规格与合同约定一致，质量合格。",
+      "evidenceSpans": [
+        {
+          "start": 387,
+          "end": 419
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "上海远景贸易有限公司"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "HS-2023-0310合同项下全部货物"
+      }
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "盖章确认",
+      "tail": "交货确认单",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "收货方（盖章）：上海远景贸易有限公司",
+      "evidenceSpans": [
+        {
+          "start": 422,
+          "end": 439
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "上海远景贸易有限公司"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "交货确认单"
+      }
+    },
+    {
+      "head": "王强",
+      "relation": "签字确认",
+      "tail": "交货确认单",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "收货人（签字）：王强（仓库主管）",
+      "evidenceSpans": [
+        {
+          "start": 441,
+          "end": 456
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "王强"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "交货确认单"
+      }
+    },
+    {
+      "head": "上海远景贸易有限公司收到全部货物",
+      "relation": "发生于",
+      "tail": "2023年4月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "日期：2023 年 4 月 15 日",
+      "evidenceSpans": [
+        {
+          "start": 27,
+          "end": 44
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "上海远景贸易有限公司收到全部货物"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "2023年4月15日"
+      }
+    },
+    {
+      "head": "上海远景贸易有限公司检验货物数量、规格与合同约定一致且质量合格",
+      "relation": "发生于",
+      "tail": "2023年4月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "日期：2023 年 4 月 15 日",
+      "evidenceSpans": [
+        {
+          "start": 27,
+          "end": 44
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "上海远景贸易有限公司检验货物数量、规格与合同约定一致且质量合格"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "2023年4月15日"
+      }
+    },
+    {
+      "head": "王强签收货物",
+      "relation": "发生于",
+      "tail": "2023年4月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "日期：2023 年 4 月 15 日",
+      "evidenceSpans": [
+        {
+          "start": 27,
+          "end": 44
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "王强签收货物"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "2023年4月15日"
+      }
+    },
+    {
+      "head": "全部货物已入库且无损坏无短缺",
+      "relation": "涉及货物",
+      "tail": "HS-2023-0310合同项下全部货物",
+      "subjectType": "事件",
+      "objectType": "货物",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "备注：货物已全部入库，无损坏、无短缺。",
+      "evidenceSpans": [
+        {
+          "start": 478,
+          "end": 496
+        }
+      ],
+      "subjectResolution": {
+        "method": "exact",
+        "source": "全部货物已入库且无损坏无短缺"
+      },
+      "objectResolution": {
+        "method": "exact",
+        "source": "HS-2023-0310合同项下全部货物"
+      }
+    }
+  ],
+  "timeAnchors": [
+    {
+      "evidenceText": "2023 年 4 月 15 日",
+      "type": "DATE",
+      "normISO": "2023-04-15",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": {
+        "start": 30,
+        "end": 44
+      },
+      "evidenceSpans": [
+        {
+          "start": 30,
+          "end": 44
+        }
+      ]
+    },
+    {
+      "evidenceText": "2023 年 4 月 15 日",
+      "type": "DATE",
+      "normISO": "2023-04-15",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": {
+        "start": 30,
+        "end": 44
+      },
+      "evidenceSpans": [
+        {
+          "start": 30,
+          "end": 44
+        }
+      ]
+    }
+  ],
+  "coreferenceChains": [
+    {
+      "canonicalName": "HS-2023-0310合同",
+      "aliases": [
+        "HS-2023-0310",
+        "合同",
+        "合同约定"
+      ]
+    },
+    {
+      "canonicalName": "2023年4月15日",
+      "aliases": [
+        "交货日期",
+        "收货日期",
+        "日期"
+      ]
+    },
+    {
+      "canonicalName": "上海市浦东新区世纪大道100号远景公司仓库",
+      "aliases": [
+        "交货地点"
+      ]
+    },
+    {
+      "canonicalName": "北京华盛科技有限公司",
+      "aliases": [
+        "发货方"
+      ]
+    },
+    {
+      "canonicalName": "上海远景贸易有限公司",
+      "aliases": [
+        "收货方",
+        "远景公司"
+      ]
+    },
+    {
+      "canonicalName": "集成电路芯片 IC-X200",
+      "aliases": [
+        "集成电路芯片",
+        "IC-X200"
+      ]
+    },
+    {
+      "canonicalName": "电容器 CAP-100uF",
+      "aliases": [
+        "电容器",
+        "CAP-100uF"
+      ]
+    },
+    {
+      "canonicalName": "电阻器 RES-10K",
+      "aliases": [
+        "电阻器",
+        "RES-10K"
+      ]
+    },
+    {
+      "canonicalName": "连接器 CON-TYPEC",
+      "aliases": [
+        "连接器",
+        "CON-TYPEC"
+      ]
+    },
+    {
+      "canonicalName": "HS-2023-0310合同项下全部货物",
+      "aliases": [
+        "上述全部货物",
+        "全部货物",
+        "货物"
+      ]
+    },
+    {
+      "canonicalName": "人民币壹佰贰拾万元整（¥1,200,000.00）",
+      "aliases": [
+        "合计",
+        "¥1,200,000.00",
+        "人民币壹佰贰拾万元整"
+      ]
+    },
+    {
+      "canonicalName": "王强",
+      "aliases": [
+        "收货人",
+        "本人",
+        "仓库主管"
+      ]
+    }
+  ],
+  "causalEdges": [],
+  "qualityReport": [
+    {
+      "level": "INFO",
+      "code": "PIPELINE_TWO_STAGE",
+      "message": "[Semantica 式两阶段] 阶段1 节点抽取: 实体×27、时间锚点×2、指代链别名×27"
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '交货确认单' 证据坐标已派生",
+      "detail": {
+        "span": [
+          0,
+          4
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 0
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 'HS-2023-0310合同' 证据坐标已派生",
+      "detail": {
+        "span": [
+          7,
+          23
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 1
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '2023年4月15日' 证据坐标已派生",
+      "detail": {
+        "span": [
+          25,
+          44
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 2
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '上海市浦东新区世纪大道100号远景公司仓库' 证据坐标已派生",
+      "detail": {
+        "span": [
+          46,
+          73
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 3
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '北京华盛科技有限公司' 证据坐标已派生",
+      "detail": {
+        "span": [
+          76,
+          89
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 4
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '上海远景贸易有限公司' 证据坐标已派生",
+      "detail": {
+        "span": [
+          91,
+          104
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 5
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '集成电路芯片 IC-X200' 证据坐标已派生",
+      "detail": {
+        "span": [
+          154,
+          203
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 6
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '电容器 CAP-100uF' 证据坐标已派生",
+      "detail": {
+        "span": [
+          205,
+          253
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 7
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '电阻器 RES-10K' 证据坐标已派生",
+      "detail": {
+        "span": [
+          255,
+          299
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 8
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '连接器 CON-TYPEC' 证据坐标已派生",
+      "detail": {
+        "span": [
+          301,
+          348
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 9
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 'HS-2023-0310合同项下全部货物' 证据坐标已派生",
+      "detail": {
+        "span": [
+          392,
+          397
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 10
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '120.00元' 证据坐标已派生",
+      "detail": {
+        "span": [
+          188,
+          193
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 11
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '600,000元' 证据坐标已派生",
+      "detail": {
+        "span": [
+          197,
+          203
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 12
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '15.00元' 证据坐标已派生",
+      "detail": {
+        "span": [
+          239,
+          243
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 13
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '150,000元' 证据坐标已派生",
+      "detail": {
+        "span": [
+          247,
+          253
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 14
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '2.50元' 证据坐标已派生",
+      "detail": {
+        "span": [
+          287,
+          290
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 15
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '50,000元' 证据坐标已派生",
+      "detail": {
+        "span": [
+          248,
+          253
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 16
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '50.00元' 证据坐标已派生",
+      "detail": {
+        "span": [
+          334,
+          338
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 17
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '400,000元' 证据坐标已派生",
+      "detail": {
+        "span": [
+          342,
+          348
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 18
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '人民币壹佰贰拾万元整（¥1,200,000.00）' 证据坐标已派生",
+      "detail": {
+        "span": [
+          354,
+          378
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 19
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '王强' 证据坐标已派生",
+      "detail": {
+        "span": [
+          441,
+          456
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 20
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '北京华盛科技有限公司向上海远景贸易有限公司发货' 证据坐标已派生",
+      "detail": {
+        "span": [
+          76,
+          104
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 21
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '上海远景贸易有限公司收到全部货物' 证据坐标已派生",
+      "detail": {
+        "span": [
+          387,
+          397
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 23
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '上海远景贸易有限公司检验货物数量、规格与合同约定一致且质量合格' 证据坐标已派生",
+      "detail": {
+        "span": [
+          399,
+          418
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 24
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '王强签收货物' 证据坐标已派生",
+      "detail": {
+        "span": [
+          441,
+          456
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 25
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "实体 '全部货物已入库且无损坏无短缺' 证据坐标已派生",
+      "detail": {
+        "span": [
+          481,
+          495
+        ]
+      },
+      "autoApplicable": true,
+      "entity_idx": 26
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (交货确认单,对应合同,HS-2023-0310合同) 证据坐标已派生",
+      "detail": {
+        "span": [
+          7,
+          23
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 0
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (交货确认单,记载交货日期,2023年4月15日) 证据坐标已派生",
+      "detail": {
+        "span": [
+          25,
+          44
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 1
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (交货确认单,记载交货地点,上海市浦东新区世纪大道100号远景公司仓库) 证据坐标已派生",
+      "detail": {
+        "span": [
+          46,
+          73
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 2
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (交货确认单,记载发货方,北京华盛科技有限公司) 证据坐标已派生",
+      "detail": {
+        "span": [
+          76,
+          89
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 3
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (交货确认单,记载收货方,上海远景贸易有限公司) 证据坐标已派生",
+      "detail": {
+        "span": [
+          91,
+          104
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 4
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (交货确认单,涉及货物,集成电路芯片 IC-X200) 证据坐标已派生",
+      "detail": {
+        "span": [
+          154,
+          203
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 5
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (集成电路芯片 IC-X200,单价为,120.00元) 证据坐标已派生",
+      "detail": {
+        "span": [
+          154,
+          203
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 6
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (集成电路芯片 IC-X200,金额为,600,000元) 证据坐标已派生",
+      "detail": {
+        "span": [
+          154,
+          203
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 7
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (交货确认单,涉及货物,电容器 CAP-100uF) 证据坐标已派生",
+      "detail": {
+        "span": [
+          205,
+          253
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 8
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (电容器 CAP-100uF,单价为,15.00元) 证据坐标已派生",
+      "detail": {
+        "span": [
+          205,
+          253
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 9
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (电容器 CAP-100uF,金额为,150,000元) 证据坐标已派生",
+      "detail": {
+        "span": [
+          205,
+          253
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 10
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (交货确认单,涉及货物,电阻器 RES-10K) 证据坐标已派生",
+      "detail": {
+        "span": [
+          255,
+          299
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 11
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (电阻器 RES-10K,单价为,2.50元) 证据坐标已派生",
+      "detail": {
+        "span": [
+          255,
+          299
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 12
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (电阻器 RES-10K,金额为,50,000元) 证据坐标已派生",
+      "detail": {
+        "span": [
+          255,
+          299
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 13
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (交货确认单,涉及货物,连接器 CON-TYPEC) 证据坐标已派生",
+      "detail": {
+        "span": [
+          301,
+          348
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 14
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (连接器 CON-TYPEC,单价为,50.00元) 证据坐标已派生",
+      "detail": {
+        "span": [
+          301,
+          348
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 15
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (连接器 CON-TYPEC,金额为,400,000元) 证据坐标已派生",
+      "detail": {
+        "span": [
+          301,
+          348
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 16
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (交货确认单,合计金额为,人民币壹佰贰拾万元整（¥1,200,000.00）) 证据坐标已派生",
+      "detail": {
+        "span": [
+          351,
+          378
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 17
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付HS-2023-0310合同项下货物,执行主体,北京华盛科技有限公司) 证据坐标已派生",
+      "detail": {
+        "span": [
+          76,
+          89
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 18
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付HS-2023-0310合同项下货物,作用对象,上海远景贸易有限公司) 证据坐标已派生",
+      "detail": {
+        "span": [
+          91,
+          104
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 19
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付HS-2023-0310合同项下货物,发生于,2023年4月15日) 证据坐标已派生",
+      "detail": {
+        "span": [
+          25,
+          44
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 20
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付HS-2023-0310合同项下货物,涉及合同,HS-2023-0310合同) 证据坐标已派生",
+      "detail": {
+        "span": [
+          7,
+          23
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 21
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (王强,收到,HS-2023-0310合同项下全部货物) 证据坐标已派生",
+      "detail": {
+        "span": [
+          387,
+          419
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 22
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (王强,检验,HS-2023-0310合同项下全部货物) 证据坐标已派生",
+      "detail": {
+        "span": [
+          387,
+          419
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 23
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (上海远景贸易有限公司,收到,HS-2023-0310合同项下全部货物) 证据坐标已派生",
+      "detail": {
+        "span": [
+          387,
+          419
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 24
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (上海远景贸易有限公司,检验,HS-2023-0310合同项下全部货物) 证据坐标已派生",
+      "detail": {
+        "span": [
+          387,
+          419
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 25
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (上海远景贸易有限公司,盖章确认,交货确认单) 证据坐标已派生",
+      "detail": {
+        "span": [
+          422,
+          439
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 26
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (王强,签字确认,交货确认单) 证据坐标已派生",
+      "detail": {
+        "span": [
+          441,
+          456
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 27
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (上海远景贸易有限公司收到全部货物,发生于,2023年4月15日) 证据坐标已派生",
+      "detail": {
+        "span": [
+          27,
+          44
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 28
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (上海远景贸易有限公司检验货物数量、规格与合同约定一致且质量合格,发生于,2023年4月15日) 证据坐标已派生",
+      "detail": {
+        "span": [
+          27,
+          44
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 29
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (王强签收货物,发生于,2023年4月15日) 证据坐标已派生",
+      "detail": {
+        "span": [
+          27,
+          44
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 30
+    },
+    {
+      "level": "INFO",
+      "code": "W1_EVIDENCE_SPAN_DERIVED",
+      "message": "关系 (全部货物已入库且无损坏无短缺,涉及货物,HS-2023-0310合同项下全部货物) 证据坐标已派生",
+      "detail": {
+        "span": [
+          478,
+          496
+        ]
+      },
+      "autoApplicable": true,
+      "relation_idx": 31
+    },
+    {
+      "level": "ERROR",
+      "code": "W3_VALUE_NEAR_DUP",
+      "message": "值类实体相似但不等：'600,000元' vs '400,000元'（sim=0.88）",
+      "target": {
+        "kind": "entity",
+        "index": 18,
+        "field": "canonicalName"
+      },
+      "actual": "400,000元",
+      "expected": "600,000元",
+      "detail": {
+        "sim": 0.875,
+        "key_a": [
+          "AMOUNT",
+          "600000.00"
+        ],
+        "key_b": [
+          "AMOUNT",
+          "400000.00"
+        ],
+        "evidenceSupportsA": false,
+        "evidenceSupportsB": false
+      },
+      "suggestion": {
+        "action": "keep_both"
+      },
+      "entity_idx": 18
+    },
+    {
+      "level": "ERROR",
+      "code": "W3_VALUE_NEAR_DUP",
+      "message": "值类实体相似但不等：'150,000元' vs '50,000元'（sim=0.93）",
+      "target": {
+        "kind": "entity",
+        "index": 16,
+        "field": "canonicalName"
+      },
+      "actual": "50,000元",
+      "expected": "150,000元",
+      "detail": {
+        "sim": 0.9333,
+        "key_a": [
+          "AMOUNT",
+          "150000.00"
+        ],
+        "key_b": [
+          "AMOUNT",
+          "50000.00"
+        ],
+        "evidenceSupportsA": false,
+        "evidenceSupportsB": false
+      },
+      "suggestion": {
+        "action": "keep_both"
+      },
+      "entity_idx": 16
+    },
+    {
+      "level": "WARN",
+      "code": "W7_TYPE_OUT_OF_ONTOLOGY",
+      "message": "实体 '上海市浦东新区世纪大道100号远景公司仓库' 类型 '地点' 不在本体闭集内",
+      "target": {
+        "kind": "entity",
+        "index": 3,
+        "field": "type"
+      },
+      "actual": "地点",
+      "detail": {
+        "ontologyTypes": [
+          "事件",
+          "合同",
+          "当事人",
+          "日期",
+          "货物",
+          "金额"
+        ]
+      },
+      "entity_idx": 3
+    }
+  ],
+  "qualityStats": {
+    "PIPELINE_TWO_STAGE": 1,
+    "relations_extracted": 32,
+    "W1_EVIDENCE_SPAN_DERIVED": 58,
+    "W3_VALUE_NEAR_DUP": 2,
+    "W3_ENTITY_NEAR_DUP": 2,
+    "W7_TYPE_OUT_OF_ONTOLOGY": 1,
+    "entities_final": 27,
+    "timeAnchors_final": 2,
+    "relations_final": 32,
+    "causalEdges_final": 0
+  },
+  "derived": {
+    "ruleVersion": "2026.10-readonly-v1",
+    "entitySpans": {
+      "0": [
+        0,
+        4
+      ],
+      "1": [
+        7,
+        23
+      ],
+      "2": [
+        25,
+        44
+      ],
+      "3": [
+        46,
+        73
+      ],
+      "4": [
+        76,
+        89
+      ],
+      "5": [
+        91,
+        104
+      ],
+      "6": [
+        154,
+        203
+      ],
+      "7": [
+        205,
+        253
+      ],
+      "8": [
+        255,
+        299
+      ],
+      "9": [
+        301,
+        348
+      ],
+      "10": [
+        392,
+        397
+      ],
+      "11": [
+        188,
+        193
+      ],
+      "12": [
+        197,
+        203
+      ],
+      "13": [
+        239,
+        243
+      ],
+      "14": [
+        247,
+        253
+      ],
+      "15": [
+        287,
+        290
+      ],
+      "16": [
+        248,
+        253
+      ],
+      "17": [
+        334,
+        338
+      ],
+      "18": [
+        342,
+        348
+      ],
+      "19": [
+        354,
+        378
+      ],
+      "20": [
+        441,
+        456
+      ],
+      "21": [
+        76,
+        104
+      ],
+      "23": [
+        387,
+        397
+      ],
+      "24": [
+        399,
+        418
+      ],
+      "25": [
+        441,
+        456
+      ],
+      "26": [
+        481,
+        495
+      ]
+    },
+    "anchorSpans": {
+      "0": [
+        30,
+        44
+      ],
+      "1": [
+        30,
+        44
+      ]
+    },
+    "relationSpans": {
+      "0": [
+        7,
+        23
+      ],
+      "1": [
+        25,
+        44
+      ],
+      "2": [
+        46,
+        73
+      ],
+      "3": [
+        76,
+        89
+      ],
+      "4": [
+        91,
+        104
+      ],
+      "5": [
+        154,
+        203
+      ],
+      "6": [
+        154,
+        203
+      ],
+      "7": [
+        154,
+        203
+      ],
+      "8": [
+        205,
+        253
+      ],
+      "9": [
+        205,
+        253
+      ],
+      "10": [
+        205,
+        253
+      ],
+      "11": [
+        255,
+        299
+      ],
+      "12": [
+        255,
+        299
+      ],
+      "13": [
+        255,
+        299
+      ],
+      "14": [
+        301,
+        348
+      ],
+      "15": [
+        301,
+        348
+      ],
+      "16": [
+        301,
+        348
+      ],
+      "17": [
+        351,
+        378
+      ],
+      "18": [
+        76,
+        89
+      ],
+      "19": [
+        91,
+        104
+      ],
+      "20": [
+        25,
+        44
+      ],
+      "21": [
+        7,
+        23
+      ],
+      "22": [
+        387,
+        419
+      ],
+      "23": [
+        387,
+        419
+      ],
+      "24": [
+        387,
+        419
+      ],
+      "25": [
+        387,
+        419
+      ],
+      "26": [
+        422,
+        439
+      ],
+      "27": [
+        441,
+        456
+      ],
+      "28": [
+        27,
+        44
+      ],
+      "29": [
+        27,
+        44
+      ],
+      "30": [
+        27,
+        44
+      ],
+      "31": [
+        478,
+        496
+      ]
+    }
+  },
+  "tokenConsumed": 22583,
+  "duration": 90555,
+  "writeCount": {
+    "entities": 27,
+    "timeAnchors": 2,
+    "relations": 32,
+    "causalEdges": 0,
+    "missing_nodes_created": 0
+  }
+}

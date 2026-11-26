@@ -1,0 +1,4 @@
+interface:
+  display_name: "本体生成与验证"
+  short_description: "将本体方案与事实生成标准 OWL 文件，并分别报告格式、约束与推理验证结果"
+  default_prompt: "使用 $ontology-build，将本体方案与抽取结果生成 RDF/XML 格式的 .owl 文件，并验证实际完成的检查项。"

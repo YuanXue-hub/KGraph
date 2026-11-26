@@ -1,0 +1,389 @@
+{
+  "entities": [
+    {
+      "name": "中国工商银行电子回单",
+      "evidenceText": "中国工商银行电子回单",
+      "type": "文件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "中国工商银行",
+      "evidenceText": "中国工商银行电子回单",
+      "type": "机构",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司",
+      "evidenceText": "户名：上海远景贸易有限公司",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司",
+      "evidenceText": "户名：北京华盛科技有限公司",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "中国工商银行上海浦东分行",
+      "evidenceText": "开户行：中国工商银行上海浦东分行",
+      "type": "机构",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "中国工商银行北京朝阳支行",
+      "evidenceText": "开户行：中国工商银行北京朝阳支行",
+      "type": "机构",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "350,000.00元",
+      "evidenceText": "交易金额：人民币叁拾伍万元整（¥350,000.00）",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "0.00元",
+      "evidenceText": "手续费：¥0.00",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "HS-2023-0310合同",
+      "evidenceText": "附言：HS-2023-0310 合同首付款",
+      "type": "合同",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "2023-05-20",
+      "evidenceText": "交易日期：2023-05-20",
+      "type": "日期",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司向北京华盛科技有限公司跨行转账支付合同首期货款（交易成功）",
+      "evidenceText": "交易类型：跨行转账",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "中国工商银行出具电子回单",
+      "evidenceText": "中国工商银行电子回单",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    }
+  ],
+  "relations": [
+    {
+      "head": "中国工商银行电子回单",
+      "relation": "记载",
+      "tail": "上海远景贸易有限公司向北京华盛科技有限公司跨行转账支付合同首期货款（交易成功）",
+      "subjectType": "文件",
+      "objectType": "事件",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "交易类型：跨行转账\n交易日期：2023-05-20\n交易时间：14:32:18\n回单编号：202305201432180001\n\n付款方信息：\n户名：上海远景贸易有限公司\n账号：6222 0212 3456 7890 123\n开户行：中国工商银行上海浦东分行\n\n收款方信息：\n户名：北京华盛科技有限公司\n账号：6222 0298 7654 3210 987\n开户行：中国工商银行北京朝阳支行\n\n交易金额：人民币叁拾伍万元整（¥350,000.00）\n手续费：¥0.00\n用途：货款-首期\n附言：HS-2023-0310 合同首付款\n\n交易状态：交易成功",
+      "evidenceSpans": []
+    },
+    {
+      "head": "中国工商银行",
+      "relation": "出具",
+      "tail": "中国工商银行电子回单",
+      "subjectType": "机构",
+      "objectType": "文件",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.5,
+      "evidenceText": "中国工商银行电子回单",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "付款",
+      "tail": "北京华盛科技有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "付款方信息：\n户名：上海远景贸易有限公司\n账号：6222 0212 3456 7890 123\n开户行：中国工商银行上海浦东分行\n\n收款方信息：\n户名：北京华盛科技有限公司\n账号：6222 0298 7654 3210 987\n开户行：中国工商银行北京朝阳支行",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司向北京华盛科技有限公司跨行转账支付合同首期货款（交易成功）",
+      "relation": "付款方为",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "事件",
+      "objectType": "当事人",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "付款方信息：\n户名：上海远景贸易有限公司\n账号：6222 0212 3456 7890 123\n开户行：中国工商银行上海浦东分行",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司向北京华盛科技有限公司跨行转账支付合同首期货款（交易成功）",
+      "relation": "收款方为",
+      "tail": "北京华盛科技有限公司",
+      "subjectType": "事件",
+      "objectType": "当事人",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "收款方信息：\n户名：北京华盛科技有限公司\n账号：6222 0298 7654 3210 987\n开户行：中国工商银行北京朝阳支行",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司向北京华盛科技有限公司跨行转账支付合同首期货款（交易成功）",
+      "relation": "发生于",
+      "tail": "2023-05-20",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "交易日期：2023-05-20",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司向北京华盛科技有限公司跨行转账支付合同首期货款（交易成功）",
+      "relation": "涉及金额",
+      "tail": "350,000.00元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "交易金额：人民币叁拾伍万元整（¥350,000.00）",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司向北京华盛科技有限公司跨行转账支付合同首期货款（交易成功）",
+      "relation": "涉及金额",
+      "tail": "0.00元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "手续费：¥0.00",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司向北京华盛科技有限公司跨行转账支付合同首期货款（交易成功）",
+      "relation": "涉及合同",
+      "tail": "HS-2023-0310合同",
+      "subjectType": "事件",
+      "objectType": "合同",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "附言：HS-2023-0310 合同首付款",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "开户于",
+      "tail": "中国工商银行上海浦东分行",
+      "subjectType": "当事人",
+      "objectType": "机构",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "付款方信息：\n户名：上海远景贸易有限公司\n账号：6222 0212 3456 7890 123\n开户行：中国工商银行上海浦东分行",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "开户于",
+      "tail": "中国工商银行北京朝阳支行",
+      "subjectType": "当事人",
+      "objectType": "机构",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "收款方信息：\n户名：北京华盛科技有限公司\n账号：6222 0298 7654 3210 987\n开户行：中国工商银行北京朝阳支行",
+      "evidenceSpans": []
+    },
+    {
+      "head": "中国工商银行电子回单",
+      "relation": "记录日期",
+      "tail": "2023-05-20",
+      "subjectType": "文件",
+      "objectType": "日期",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "交易日期：2023-05-20",
+      "evidenceSpans": []
+    },
+    {
+      "head": "中国工商银行电子回单",
+      "relation": "记录金额",
+      "tail": "350,000.00元",
+      "subjectType": "文件",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "交易金额：人民币叁拾伍万元整（¥350,000.00）",
+      "evidenceSpans": []
+    },
+    {
+      "head": "中国工商银行电子回单",
+      "relation": "记录合同",
+      "tail": "HS-2023-0310合同",
+      "subjectType": "文件",
+      "objectType": "合同",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "附言：HS-2023-0310 合同首付款",
+      "evidenceSpans": []
+    },
+    {
+      "head": "中国工商银行电子回单",
+      "relation": "打印于",
+      "tail": "2023-05-20",
+      "subjectType": "文件",
+      "objectType": "日期",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "打印时间：2023-05-20 14:35:02",
+      "evidenceSpans": []
+    }
+  ],
+  "timeAnchors": [
+    {
+      "evidenceText": "2023-05-20",
+      "type": "DATE",
+      "normISO": "2023-05-20",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023-05-20 14:35:02",
+      "type": "DATE",
+      "normISO": "2023-05-20T14:35:02",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    }
+  ],
+  "coreferenceChains": [
+    {
+      "canonicalName": "上海远景贸易有限公司",
+      "aliases": [
+        "付款方",
+        "付款方户名"
+      ]
+    },
+    {
+      "canonicalName": "北京华盛科技有限公司",
+      "aliases": [
+        "收款方",
+        "收款方户名"
+      ]
+    },
+    {
+      "canonicalName": "中国工商银行电子回单",
+      "aliases": [
+        "回单",
+        "本回单",
+        "电子回单"
+      ]
+    },
+    {
+      "canonicalName": "350,000.00元",
+      "aliases": [
+        "人民币叁拾伍万元整",
+        "¥350,000.00",
+        "合同首付款",
+        "首付款"
+      ]
+    },
+    {
+      "canonicalName": "HS-2023-0310合同",
+      "aliases": [
+        "HS-2023-0310",
+        "合同"
+      ]
+    },
+    {
+      "canonicalName": "上海远景贸易有限公司向北京华盛科技有限公司跨行转账支付合同首期货款（交易成功）",
+      "aliases": [
+        "交易",
+        "跨行转账",
+        "交易成功"
+      ]
+    }
+  ],
+  "causalEdges": [],
+  "qualityReport": [
+    {
+      "level": "INFO",
+      "code": "PIPELINE_TWO_STAGE",
+      "message": "[Semantica 式两阶段] 阶段1 节点抽取: 实体×12、时间锚点×2、指代链别名×16"
+    }
+  ],
+  "qualityStats": {
+    "PIPELINE_TWO_STAGE": 1,
+    "relations_extracted": 15
+  },
+  "tokenConsumed": 14944,
+  "duration": 62306,
+  "writeCount": {
+    "entities": 12,
+    "timeAnchors": 2,
+    "relations": 15,
+    "causalEdges": 0,
+    "missing_nodes_created": 0
+  }
+}

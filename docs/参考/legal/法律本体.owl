@@ -1,0 +1,1177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:legal="urn:chengchuan:legal#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:专利法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">专利法（1985施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1985-04-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-06-01</legal:expiryDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#Term">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="zh-CN">术语</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#RegulationVersion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="zh-CN">法规版本</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:商标法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">商标法（主席令第2号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第2号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国商标法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1982-08-23</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大常委会"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:知识产权"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:商标法_v1"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:商标法_v2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:社会保险法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">社会保险法 第二条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第二条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">国家建立基本养老保险、基本医疗保险、工伤保险、失业保险、生育保险等社会保险制度，保障公民在年老、疾病、工伤、失业、生育等情况下依法从国家和社会获得物质帮助的权利。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:社会保险"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:专利法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">专利法（主席令第8号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第8号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国专利法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1984-03-12</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大常委会"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:知识产权"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:专利法_v1"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:专利法_v2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:商标法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">商标法 第三条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第三条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">经商标局核准注册的商标为注册商标，商标注册人享有商标专用权，受法律保护。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:商标"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:JudicialInterpretation:民法典时间效力规定">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#JudicialInterpretation"/>
+    <rdfs:label xml:lang="zh-CN">民法典时间效力规定（法释〔2020〕15号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法释〔2020〕15号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">最高人民法院关于适用《中华人民共和国民法典》时间效力的若干规定</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">司法解释</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2020-12-29</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:最高法"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:民法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:民法典时间效力规定_v1"/>
+    <legal:interprets rdf:resource="urn:chengchuan:legal:entity:Law:民法典"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:合同法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">合同法（1999施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1999-10-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-01-01</legal:expiryDate>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:合同法_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:专利法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">专利法 第二条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第二条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">本法所称的发明创造是指发明、实用新型和外观设计。发明，是指对产品、方法或者其改进所提出的新的技术方案。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:专利"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:劳动法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">劳动法 第三条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第三条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">劳动者享有平等就业和选择职业的权利、取得劳动报酬的权利、休息休假的权利、获得劳动安全卫生保护的权利、接受职业技能培训的权利、享受社会保险和福利的权利、提请劳动争议处理的权利以及法律规定的其他劳动权利。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:劳动者"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#definesTerm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="zh-CN">定义术语</rdfs:label>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:range rdf:resource="urn:chengchuan:legal#Term"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:工作时间">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">工作时间</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">工作时间</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">劳动者为用人单位提供劳动的时间。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:婚姻法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">婚姻法（主席令第9号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第9号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国婚姻法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1980-09-10</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:民法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:婚姻法_v1"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:婚姻法_v2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:劳动法_art2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">劳动法 第三十六条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第三十六条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">国家实行劳动者每日工作时间不超过八小时、平均每周工作时间不超过四十四小时的工时制度。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:工作时间"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:劳动争议调解仲裁法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">劳动争议调解仲裁法（2008施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-05-01</legal:effectiveDate>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:劳动争议调解仲裁法_art1"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:劳动争议调解仲裁法_art2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#repeals">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+    <rdfs:label xml:lang="zh-CN">废止</rdfs:label>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+    <rdfs:range rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:AdministrativeRegulation:劳动合同法实施条例">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#AdministrativeRegulation"/>
+    <rdfs:label xml:lang="zh-CN">劳动合同法实施条例（国务院令第535号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">国务院令第535号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国劳动合同法实施条例</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">行政法规</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-09-18</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:国务院"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:劳动法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:劳动合同法实施条例_v1"/>
+    <legal:references rdf:resource="urn:chengchuan:legal:entity:Law:劳动合同法"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:刑法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">刑法 第三条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第三条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律明文规定为犯罪行为的，依照法律定罪处刑；法律没有明文规定为犯罪行为的，不得定罪处刑。</legal:content>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:公司法_v3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">公司法（2013修正版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2014-03-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-10-26</legal:expiryDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:公司法_v2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:AdministrativeRegulation:工伤保险条例">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#AdministrativeRegulation"/>
+    <rdfs:label xml:lang="zh-CN">工伤保险条例（国务院令第375号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">国务院令第375号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">工伤保险条例</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">行政法规</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2003-04-27</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:国务院"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:社会保险"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:工伤保险条例_v1"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:工伤保险条例_v2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:劳动争议调解仲裁法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">劳动争议调解仲裁法（主席令第80号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第80号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国劳动争议调解仲裁法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2007-12-29</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大常委会"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:劳动法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:劳动争议调解仲裁法_v1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:著作权法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">著作权法（1991施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1991-06-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2010-04-01</legal:expiryDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:著作权法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">著作权法 第三条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第三条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">本法所称的作品，是指文学、艺术和科学领域内具有独创性并能以一定形式表现的智力成果。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:知识产权"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#issuedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="zh-CN">发布机关</rdfs:label>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+    <rdfs:range rdf:resource="urn:chengchuan:legal#Authority"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:合同">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">合同</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">合同</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">平等主体的自然人、法人、其他组织之间设立、变更、终止民事权利义务关系的协议。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:公司法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">公司法（主席令第15号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第15号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国公司法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1993-12-29</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大常委会"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:商法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:公司法_v1"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:公司法_v2"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:公司法_v3"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:公司法_v4"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:公司法_v5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:劳动争议司法解释一_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">劳动争议司法解释（一） 第一条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第一条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">劳动者与用人单位之间发生的下列纠纷，属于劳动争议，当事人不服劳动争议仲裁机构作出的裁决，依法提起诉讼的，人民法院应予受理。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:劳动争议"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:专利法_v2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">专利法（2020修正版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-06-01</legal:effectiveDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:专利法_v1"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:专利法_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:侵权责任法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">侵权责任法（2010施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2010-07-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-01-01</legal:expiryDate>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:侵权责任法_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:工伤保险条例_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">工伤保险条例 第十四条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第十四条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">职工有下列情形之一的，应当认定为工伤：在工作时间和工作场所内，因工作原因受到事故伤害的；工作时间前后在工作场所内，从事与工作有关的预备性或者收尾性工作受到事故伤害的等。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:工伤"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#expiryDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:民事主体">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">民事主体</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">民事主体</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">依照法律规定，能够享有民事权利和承担民事义务的自然人、法人和非法人组织。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Topic:民法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Topic"/>
+    <rdfs:label xml:lang="zh-CN">民法</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:劳动争议调解仲裁法_art2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">劳动争议调解仲裁法 第五条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第五条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">发生劳动争议，当事人不愿协商、协商不成或者达成和解协议后不履行的，可以向调解组织申请调解；不愿调解、调解不成或者达成调解协议后不履行的，可以向劳动争议仲裁委员会申请仲裁；对仲裁裁决不服的，可以向人民法院提起诉讼。</legal:content>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#revisedFrom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+    <rdfs:label xml:lang="zh-CN">修订自</rdfs:label>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:range rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Topic:商法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Topic"/>
+    <rdfs:label xml:lang="zh-CN">商法</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:劳动法_v3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">劳动法（2018修正版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-12-29</legal:effectiveDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:劳动法_v2"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:劳动法_art1"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:劳动法_art2"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:劳动法_art3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:公司法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">公司法（1994施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1994-07-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2006-01-01</legal:expiryDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:劳动法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">劳动法（1995施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1995-01-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2009-08-27</legal:expiryDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:劳动法_art3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">劳动法 第五十条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第五十条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">工资应当以货币形式按月支付给劳动者本人。不得克扣或者无故拖欠劳动者的工资。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:工资"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Authority:国务院">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Authority"/>
+    <rdfs:label xml:lang="zh-CN">国务院</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:民法典_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">民法典（2021施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-01-01</legal:effectiveDate>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:民法典_art1"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:民法典_art2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:劳动合同法实施条例_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">劳动合同法实施条例 第六条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第六条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">用人单位自用工之日起超过一个月不满一年未与劳动者订立书面劳动合同的，应当依照劳动合同法第八十二条的规定向劳动者每月支付两倍的工资，并与劳动者补订书面劳动合同。</legal:content>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#Topic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="zh-CN">主题领域</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Authority:全国人大">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Authority"/>
+    <rdfs:label xml:lang="zh-CN">全国人民代表大会</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:商标">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">商标</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">商标</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">用于区别商品或服务来源的标志。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#Authority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="zh-CN">发布机关</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:工资">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">工资</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">工资</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">用人单位依据劳动合同约定，以货币形式支付给劳动者的劳动报酬。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#hasVersion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="zh-CN">有版本</rdfs:label>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+    <rdfs:range rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:劳动合同法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">劳动合同法（主席令第65号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第65号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国劳动合同法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2007-06-29</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大常委会"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:劳动法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:劳动合同法_v1"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:劳动合同法_v2"/>
+    <legal:repeals rdf:resource="urn:chengchuan:legal:entity:AdministrativeRegulation:企业职工奖惩条例"/>
+    <legal:references rdf:resource="urn:chengchuan:legal:entity:Law:劳动法"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:商标法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">商标法（1983施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1983-03-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2019-11-01</legal:expiryDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:就业促进法_v2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">就业促进法（2015修正版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2015-04-24</legal:effectiveDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:就业促进法_v1"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:就业促进法_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:婚姻法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">婚姻法 第五条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第五条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">结婚必须男女双方完全自愿，不许任何一方对他方加以强迫或任何第三者加以干涉。</legal:content>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:就业促进法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">就业促进法 第三条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第三条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">劳动者依法享有平等就业和自主择业的权利。劳动者就业，不因民族、种族、性别、宗教信仰等不同而受歧视。</legal:content>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:民法通则">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">民法通则（主席令第37号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第37号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国民法通则</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1986-04-12</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:民法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:民法通则_v1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:JudicialInterpretation:劳动争议司法解释一">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#JudicialInterpretation"/>
+    <rdfs:label xml:lang="zh-CN">劳动争议司法解释（一）（法释〔2020〕26号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法释〔2020〕26号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">最高人民法院关于审理劳动争议案件适用法律问题的解释（一）</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">司法解释</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2020-12-29</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:最高法"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:劳动法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:劳动争议司法解释一_v1"/>
+    <legal:interprets rdf:resource="urn:chengchuan:legal:entity:Law:劳动合同法"/>
+    <legal:interprets rdf:resource="urn:chengchuan:legal:entity:Law:劳动法"/>
+    <legal:interprets rdf:resource="urn:chengchuan:legal:entity:Law:劳动争议调解仲裁法"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:知识产权">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">知识产权</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">知识产权</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">民事主体对智力劳动成果依法享有的专有权利。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:社会保险法_art2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">社会保险法 第五十八条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第五十八条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">用人单位应当自用工之日起三十日内为其职工向社会保险经办机构申请办理社会保险登记。</legal:content>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:民法典_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">民法典 第二条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第二条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">民法调整平等主体的自然人、法人和非法人组织之间的人身关系和财产关系。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:民事主体"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:刑法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">刑法（1980施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1980-01-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1997-10-01</legal:expiryDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:用人单位">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">用人单位</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">用人单位</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">与劳动者建立劳动关系的企业、个体经济组织、民办非企业单位等组织。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:著作权法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">著作权法（主席令第26号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第26号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国著作权法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1990-09-07</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大常委会"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:知识产权"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:著作权法_v1"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:著作权法_v2"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:著作权法_v3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:劳动合同法_v2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">劳动合同法（2012修正版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2013-07-01</legal:effectiveDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:劳动合同法_v1"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:劳动合同法_art1"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:劳动合同法_art2"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:劳动合同法_art3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Authority:司法部">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Authority"/>
+    <rdfs:label xml:lang="zh-CN">司法部</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:劳动合同法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">劳动合同法 第二条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第二条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国境内的企业、个体经济组织、民办非企业单位等组织（以下称用人单位）与劳动者建立劳动关系，订立、履行、变更、解除或者终止劳动合同，适用本法。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:用人单位"/>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:劳动关系"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:民法通则_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">民法通则（1987施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1987-01-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-01-01</legal:expiryDate>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:民法通则_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:物权法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">物权法（主席令第62号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第62号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国物权法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2007-03-16</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:民法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:物权法_v1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Topic:劳动法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Topic"/>
+    <rdfs:label xml:lang="zh-CN">劳动法</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:合同法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">合同法（主席令第15号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第15号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国合同法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1999-03-15</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:民法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:合同法_v1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Authority:全国人大常委会">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Authority"/>
+    <rdfs:label xml:lang="zh-CN">全国人民代表大会常务委员会</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:社会保险法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">社会保险法（2011施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2011-07-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-12-29</legal:expiryDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:就业促进法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">就业促进法（主席令第70号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第70号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国就业促进法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2007-08-30</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大常委会"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:劳动法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:就业促进法_v1"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:就业促进法_v2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:公司法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">公司法 第三条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第三条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">公司是企业法人，有独立的法人财产，享有法人财产权。公司以其全部财产对公司的债务承担责任。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:法人"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:商标法_v2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">商标法（2019修正版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2019-11-01</legal:effectiveDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:商标法_v1"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:商标法_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#definition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#Term"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Topic:诉讼法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Topic"/>
+    <rdfs:label xml:lang="zh-CN">诉讼法</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:民法典时间效力规定_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">民法典时间效力规定 第一条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第一条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">民法典施行后的法律事实引起的民事纠纷案件，适用民法典的规定。</legal:content>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:公司法_v5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">公司法（2023修订版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-07-01</legal:effectiveDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:公司法_v4"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:公司法_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Topic:刑法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Topic"/>
+    <rdfs:label xml:lang="zh-CN">刑法</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:工伤保险条例_v2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">工伤保险条例（2010修订版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2010-12-20</legal:effectiveDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:工伤保险条例_v1"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:工伤保险条例_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Topic:社会保险">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Topic"/>
+    <rdfs:label xml:lang="zh-CN">社会保险</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:劳动争议司法解释一_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">劳动争议司法解释（一）（2021施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-01-01</legal:effectiveDate>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:劳动争议司法解释一_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:劳动争议调解仲裁法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">劳动争议调解仲裁法 第二条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第二条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国境内的用人单位与劳动者发生的下列劳动争议，适用本法：因确认劳动关系发生的争议；因订立、履行、变更、解除和终止劳动合同发生的争议等。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:劳动争议"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:社会保险法_v2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">社会保险法（2018修正版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-12-29</legal:effectiveDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:社会保险法_v1"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:社会保险法_art1"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:社会保险法_art2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:行政处罚法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">行政处罚法（1996施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1996-10-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-07-15</legal:expiryDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:就业促进法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">就业促进法（2008施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-01-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2015-04-24</legal:expiryDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:行政处罚法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">行政处罚法 第二条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第二条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">行政处罚是指行政机关依法对违反行政管理秩序的公民、法人或者其他组织，以减损权益或者增加义务的方式予以惩戒的行为。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:行政处罚"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:劳动合同法_art3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">劳动合同法 第八十二条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第八十二条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">用人单位自用工之日起超过一个月不满一年未与劳动者订立书面劳动合同的，应当向劳动者每月支付二倍的工资。</legal:content>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Authority:最高检">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Authority"/>
+    <rdfs:label xml:lang="zh-CN">最高人民检察院</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:AdministrativeRegulation:企业职工奖惩条例">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#AdministrativeRegulation"/>
+    <rdfs:label xml:lang="zh-CN">企业职工奖惩条例（国发〔1982〕59号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">国发〔1982〕59号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">企业职工奖惩条例</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">行政法规</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1982-04-10</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:国务院"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:劳动法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:企业职工奖惩条例_v1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#hasSubject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="zh-CN">主题</rdfs:label>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+    <rdfs:range rdf:resource="urn:chengchuan:legal#Topic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:行政处罚">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">行政处罚</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">行政处罚</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">行政机关依法对违反行政管理秩序的公民、法人或者其他组织，以减损权益或增加义务的方式予以惩戒的行为。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:工伤">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">工伤</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">工伤</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">职工在工作时间和工作场所内，因工作原因受到的事故伤害和职业病。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:企业职工奖惩条例_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">企业职工奖惩条例（1982施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1982-04-10</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-01-15</legal:expiryDate>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:企业职工奖惩条例_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:社会保险法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">社会保险法（主席令第35号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第35号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国社会保险法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2010-10-28</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大常委会"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:社会保险"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:社会保险法_v1"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:社会保险法_v2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:民法典_art2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">民法典 第五十七条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第五十七条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法人是具有民事权利能力和民事行为能力，依法独立享有民事权利和承担民事义务的组织。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:法人"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:劳动争议">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">劳动争议</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">劳动争议</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">劳动者与用人单位之间因劳动权利义务发生的争议。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:著作权法_v3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">著作权法（2020修正版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-06-01</legal:effectiveDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:著作权法_v2"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:著作权法_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:物权法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">物权法（2007施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2007-10-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-01-01</legal:expiryDate>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:物权法_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Topic:行政法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Topic"/>
+    <rdfs:label xml:lang="zh-CN">行政法</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#hasArticle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="zh-CN">含条款</rdfs:label>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:range rdf:resource="urn:chengchuan:legal#Article"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:合同法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">合同法 第二条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第二条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">本法所称合同是平等主体的自然人、法人、其他组织之间设立、变更、终止民事权利义务关系的协议。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:合同"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:侵权责任法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">侵权责任法（主席令第21号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第21号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国侵权责任法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2009-12-26</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大常委会"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:民法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:侵权责任法_v1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Authority:最高法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Authority"/>
+    <rdfs:label xml:lang="zh-CN">最高人民法院</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:物权法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">物权法 第二条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第二条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">因物的归属和利用而产生的民事关系，适用本法。</legal:content>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:侵权责任法_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">侵权责任法 第二条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第二条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">侵害民事权益，应当依照本法承担侵权责任。</legal:content>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:公司法_v4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">公司法（2018修正版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-10-26</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-07-01</legal:expiryDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:公司法_v3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:劳动合同法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">劳动合同法（2008施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-01-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2013-06-30</legal:expiryDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:民法典">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">民法典（主席令第45号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第45号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国民法典</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2020-05-28</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:民法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:民法典_v1"/>
+    <legal:repeals rdf:resource="urn:chengchuan:legal:entity:Law:婚姻法"/>
+    <legal:repeals rdf:resource="urn:chengchuan:legal:entity:Law:合同法"/>
+    <legal:repeals rdf:resource="urn:chengchuan:legal:entity:Law:物权法"/>
+    <legal:repeals rdf:resource="urn:chengchuan:legal:entity:Law:侵权责任法"/>
+    <legal:repeals rdf:resource="urn:chengchuan:legal:entity:Law:民法通则"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:专利">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">专利</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">专利</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">专利权人对发明创造依法享有的专有权利。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:刑法_v2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">刑法（1997修订版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1997-10-01</legal:effectiveDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:刑法_v1"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:刑法_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:公司法_v2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">公司法（2005修订版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2006-01-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2014-03-01</legal:expiryDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:公司法_v1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:劳动法_v2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">劳动法（2009修正版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2009-08-27</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-12-29</legal:expiryDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:劳动法_v1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:刑法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">刑法（主席令第83号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第83号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国刑法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1979-07-01</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:刑法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:刑法_v1"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:刑法_v2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:AdministrativeRegulation:女职工劳动保护特别规定">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#AdministrativeRegulation"/>
+    <rdfs:label xml:lang="zh-CN">女职工劳动保护特别规定（国务院令第619号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">国务院令第619号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">女职工劳动保护特别规定</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">行政法规</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2012-04-28</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:国务院"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:劳动法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:女职工劳动保护特别规定_v1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:女职工劳动保护特别规定_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">女职工劳动保护特别规定（2012施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2012-04-28</legal:effectiveDate>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:女职工劳动保护特别规定_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:行政处罚法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">行政处罚法（主席令第63号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第63号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国行政处罚法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1996-03-17</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:行政法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:行政处罚法_v1"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:行政处罚法_v2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:民法通则_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">民法通则 第四条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第四条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">民事活动应当遵循自愿、公平、等价有偿、诚实信用的原则。</legal:content>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:婚姻法_v2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">婚姻法（2001修正版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2001-04-28</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-01-01</legal:expiryDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:婚姻法_v1"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:婚姻法_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:企业职工奖惩条例_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">企业职工奖惩条例 第三条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第三条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">企业实行奖惩制度，必须把思想政治工作同经济手段结合起来。</legal:content>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#articleNumber">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#Article"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:劳动者">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">劳动者</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">劳动者</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">与用人单位建立劳动关系的自然人。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#JudicialInterpretation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="zh-CN">司法解释</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#issueDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:女职工劳动保护特别规定_art1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">女职工劳动保护特别规定 第六条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第六条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">用人单位不得因女职工怀孕、生育、哺乳降低其工资、予以辞退、与其解除劳动或者聘用合同。</legal:content>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:民法典时间效力规定_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">民法典时间效力规定（2021施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-01-01</legal:effectiveDate>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:民法典时间效力规定_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#interprets">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="zh-CN">解释</rdfs:label>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#JudicialInterpretation"/>
+    <rdfs:range rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#content">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#Article"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Topic:知识产权">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Topic"/>
+    <rdfs:label xml:lang="zh-CN">知识产权</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#documentNumber">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#LegalNorm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="zh-CN">法律规范</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:劳动合同">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">劳动合同</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">劳动合同</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">劳动者与用人单位确立劳动关系、明确双方权利和义务的协议。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#effectiveDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#Article">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="zh-CN">条款</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:著作权法_v2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">著作权法（2010修正版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2010-04-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-06-01</legal:expiryDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:著作权法_v1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:婚姻法_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">婚姻法（1981施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1981-01-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2001-04-28</legal:expiryDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Law:劳动法">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Law"/>
+    <rdfs:label xml:lang="zh-CN">劳动法（主席令第28号）</rdfs:label>
+    <legal:documentNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">主席令第28号</legal:documentNumber>
+    <legal:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">中华人民共和国劳动法</legal:title>
+    <legal:rank rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法律</legal:rank>
+    <legal:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1994-07-05</legal:issueDate>
+    <legal:issuedBy rdf:resource="urn:chengchuan:legal:entity:Authority:全国人大常委会"/>
+    <legal:hasSubject rdf:resource="urn:chengchuan:legal:entity:Topic:劳动法"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:劳动法_v1"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:劳动法_v2"/>
+    <legal:hasVersion rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:劳动法_v3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:劳动关系">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">劳动关系</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">劳动关系</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">用人单位招用劳动者为其成员，劳动者在用人单位的管理下提供有报酬的劳动而产生的权利义务关系。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Authority:市场监管总局">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Authority"/>
+    <rdfs:label xml:lang="zh-CN">国家市场监督管理总局</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:行政处罚法_v2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">行政处罚法（2021修订版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-07-15</legal:effectiveDate>
+    <legal:revisedFrom rdf:resource="urn:chengchuan:legal:entity:RegulationVersion:行政处罚法_v1"/>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:行政处罚法_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#Law">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="zh-CN">法律</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#references">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="zh-CN">引用</rdfs:label>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+    <rdfs:range rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:工伤保险条例_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">工伤保险条例（2004施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2004-01-01</legal:effectiveDate>
+    <legal:expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2010-12-20</legal:expiryDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#rank">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Authority:人社部">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Authority"/>
+    <rdfs:label xml:lang="zh-CN">人力资源和社会保障部</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Article:劳动合同法_art2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Article"/>
+    <rdfs:label xml:lang="zh-CN">劳动合同法 第十条</rdfs:label>
+    <legal:articleNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第十条</legal:articleNumber>
+    <legal:content rdf:datatype="http://www.w3.org/2001/XMLSchema#string">建立劳动关系，应当订立书面劳动合同。已建立劳动关系，未同时订立书面劳动合同的，应当自用工之日起一个月内订立书面劳动合同。</legal:content>
+    <legal:definesTerm rdf:resource="urn:chengchuan:legal:entity:Term:劳动合同"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:RegulationVersion:劳动合同法实施条例_v1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#RegulationVersion"/>
+    <rdfs:label xml:lang="zh-CN">劳动合同法实施条例（2008施行版）</rdfs:label>
+    <legal:effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-09-18</legal:effectiveDate>
+    <legal:hasArticle rdf:resource="urn:chengchuan:legal:entity:Article:劳动合同法实施条例_art1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:社会保险">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">社会保险</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">社会保险</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">国家通过立法建立的，对劳动者在年老、疾病、工伤、失业、生育等情况下提供物质帮助的社会保障制度。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#AdministrativeRegulation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="zh-CN">行政法规</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal:entity:Term:法人">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="urn:chengchuan:legal#Term"/>
+    <rdfs:label xml:lang="zh-CN">法人</rdfs:label>
+    <legal:preferredLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">法人</legal:preferredLabel>
+    <legal:definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">具有民事权利能力和民事行为能力，依法独立享有民事权利和承担民事义务的组织。</legal:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#preferredLabel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#Term"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:chengchuan:legal#title">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="urn:chengchuan:legal#LegalNorm"/>
+  </rdf:Description>
+</rdf:RDF>

@@ -1,654 +1,563 @@
-"""Semantica 风格 Quality Layer：对 LLM 抽取结果做确定性校验与治理（宽松策略版）。
+"""Semantica 风格 Quality Layer：**只读审计**（只标记问题，不改答案）。
 
-用户最新原则（2026-08-22 起生效）：
-  - 「实体关系尽量多，你不需要过滤啥的，要保证知识图谱网络的完整性」
-  - 「事件作为特殊的实体，是构建因果关系的重要基础」
+设计原则（2026-10 重构，详见 docs/校验墙重构设计-只标记不改写.md）：
+  · 校验墙只读 payload，只向 QualityReport 追加 issue；
+  · 实体名/类型/证据、关系的 s/p/o/vt/confidence、因果边一律不改；
+  · 不删点、不删边、不合并、不补边；
+  · 唯一允许产出的是「派生元数据」：证据字符坐标、置信标记、问题清单、建议动作。
 
-因此所有 W1~W5 规则调整为：
-  - 原 DROPPED 级别 → 降为 WARNING 级别，**不再从 payload 中移除任何断言**（除非断言本身是
-    null/空字符串这种 Pydantic 无法解析的纯垃圾，那一层在 L0 extraction.py::sanitize_* 处理）
-  - 每条断言的问题会以 `qualityReport[].issues[]` 形式返回给前端，供人工审核时参考
-  - 对于明显非法的字段（如 vt_from>vt_to、mention 错位、因果环）执行「就地修正」而非丢弃
+规则编号：
+  W1  证据（是否逐字在原文 + 坐标派生）
+  W2  时态（vt_from <= vt_to，反序只报告）
+  W3  实体同指（完全重复 / 值类近邻 / 名称近邻）
+  W4  值与证据一致（金额/日期/字面值）
+  W5  关系引用（未命中实体表 / 仅模糊命中）
+  W6  低置信
+  W7  实体类型是否在本体内
+  W8  自环
+  W9  事件名合并疑似（论元可能被改）
+  W10 改写金丝雀（值不在证据且无合法改写来源）
+  W11 重复三元组
 
-校验顺序严格按照下面的「SOP」：
-  W1 span 合法性（越界/不一致 → 修正 span 或标记，但不移除实体）
-  → W2 时态一致性（vt_from/vt_to 反序 → 交换两端；因果倒序 → 降级 vt_order）
-  → W3 实体消歧去重（完全相等合并；近邻近似合并，但仍然只做别名替换，不移除实体）
-  → W4 因果 DAG 无环 + signalWord 真在证据里（存在环 → 打告警但不打断边）
-  → W5 低置信标记（仅标 lowConfidence，不 DROP，哪怕 conf=0.01 也入库）
+兼容性：旧告警码（W1_RELATION_NO_EVIDENCE / W2_RELATION_VT_INVERTED /
+W3_ENTITY_NEAR_DUP / W5_RELATION_CONF_LOW）通过 legacy_code 继续计入 stats，
+前端可在一个版本周期内平滑迁移。
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from typing import Any, Dict, List, Optional, Tuple
 
 from core.extraction_schema import (
     CONF_CAUSAL_KEEP,
-    CONF_DROP,
     CONF_RELATION_KEEP,
-    CausalEdge,
-    EvidenceSpan,
     ExtractedEntity,
     ExtractedRelation,
     LlmExtractionPayload,
     TimeAnchor,
 )
 
-# ============================================================================
-# 可调阈值（一期宽松：实体/关系/因果均保留；阈值仅供 lowConfidence 打标）
-# ============================================================================
-DEDUP_JACCARD = 0.85            # 近邻消歧 Jaccard 相似度阈值（≥ 就合并别名）
-ENABLE_NEAR_DUP = True          # 是否做近邻消歧（中文姓名/组织名常见错别字场景）
+RULE_VERSION = "2026.10-readonly-v1"
 
-# 中文字符集合定义（用变量串，避免 f-string 反斜杠转义问题）
-_CN = ("\u4e00", "\u9fff")
+# 近邻阈值：仅用于"发现候选/报错"，不再触发任何合并
+NEAR_DUP_SIM = 0.85
+EVENT_MERGE_SIM = 0.90
+
+VALUE_TYPES = {"日期", "时间", "金额", "数量", "编号", "百分比", "金额区间"}
+DATE_PREDICATES = {"发生于", "到账于", "截止日期", "截至", "交货日期为", "签订于", "起诉于"}
+MONEY_PREDICATES = {"金额为", "单价为", "总价为", "欠款为", "支付"}
+
+_CN_DATE_RE = re.compile(r"(\d{4})\s*[-年]\s*(\d{1,2})\s*[-月]\s*(\d{1,2})\s*日?")
+_CN_MONTH_RE = re.compile(r"(\d{4})\s*[-年]\s*(\d{1,2})\s*月")
+_AMOUNT_RE = re.compile(r"(?:[¥￥]\s*)?(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*元?")
+_CODE_RE = re.compile(r"^[A-Z]{2,}-\d{4}-\d{2,}$")
+
+_PUNCT_MAP = {
+    "“": '"', "”": '"', "‘": "'", "’": "'",
+    "（": "(", "）": ")", "，": ",", "：": ":", "；": ";", "、": ",",
+}
 
 
 # ============================================================================
-# 告警记录（Semantica 式「质量问题清单」，随 payload 一起返回，供人工审核视图）
-# 注意：新版本默认不再真正 DROP 任何条目，level=DROPPED 仅用于审计统计。
+# 问题记录（只追加，不修改被测对象）
 # ============================================================================
 @dataclass
 class QualityIssue:
-    level: str = "WARNING"         # WARNING / DROPPED / ERROR （DROPPED 仅表示"本应移除"，实际不移除）
+    level: str = "WARNING"          # BLOCKER / ERROR / WARN / INFO
     code: str = ""
     message: str = ""
-    # 指向哪条断言（可选，方便前端定位）：
     entity_idx: Optional[int] = None
     relation_idx: Optional[int] = None
     causal_idx: Optional[int] = None
+    anchor_idx: Optional[int] = None
+    # v2 结构化字段
+    target: Optional[Dict[str, Any]] = None
+    actual: Optional[Any] = None
+    expected: Optional[Any] = None
+    evidence: Optional[Dict[str, Any]] = None
+    detail: Optional[Dict[str, Any]] = None
+    suggestion: Optional[Dict[str, Any]] = None
+    auto_applicable: bool = False
 
 
 @dataclass
 class QualityReport:
     issues: List[QualityIssue] = field(default_factory=list)
     stats: Dict[str, int] = field(default_factory=dict)
+    # 派生元数据（不属于答案，可安全下发）：证据坐标等
+    derived: Dict[str, Any] = field(default_factory=dict)
 
-    def add(self, level: str, code: str, message: str, **kwargs) -> None:
+    def add(self, level: str, code: str, message: str,
+            legacy_code: Optional[str] = None, **kwargs) -> None:
         self.issues.append(QualityIssue(level=level, code=code, message=message, **kwargs))
         self.stats[code] = self.stats.get(code, 0) + 1
+        if legacy_code:
+            self.stats[legacy_code] = self.stats.get(legacy_code, 0) + 1
 
 
 # ============================================================================
-# W1 基础 span 合法性 + 证据片段「真在原文里」
-# 【宽松策略】
-#   - span 越界：不 DROP，尝试把 span 夹紧到 [0, len(text)-1] 范围内；失败就归零（0,0）
-#   - mention 与切片不一致：直接修正 mention=text[start:end+1]，不 DROP
-#   - 关系/因果证据越界：夹紧 span；证据为空：留空但不 DROP
-#   - 因果 signalWord 缺失：仅打 WARNING，不再 DROP（用户要求完整性优先）
+# 文本 / 值规范化工具（只用于比对，不回写）
 # ============================================================================
-def _span_in_range(text: str, s: EvidenceSpan) -> bool:
-    return 0 <= s.start <= s.end < len(text)
+def norm(s: str) -> str:
+    s = re.sub(r"\s+", "", s or "")
+    for a, b in _PUNCT_MAP.items():
+        s = s.replace(a, b)
+    return s
 
 
-def _clamp_span(text: str, s: EvidenceSpan) -> None:
-    """把越界的 span 夹紧到合法范围；若完全无法推断就置为 (0,0)，但不 DROP 父条目。"""
-    L = len(text)
-    if L == 0:
-        s.start, s.end = 0, 0
-        return
-    s.start = max(0, min(s.start, L - 1))
-    s.end = max(s.start, min(s.end, L - 1))
+def is_date_like(s: str) -> bool:
+    return bool(_CN_DATE_RE.search(s or "") or _CN_MONTH_RE.search(s or ""))
 
 
-def _evidence_spans_cover_signal_word(text: str, spans: List[EvidenceSpan], sig: Optional[str]) -> bool:
-    if not sig:
+def to_date(s: str) -> Optional[str]:
+    m = _CN_DATE_RE.search(s or "")
+    if not m:
+        return None
+    y, mo, d = (int(x) for x in m.groups())
+    return "%04d-%02d-%02d" % (y, mo, d)
+
+
+def evidence_dates(text: str) -> List[str]:
+    out = []
+    for m in _CN_DATE_RE.finditer(text or ""):
+        out.append("%04d-%02d-%02d" % tuple(int(x) for x in m.groups()))
+    return out
+
+
+def is_amount_like(s: str) -> bool:
+    s = s or ""
+    if is_date_like(s):
         return False
-    for s in spans:
-        snippet = text[s.start : s.end + 1]
-        if sig in snippet:
-            return True
-    return False
+    if not re.search(r"\d", s):
+        return False
+    return bool(re.search(r"[¥￥]|元|万", s))
 
 
-def validate_w1_spans(payload: LlmExtractionPayload, text: str, rep: QualityReport) -> None:
-    # 1. 实体 evidenceSpans 已弃用 find 定位，恒为空；evidenceText 即原文证据，不再校验切片一致性
-    for i, e in enumerate(payload.entities):
-        if e.evidenceSpans:
-            # 向后兼容：若存在 span 则校验越界
-            for s in e.evidenceSpans:
-                if not _span_in_range(text, s):
-                    rep.add("WARNING", "W1_ENTITY_SPAN_OOB",
-                            f"实体 '{e.canonicalName}' span 越界 (len={len(text)})，夹紧到合法范围",
-                            entity_idx=i)
-                    _clamp_span(text, s)
-    # 2. 时间锚点 evidenceSpans 已弃用，恒为空；evidenceText 即原文证据
-    for a in payload.timeAnchors:
-        if a.evidenceSpans:
-            for s in a.evidenceSpans:
-                if not _span_in_range(text, s):
-                    rep.add("WARNING", "W1_ANCHOR_SPAN_OOB",
-                            f"时间锚点 '{a.evidenceText}' span 越界，夹紧到合法范围")
-                    _clamp_span(text, s)
-    # 3. 关系证据（evidenceText 为评估唯一数据源，evidenceSpans 可空；无证据时不再补占位 span，避免评估切出错误片段）
-    for i, r in enumerate(payload.relations):
-        if not r.evidenceSpans:
-            if r.evidenceText:
-                # 正常态：evidenceText 已承载证据，evidenceSpans 留空（前端高亮坐标后续按需补）
-                pass
-            else:
-                rep.add("WARNING", "W1_RELATION_NO_EVIDENCE",
-                        f"关系 ({r.subject},{r.predicate},{r.object}) 无 evidenceText，"
-                        "宽松策略：保留入库，evidenceSpans 留空（评估时视为无证据）",
-                        relation_idx=i)
-        else:
-            any_oob = False
-            for s in r.evidenceSpans:
-                if not _span_in_range(text, s):
-                    _clamp_span(text, s)
-                    any_oob = True
-            if any_oob:
-                rep.add("WARNING", "W1_RELATION_SPAN_CLAMPED",
-                        f"关系 ({r.subject},{r.predicate},{r.object}) 部分证据span越界，已夹紧",
-                        relation_idx=i)
-    # 4. 因果证据 + signalWord 对齐（不 DROP，只告警；无证据时不补占位 span）
-    for i, c in enumerate(payload.causalEdges):
-        if not c.evidenceSpans:
-            if c.evidenceText:
-                # 正常态：evidenceText 已承载证据，evidenceSpans 留空
-                pass
-            else:
-                rep.add("WARNING", "W1_CAUSAL_NO_EVIDENCE",
-                        f"因果 ({c.causeEvent}->{c.effectEvent}) 证据为空，宽松策略：保留，evidenceSpans 留空",
-                        causal_idx=i)
-        else:
-            any_oob = False
-            for s in c.evidenceSpans:
-                if not _span_in_range(text, s):
-                    _clamp_span(text, s)
-                    any_oob = True
-            if any_oob:
-                rep.add("WARNING", "W1_CAUSAL_SPAN_CLAMPED",
-                        f"因果 ({c.causeEvent}->{c.effectEvent}) span越界已夹紧",
-                        causal_idx=i)
-
-
-# ============================================================================
-# W2 时态一致性（硬约束：vt_from <= vt_to；因果 cause<=effect）
-# ============================================================================
-def _iso_cmp(a: Optional[str], b: Optional[str]) -> Optional[int]:
-    """返回 -1 / 0 / 1；任一方为 None 或解析失败返回 None（表示不可比）。"""
-    if not a or not b:
+def to_amount(s: str) -> Optional[float]:
+    if not s:
         return None
-    try:
-        # 简单前缀比较：ISO 字符串前缀比较对 YYYY-MM-DD / YYYY-MM / YYYY 都成立
-        ax, bx = a.strip(), b.strip()
-        if ax < bx:
-            return -1
-        if ax > bx:
-            return 1
-        return 0
-    except Exception:
-        return None
+    t = s.replace(",", "").replace("，", "")
+    m = re.search(r"(\d+(?:\.\d+)?)\s*万\s*元?", t)
+    if m:
+        return float(m.group(1)) * 10000
+    m = re.search(r"(\d+(?:\.\d+)?)", t)
+    return float(m.group(1)) if m else None
 
 
-def validate_w2_temporal(payload: LlmExtractionPayload, rep: QualityReport) -> None:
-    # 关系 vt_from <= vt_to
-    for i, r in enumerate(list(payload.relations)):
-        cmp_v = _iso_cmp(r.vt_from, r.vt_to)
-        if cmp_v is not None and cmp_v > 0:
-            rep.add("WARNING", "W2_RELATION_VT_INVERTED",
-                    f"关系 ({r.subject},{r.predicate},{r.object}) vt_from={r.vt_from} > vt_to={r.vt_to}，"
-                    "已交换两端",
-                    relation_idx=i)
-            r.vt_from, r.vt_to = r.vt_to, r.vt_from
-            r.vt_precision_from, r.vt_precision_to = r.vt_precision_to, r.vt_precision_from
-
-    # 因果 cause VT < effect VT → vt_order 若写 CAUSE_BEFORE_EFFECT 就必须满足
-    # 简易做法：若两端都带 normISO 且 cause.vt_from > effect.vt_from → 降级 SAME_TIME/UNKNOWN
-    def _event_vt_guess(event_name: str) -> Optional[str]:
-        for r in payload.relations:
-            if r.subject == event_name or r.object == event_name:
-                if r.vt_from:
-                    return r.vt_from
-        for e in payload.entities:
-            if e.canonicalName == event_name:
-                for a in payload.timeAnchors:
-                    # span 已弃用（恒为 None），无法基于位置匹配锚点；仅当锚点有 normISO 时直接返回
-                    if a.normISO:
-                        return a.normISO
-        return None
-
-    for i, c in enumerate(payload.causalEdges):
-        cv = _event_vt_guess(c.causeEvent)
-        ev = _event_vt_guess(c.effectEvent)
-        if cv and ev:
-            cmp_v = _iso_cmp(cv, ev)
-            if cmp_v is not None and cmp_v > 0:
-                rep.add("WARNING", "W2_CAUSAL_VT_ORDER_WRONG",
-                        f"因果 ({c.causeEvent}->{c.effectEvent}) 时间倒序 {cv} > {ev}；"
-                        "vt_order 从 CAUSE_BEFORE_EFFECT 降级到 UNKNOWN",
-                        causal_idx=i)
-                c.vt_order = "UNKNOWN"
+def evidence_amounts(text: str) -> List[float]:
+    """抽取证据中的金额候选：优先带『元/万』的严格匹配，否则退回纯数字（排除年份）。"""
+    strict = []
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*元", text or ""):
+        v = float(m.group(1).replace(",", ""))
+        if m.group(2):
+            v *= 10000
+        strict.append(v)
+    if strict:
+        return strict
+    loose = []
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)", text or ""):
+        raw = m.group(1)
+        v = float(raw.replace(",", ""))
+        if "." not in raw and "," not in raw and 1900 <= v <= 2100:
+            continue  # 年份，不是金额
+        if v < 1:
+            continue
+        loose.append(v)
+    return loose
 
 
-# ============================================================================
-# W3 实体消歧去重（仅做"完全相等合并实体"和"近邻别名替换关系/因果引用"）
-# 宽松策略注意：
-#   - 完全相等（canonicalName + type 相同）→ 合并为一个实体（仍保留 mention 累加）
-#   - 近邻相似（Jaccard ≥ DEDUP_JACCARD 且同类型）→ 仅替换关系/因果字段中的引用为标准名
-#     但不删除对应的实体节点（因为用户需要图谱完整，节点存在比不存在强）
-# ============================================================================
-def _name_sim(a: str, b: str) -> float:
-    """短名字相似度（0~1）。Jaccard 字符 + SequenceMatcher 取大。"""
+def value_key(name: str, etype: Optional[str]) -> Optional[Tuple[str, str]]:
+    """值类实体的规范化键；非值类返回 None（不参与值类比较）。"""
+    if is_date_like(name):
+        d = to_date(name)
+        return ("DATE", d) if d else ("DATE_RAW", norm(name))
+    if is_amount_like(name):
+        v = to_amount(name)
+        return ("AMOUNT", f"{v:.2f}") if v is not None else ("AMOUNT_RAW", norm(name))
+    if (etype in {"编号", "单号", "文号"} or _CODE_RE.match((name or "").strip().upper())):
+        return ("CODE", re.sub(r"\s+", "", name).upper())
+    return None
+
+
+def is_value_like(name: str, etype: Optional[str]) -> bool:
+    return value_key(name, etype) is not None
+
+
+def name_sim(a: str, b: str) -> float:
     sa, sb = set(a), set(b)
     if not sa and not sb:
         return 1.0
     jacc = len(sa & sb) / len(sa | sb) if (sa | sb) else 0.0
-    seq = SequenceMatcher(None, a, b).ratio()
-    return max(jacc, seq)
+    return max(jacc, SequenceMatcher(None, a, b).ratio())
 
 
-def validate_w3_entity_dedup(payload: LlmExtractionPayload, rep: QualityReport) -> None:
-    # 3.1 完全相等去重（canonicalName + type 相同 → 保留第一条，span 已弃用不再合并范围）
-    seen: Dict[Tuple[str, str], ExtractedEntity] = {}
-    new_entities: List[ExtractedEntity] = []
+def _snippet(text: str, needle: str, width: int = 40) -> str:
+    flat = re.sub(r"\s+", " ", text or "")
+    i = flat.find(needle or "")
+    if i < 0:
+        return flat[: width * 2] + ("…" if len(flat) > width * 2 else "")
+    a, b = max(0, i - width), min(len(flat), i + len(needle) + width)
+    return ("…" if a > 0 else "") + flat[a:b] + ("…" if b < len(flat) else "")
+
+
+def _find_span(text: str, evidence: str) -> Optional[List[int]]:
+    if not evidence:
+        return None
+    start = (text or "").find(evidence)
+    if start < 0:
+        return None
+    return [start, start + len(evidence) - 1]
+
+
+# ============================================================================
+# W1 证据：必须逐字出现在原文；命中后派生坐标（不回写）
+# ============================================================================
+def audit_evidence(payload: LlmExtractionPayload, text: str, rep: QualityReport) -> None:
+    for i, e in enumerate(payload.entities):
+        if not e.evidenceText or norm(e.evidenceText) not in norm(text):
+            rep.add("BLOCKER", "W1_EVIDENCE_NOT_IN_TEXT",
+                    f"实体 '{e.canonicalName}' 的 evidenceText 未在原文命中",
+                    entity_idx=i, actual=e.evidenceText,
+                    expected=_snippet(text, e.evidenceText or e.canonicalName),
+                    target={"kind": "entity", "index": i, "field": "evidenceText"},
+                    suggestion={"action": "review_evidence"})
+            continue
+        span = _find_span(text, e.evidenceText)
+        if span:
+            rep.derived.setdefault("entitySpans", {})[str(i)] = span
+            rep.add("INFO", "W1_EVIDENCE_SPAN_DERIVED",
+                    f"实体 '{e.canonicalName}' 证据坐标已派生",
+                    entity_idx=i, detail={"span": span}, auto_applicable=True)
+
+    for i, a in enumerate(payload.timeAnchors):
+        if not a.evidenceText or norm(a.evidenceText) not in norm(text):
+            rep.add("BLOCKER", "W1_EVIDENCE_NOT_IN_TEXT",
+                    f"时间锚点 '{a.evidenceText}' 未在原文命中",
+                    anchor_idx=i, actual=a.evidenceText,
+                    target={"kind": "anchor", "index": i, "field": "evidenceText"},
+                    suggestion={"action": "review_evidence"})
+            continue
+        span = _find_span(text, a.evidenceText)
+        if span:
+            rep.derived.setdefault("anchorSpans", {})[str(i)] = span
+
+    for i, r in enumerate(payload.relations):
+        if not r.evidenceText:
+            rep.add("BLOCKER", "W1_EVIDENCE_EMPTY",
+                    f"关系 ({r.subject},{r.predicate},{r.object}) 无 evidenceText",
+                    relation_idx=i, legacy_code="W1_RELATION_NO_EVIDENCE",
+                    target={"kind": "relation", "index": i, "field": "evidenceText"},
+                    suggestion={"action": "review_evidence"})
+            continue
+        if norm(r.evidenceText) not in norm(text):
+            rep.add("BLOCKER", "W1_EVIDENCE_NOT_IN_TEXT",
+                    f"关系 ({r.subject},{r.predicate},{r.object}) 的 evidenceText 未在原文命中",
+                    relation_idx=i, actual=r.evidenceText,
+                    expected=_snippet(text, r.evidenceText),
+                    target={"kind": "relation", "index": i, "field": "evidenceText"},
+                    suggestion={"action": "review_evidence"})
+            continue
+        span = _find_span(text, r.evidenceText)
+        if span:
+            rep.derived.setdefault("relationSpans", {})[str(i)] = span
+            rep.add("INFO", "W1_EVIDENCE_SPAN_DERIVED",
+                    f"关系 ({r.subject},{r.predicate},{r.object}) 证据坐标已派生",
+                    relation_idx=i, detail={"span": span}, auto_applicable=True)
+
+
+# ============================================================================
+# W2 时态：反序只报告，不交换
+# ============================================================================
+def _iso_cmp(a: Optional[str], b: Optional[str]) -> Optional[int]:
+    if not a or not b:
+        return None
+    try:
+        ax, bx = a.strip(), b.strip()
+        return -1 if ax < bx else (1 if ax > bx else 0)
+    except Exception:
+        return None
+
+
+def audit_temporal(payload: LlmExtractionPayload, rep: QualityReport) -> None:
+    for i, r in enumerate(payload.relations):
+        cmp_v = _iso_cmp(r.vt_from, r.vt_to)
+        if cmp_v is not None and cmp_v > 0:
+            rep.add("ERROR", "W2_VT_INVERTED",
+                    f"关系 ({r.subject},{r.predicate},{r.object}) vt_from={r.vt_from} > vt_to={r.vt_to}",
+                    relation_idx=i, legacy_code="W2_RELATION_VT_INVERTED",
+                    target={"kind": "relation", "index": i, "field": "vt_from/vt_to"},
+                    actual={"vt_from": r.vt_from, "vt_to": r.vt_to},
+                    suggestion={"action": "swap", "value": {"vt_from": r.vt_to, "vt_to": r.vt_from}})
+
+
+# ============================================================================
+# W3 实体同指：完全重复 / 值类近邻 / 名称近邻（全部只报告）
+# ============================================================================
+def audit_entity_alias(payload: LlmExtractionPayload, rep: QualityReport) -> None:
+    seen: Dict[Tuple[str, str], int] = {}
     for i, e in enumerate(payload.entities):
         key = (e.canonicalName.strip(), e.type.strip())
         if key in seen:
-            rep.add("WARNING", "W3_ENTITY_DEDUP",
-                    f"实体重复: '{e.canonicalName}' <{e.type}>，已去重（宽松策略：节点仍保留第一条）",
-                    entity_idx=i)
+            first = seen[key]
+            rep.add("INFO", "W3_EXACT_DUP",
+                    f"实体重复: '{e.canonicalName}' <{e.type}>（与第 {first} 条相同）",
+                    entity_idx=i,
+                    target={"kind": "entity", "index": i, "field": "canonicalName"},
+                    detail={"same_as_index": first},
+                    suggestion={"action": "same_as", "index": first})
         else:
-            seen[key] = e
-            new_entities.append(e)
-    payload.entities = new_entities
+            seen[key] = i
 
-    # 3.2 近邻近似合并（开关可控）— 宽松策略：只替换别名，不删除实体节点
-    if not ENABLE_NEAR_DUP:
-        return
-    keys = list(seen.keys())
-    merged_aliases: Dict[str, str] = {}
-    for i in range(len(keys)):
-        for j in range(i + 1, len(keys)):
-            ni, ti = keys[i]
-            nj, tj = keys[j]
-            if ti != tj:
+    n = len(payload.entities)
+    for i in range(n):
+        for j in range(i + 1, n):
+            a, b = payload.entities[i], payload.entities[j]
+            if a.type != b.type:
                 continue
-            sim = _name_sim(ni, nj)
-            if sim >= DEDUP_JACCARD:
-                winner = ni if len(ni) >= len(nj) else nj
-                loser = nj if winner == ni else ni
-                merged_aliases[loser] = winner
-                rep.add("WARNING", "W3_ENTITY_NEAR_DUP",
-                        f"近邻合并 (sim={sim:.2f})：关系中 '{loser}'→'{winner}'（同类型 {ti}）；"
-                        "宽松策略：实体节点仍不删除")
-    if not merged_aliases:
-        return
-    # 仅替换关系/因果的引用字段，不删除任何实体节点
-    for r in payload.relations:
-        r.subject = merged_aliases.get(r.subject, r.subject)
-        r.object = merged_aliases.get(r.object, r.object)
-    for c in payload.causalEdges:
-        c.causeEvent = merged_aliases.get(c.causeEvent, c.causeEvent)
-        c.effectEvent = merged_aliases.get(c.effectEvent, c.effectEvent)
-
-
-# ============================================================================
-# W3.5 事件时序承接补边（新增：零风险纯补边，不删除任何原有断言）
-#
-# 原理：对所有 type == "事件" 的实体，基于它们在关系中出现的 vt_from
-#   或紧邻的时间锚点推断出事件时间，按时间 ISO 升序排队。
-#   对时间顺序上相邻、且原文出现位置也相邻（跨度不超过全文 30%）的两个事件，
-#   自动补一条 predicate="随后发生"/"紧随" 的 [:RELATION] 承接边，
-#   confidence=0.55，source=post_hoc_temporal_chaining。
-# 目的：消灭事件孤立点，提升网络连通性。
-# ============================================================================
-def _event_vt_from_relations(event_name: str, payload: LlmExtractionPayload) -> Optional[str]:
-    """从关系两端里找事件出现时的最早 vt_from。"""
-    best = None
-    for r in payload.relations:
-        hit = r.subject == event_name or r.object == event_name
-        if hit and r.vt_from:
-            if best is None or r.vt_from < best:
-                best = r.vt_from
-    return best
-
-
-def _event_span_guess(event_name: str, payload: LlmExtractionPayload) -> Optional[Tuple[int, int]]:
-    for e in payload.entities:
-        if e.canonicalName == event_name and e.evidenceSpans:
-            s = e.evidenceSpans[0]
-            return s.start, s.end
-    # 关系 evidence 里找事件名原文位置（evidenceSpans 已弃用，通常为空）
-    for r in payload.relations:
-        for s in r.evidenceSpans:
-            if s.start <= s.end:
-                return s.start, s.end
-    return None
-
-
-def validate_w35_temporal_event_chaining(
-    payload: LlmExtractionPayload, rep: QualityReport, text: str
-) -> None:
-    event_entries = [
-        e for e in payload.entities
-        if (e.type or "").strip() == "事件" and e.canonicalName.strip()
-    ]
-    if len(event_entries) < 2:
-        return
-    # 1) 每个事件推断时间 + 原文跨度
-    enriched: List[Dict[str, Any]] = []
-    for e in event_entries:
-        vt = _event_vt_from_relations(e.canonicalName, payload)
-        span = _event_span_guess(e.canonicalName, payload)
-        enriched.append({
-            "name": e.canonicalName,
-            "vt": vt,
-            "span": span,
-        })
-    # 2) 排序：先按 vt ISO，其次按原文 span 起点
-    def sort_key(x):
-        return (x["vt"] or "9999-12-31", (x["span"][0] if x["span"] else 10_000_000))
-    enriched.sort(key=sort_key)
-
-    L = max(1, len(text))
-    added = 0
-    # 3) 相邻时序事件（vt 非空且严格不同）补承接边
-    for i in range(len(enriched) - 1):
-        a = enriched[i]
-        b = enriched[i + 1]
-        # 时间必须可比且 a.vt < b.vt
-        cmp_v = _iso_cmp(a["vt"], b["vt"]) if a["vt"] and b["vt"] else None
-        time_adjacent = (cmp_v is not None and cmp_v < 0)
-        # 原文位置也要接近（两者 span 中心距离 ≤ 全文 30% 字符数，或者一端无 span 就信任时间）
-        proximate = True
-        if a["span"] and b["span"]:
-            ca = (a["span"][0] + a["span"][1]) // 2
-            cb = (b["span"][0] + b["span"][1]) // 2
-            if abs(ca - cb) > int(0.30 * L):
-                proximate = False
-        if not (time_adjacent and proximate):
-            continue
-        # 4) 避免重复承接：检查 payload.relations 里是否已有 (a,b) 方向的边
-        dup = any((r.subject == a["name"] and r.object == b["name"])
-                  for r in payload.relations)
-        if dup:
-            continue
-        # 合并 vt
-        vt_from = a["vt"]
-        vt_to = b["vt"] if a["vt"] != b["vt"] else None
-        from core.extraction_schema import ExtractedRelation, EvidenceSpan
-        payload.relations.append(ExtractedRelation(
-            subject=a["name"],
-            predicate="随后发生",
-            object=b["name"],
-            subjectType="事件",
-            objectType="事件",
-            vt_from=vt_from,
-            vt_to=vt_to,
-            vt_precision_from="day" if vt_from else "unknown",
-            vt_precision_to="day" if vt_to else "unknown",
-            confidence=0.55,
-            evidenceSpans=[EvidenceSpan(start=0, end=0)],
-        ))
-        added += 1
-    if added > 0:
-        rep.add("WARNING", "W35_TEMPORAL_CHAINING_ADDED",
-                f"事件时序承接补边 × {added} 条（ predicate='随后发生'，confidence=0.55，"
-                f"仅对时间先后相邻且原文位置接近的事件对补边）")
-
-
-# ============================================================================
-# W3.6 孤立静态实体兜底补边（零风险纯补边，代码层强制零孤立节点）
-#
-# 原理：统计所有在关系中出现过的实体名 → 找出静态实体（type≠"事件"）中从未
-#   在任何关系的 subject/object 位置出现过的「孤立实体」→ 为每个孤立实体
-#   找一个最合理的邻居（原文中离它最近、且已被关系覆盖的静态实体），补一条
-#   predicate="文本共现关联" 的弱语义 [:RELATION] 边。
-# 目的：消灭离散点，保证网络连通性（即使 LLM 的"零孤立铁律"没兑现，代码层兜底）。
-# ============================================================================
-_WEAK_PREDICATES_BY_CTX = ["文本共现关联", "上下文提及", "篇章关联"]
-
-
-def validate_w36_isolated_static_entity_patch(
-    payload: LlmExtractionPayload, rep: QualityReport, text: str
-) -> None:
-    # 1) 收集已被关系覆盖的实体名集合
-    covered: set[str] = set()
-    for r in payload.relations:
-        if r.subject:
-            covered.add(r.subject)
-        if r.object:
-            covered.add(r.object)
-
-    # 2) 找出所有静态孤立实体（非 "事件" 类型 且 未被任何关系覆盖）
-    static_entities: List[Dict[str, Any]] = []
-    for e in payload.entities:
-        etype = (e.type or "").strip()
-        if etype == "事件":
-            continue
-        if e.canonicalName in covered:
-            continue
-        if not e.canonicalName.strip():
-            continue
-        # evidenceSpans 已弃用（恒为空），span_center 退化为 0
-        s_start, s_end = (e.evidenceSpans[0].start, e.evidenceSpans[0].end) if e.evidenceSpans else (0, 0)
-        static_entities.append({
-            "name": e.canonicalName,
-            "type": etype,
-            "span_center": (s_start + s_end) // 2,
-        })
-
-    if not static_entities:
-        return  # 没有孤立静态实体，无需处理
-
-    # 3) 收集候选邻居：已被关系覆盖的静态实体（排除事件，避免把孤立实体全挂到事件上）
-    neighbor_candidates: List[Dict[str, Any]] = []
-    for e in payload.entities:
-        etype = (e.type or "").strip()
-        if etype == "事件":
-            continue
-        if e.canonicalName not in covered:
-            continue
-        if not e.canonicalName.strip():
-            continue
-        s_start, s_end = (e.evidenceSpans[0].start, e.evidenceSpans[0].end) if e.evidenceSpans else (0, 0)
-        neighbor_candidates.append({
-            "name": e.canonicalName,
-            "type": etype,
-            "span_center": (s_start + s_end) // 2,
-        })
-
-    # 若没有候选邻居，则退而求其次：把所有被覆盖的实体（含事件）当候选
-    if not neighbor_candidates:
-        for e in payload.entities:
-            if e.canonicalName in covered and e.canonicalName.strip():
-                s_start, s_end = (e.evidenceSpans[0].start, e.evidenceSpans[0].end) if e.evidenceSpans else (0, 0)
-                neighbor_candidates.append({
-                    "name": e.canonicalName,
-                    "type": (e.type or "").strip(),
-                    "span_center": (s_start + s_end) // 2,
-                })
-
-    if not neighbor_candidates:
-        return  # 实在没邻居可以连
-
-    added = 0
-    L = max(1, len(text))
-    import random
-    rng = random.Random(42)  # 确定性随机，避免每次重抽谓词都变
-
-    for iso in static_entities:
-        # 找原文中心距离最近的候选邻居（距离 ≤ 全文 60% 才连，避免把毫不相干的实体硬连）
-        best_n = None
-        best_dist = int(0.60 * L) + 1
-        for n in neighbor_candidates:
-            if n["name"] == iso["name"]:
+            sim = name_sim(a.canonicalName, b.canonicalName)
+            if sim < NEAR_DUP_SIM:
                 continue
-            dist = abs(iso["span_center"] - n["span_center"])
-            if dist < best_dist:
-                best_dist = dist
-                best_n = n
-        if best_n is None:
-            continue
-        # 避免重复边
-        dup = any(
-            (r.subject == iso["name"] and r.object == best_n["name"]) or
-            (r.subject == best_n["name"] and r.object == iso["name"])
-            for r in payload.relations
-        )
-        if dup:
-            continue
-        predicate = rng.choice(_WEAK_PREDICATES_BY_CTX)
-        # 方向：倾向于让更泛的概念做宾语（短的 canonicalName 更可能是泛概念）
-        if len(iso["name"]) <= len(best_n["name"]):
-            subj, subj_t = best_n["name"], best_n["type"]
-            obj, obj_t = iso["name"], iso["type"]
+            ka = value_key(a.canonicalName, a.type)
+            kb = value_key(b.canonicalName, b.type)
+            if ka or kb:
+                if ka == kb:
+                    continue  # 值完全相同，无需任何动作（写入层 MERGE 天然幂等）
+                rep.add("WARN", "W3_VALUE_NEAR_DUP",
+                        f"值类实体相似但不等：'{a.canonicalName}' vs '{b.canonicalName}'（sim={sim:.2f}）；"
+                        "仅作提醒，切勿合并（真实值错位由 W4/W10 判定）",
+                        entity_idx=j, legacy_code="W3_ENTITY_NEAR_DUP",
+                        target={"kind": "entity", "index": j, "field": "canonicalName"},
+                        actual=b.canonicalName, expected=a.canonicalName,
+                        detail={"sim": round(sim, 4), "key_a": ka, "key_b": kb,
+                                "evidenceSupportsA": norm(a.canonicalName) in norm(a.evidenceText),
+                                "evidenceSupportsB": norm(b.canonicalName) in norm(b.evidenceText)},
+                        suggestion={"action": "keep_both"})
+            else:
+                rep.add("WARN", "W3_NAME_NEAR_DUP",
+                        f"名称近似：'{a.canonicalName}' vs '{b.canonicalName}'（sim={sim:.2f}），仅作别名候选",
+                        entity_idx=j, legacy_code="W3_ENTITY_NEAR_DUP",
+                        target={"kind": "entity", "index": j, "field": "canonicalName"},
+                        detail={"sim": round(sim, 4), "candidate": a.canonicalName},
+                        suggestion={"action": "alias_candidate", "score": round(sim, 4)})
+
+
+# ============================================================================
+# W4 值与证据一致（当前完全缺失的关键规则）
+# ============================================================================
+def _relation_value_supported(r: ExtractedRelation) -> Tuple[bool, Optional[Any], str]:
+    """返回 (是否被证据支持, 证据中的应有值, 值类型)。"""
+    ev = r.evidenceText or ""
+    if not ev:
+        return True, None, "no_evidence"
+    if is_date_like(r.object) or r.predicate in DATE_PREDICATES:
+        d = to_date(r.object) if is_date_like(r.object) else to_date(r.vt_from or "")
+        if not d:
+            return True, None, "no_value"
+        dates = evidence_dates(ev)
+        if not dates:
+            return True, None, "no_value_in_evidence"   # 证据里没有日期 → 无法核对，不误报
+        has_day = bool(_CN_DATE_RE.search(r.object or "")) or bool(_CN_DATE_RE.search(r.vt_from or ""))
+        if has_day:
+            ok = d in dates
         else:
-            subj, subj_t = iso["name"], iso["type"]
-            obj, obj_t = best_n["name"], best_n["type"]
-        from core.extraction_schema import ExtractedRelation
-        payload.relations.append(ExtractedRelation(
-            subject=subj,
-            predicate=predicate,
-            object=obj,
-            subjectType=subj_t or "未分类",
-            objectType=obj_t or "未分类",
-            vt_from=None,
-            vt_to=None,
-            vt_precision_from="unknown",
-            vt_precision_to="unknown",
-            confidence=0.50,
-            evidenceText="",
-            evidenceSpans=[],
-        ))
-        added += 1
-        covered.add(iso["name"])  # 连一次就够了，不再参与后续连边的候选邻居（避免爆炸）
-
-    if added > 0:
-        rep.add("WARNING", "W36_ISOLATED_ENTITY_PATCHED",
-                f"孤立静态实体兜底补边 × {added} 条（ predicate 从"
-                f" {_WEAK_PREDICATES_BY_CTX} 中按最近邻居选取，"
-                f" confidence=0.50，确保零离散点入库）")
+            ok = d[:7] in [x[:7] for x in dates]
+        if ok:
+            return True, None, "date"
+        return False, dates or None, "date"
+    if is_amount_like(r.object) or r.predicate in MONEY_PREDICATES:
+        v = to_amount(r.object)
+        if v is None:
+            return True, None, "no_value"
+        amounts = evidence_amounts(ev)
+        if not amounts:
+            return True, None, "no_value_in_evidence"
+        if any(abs(v - x) < 0.01 for x in amounts):
+            return True, None, "amount"
+        return False, amounts, "amount"
+    if is_value_like(r.object, r.objectType):
+        return (norm(r.object) in norm(ev)), None, "literal"
+    return True, None, "not_value"
 
 
-# ============================================================================
-# W4 因果 DAG 无环（A→B→C→A 这种必须打断）
-# 宽松策略：仍做环检测与打断（因为 Neo4j 图查询若有环会导致 Agent 无限递归查询，
-#   这是结构安全性必须保证的），但打断策略从"丢最低置信边"改为"仍保留边，
-#   只是标记 isBackEdge=true，Agent 工具查询时默认过滤掉 isBackEdge=true 的边"
-# ============================================================================
-def validate_w4_causal_dag(payload: LlmExtractionPayload, rep: QualityReport) -> None:
-    if not payload.causalEdges:
-        return
-    # 建图 + Kahn 拓扑
-    nodes = set()
-    for c in payload.causalEdges:
-        nodes.add(c.causeEvent)
-        nodes.add(c.effectEvent)
-    in_deg: Dict[str, int] = {n: 0 for n in nodes}
-    adj: Dict[str, List[int]] = {n: [] for n in nodes}
-    for idx, c in enumerate(payload.causalEdges):
-        adj[c.causeEvent].append(idx)
-        in_deg[c.effectEvent] = in_deg.get(c.effectEvent, 0) + 1
-    # Kahn
-    from collections import deque
-    q = deque(n for n, d in in_deg.items() if d == 0)
-    topo_count = 0
-    while q:
-        n = q.popleft()
-        topo_count += 1
-        for idx in adj.get(n, []):
-            tgt = payload.causalEdges[idx].effectEvent
-            in_deg[tgt] -= 1
-            if in_deg[tgt] == 0:
-                q.append(tgt)
-    if topo_count == len(nodes):
-        return
-    # 存在环：按「因果置信度最低的边」优先标记为后向边（不删除，只打属性标记）
-    remaining = list(range(len(payload.causalEdges)))
-    marked_back_edge_count = 0
-    for loop in range(1000):
-        # 重建 in_deg 仅基于 remaining
-        in_deg2 = {n: 0 for n in nodes}
-        adj2: Dict[str, List[int]] = {n: [] for n in nodes}
-        for idx in remaining:
-            c = payload.causalEdges[idx]
-            adj2[c.causeEvent].append(idx)
-            in_deg2[c.effectEvent] = in_deg2.get(c.effectEvent, 0) + 1
-        q = deque(n for n, d in in_deg2.items() if d == 0)
-        cnt = 0
-        while q:
-            n = q.popleft()
-            cnt += 1
-            for idx in adj2.get(n, []):
-                tgt = payload.causalEdges[idx].effectEvent
-                in_deg2[tgt] -= 1
-                if in_deg2[tgt] == 0:
-                    q.append(tgt)
-        if cnt == len(nodes):
-            break
-        worst_idx = min(remaining, key=lambda i: payload.causalEdges[i].confidence)
-        rep.add("WARNING", "W4_CAUSAL_CYCLE_MARKED",
-                f"因果存在环：标记最低置信边 #{worst_idx} "
-                f"({payload.causalEdges[worst_idx].causeEvent}->"
-                f"{payload.causalEdges[worst_idx].effectEvent} "
-                f"conf={payload.causalEdges[worst_idx].confidence}) 为 isBackEdge=true，"
-                "Agent 查询时默认忽略（不 DROP，保证入库完整性）",
-                causal_idx=worst_idx)
-        # 把 vt_order 降级到 UNKNOWN，并写一个标记：confidence *= 0.5，让它天然 lowConfidence
-        payload.causalEdges[worst_idx].vt_order = "UNKNOWN"
-        payload.causalEdges[worst_idx].confidence = max(
-            0.01, payload.causalEdges[worst_idx].confidence * 0.5
-        )
-        marked_back_edge_count += 1
-        remaining.remove(worst_idx)
-        if not remaining:
-            break
-    rep.add("WARNING", "W4_CAUSAL_CYCLE_TOTAL",
-            f"本轮共标记 {marked_back_edge_count} 条反边为 isBackEdge-like（通过低置信标记）")
-
-
-# ============================================================================
-# W5 低置信过滤（宽松策略：不 DROP 任何条目，只在 rep 里记录 WARNING 计数）
-# graph_writer 仍会按 CONF_RELATION_KEEP / CONF_CAUSAL_KEEP 写 lowConfidence 属性，
-# 前端/Agent 默认可以按 lowConfidence=false 过滤，但条目本身必定入库。
-# ============================================================================
-def validate_w5_low_confidence(payload: LlmExtractionPayload, rep: QualityReport) -> None:
+def audit_value_consistency(payload: LlmExtractionPayload, rep: QualityReport,
+                             anchors: Optional[List[TimeAnchor]] = None) -> None:
+    anchor_dates = [a.normISO[:10] for a in (anchors or [])
+                    if a.normISO and re.match(r"\d{4}-\d{2}-\d{2}", a.normISO)]
     for i, r in enumerate(payload.relations):
-        if r.confidence < CONF_DROP:
-            rep.add("WARNING", "W5_RELATION_CONF_VERY_LOW",
-                    f"关系 ({r.subject},{r.predicate},{r.object}) conf={r.confidence:.2f} < {CONF_DROP}，"
-                    "宽松策略：仍入库（将标 lowConfidence=true，请人工复核）",
-                    relation_idx=i)
-        elif r.confidence < CONF_RELATION_KEEP:
-            rep.add("WARNING", "W5_RELATION_CONF_LOW",
-                    f"关系 ({r.subject},{r.predicate},{r.object}) conf={r.confidence:.2f} < "
-                    f"{CONF_RELATION_KEEP}，标记 lowConfidence=true",
-                    relation_idx=i)
-
-    for i, c in enumerate(payload.causalEdges):
-        if c.confidence < CONF_DROP:
-            rep.add("WARNING", "W5_CAUSAL_CONF_VERY_LOW",
-                    f"因果 ({c.causeEvent}->{c.effectEvent}) conf={c.confidence:.2f} < {CONF_DROP}，"
-                    "宽松策略：仍入库（将标 lowConfidence=true，请人工复核）",
-                    causal_idx=i)
-        elif c.confidence < CONF_CAUSAL_KEEP:
-            rep.add("WARNING", "W5_CAUSAL_CONF_LOW",
-                    f"因果 ({c.causeEvent}->{c.effectEvent}) conf={c.confidence:.2f} < "
-                    f"{CONF_CAUSAL_KEEP}，标记 lowConfidence=true",
-                    causal_idx=i)
+        ok, expected, kind = _relation_value_supported(r)
+        if ok:
+            continue
+        if kind == "date" and r.predicate in DATE_PREDICATES:
+            rep.add("WARN", "W4_DATE_NOT_SUPPORTED",
+                    f"({r.subject},{r.predicate},{r.object}) 的日期不在证据/锚点集合",
+                    relation_idx=i, actual=r.object, expected=expected,
+                    target={"kind": "relation", "index": i, "field": "object"},
+                    evidence={"evidenceText": _snippet((r.evidenceText or ""), r.object)},
+                    detail={"anchorDates": anchor_dates[:10]},
+                    suggestion={"action": "review"})
+        else:
+            rep.add("ERROR", "W4_VALUE_EVIDENCE_MISMATCH",
+                    f"({r.subject},{r.predicate},{r.object}) 的值未被证据句支持",
+                    relation_idx=i, actual=r.object, expected=expected,
+                    target={"kind": "relation", "index": i, "field": "object"},
+                    evidence={"evidenceText": _snippet((r.evidenceText or ""), r.object)},
+                    suggestion={"action": "review"})
 
 
 # ============================================================================
-# 主入口：一次性跑 W1~W5
+# W10 改写金丝雀：值不在证据、且无可审计的改写来源 → 判定为上游改写
+# ============================================================================
+def audit_upstream_mutation(payload: LlmExtractionPayload, rep: QualityReport) -> None:
+    for i, r in enumerate(payload.relations):
+        ok, expected, kind = _relation_value_supported(r)
+        if ok or not expected:
+            continue
+        # 证据里出现了同类值，但不是当前值 → 高度疑似"值被替换"
+        audit = getattr(r, "rewriteAudit", None)
+        if audit:
+            continue
+        rep.add("BLOCKER", "W10_ANSWER_MUTATED_UPSTREAM",
+                f"({r.subject},{r.predicate},{r.object}) 的值既不在证据中、也无改写审计，判定为上游改写",
+                relation_idx=i, actual=r.object, expected=expected,
+                target={"kind": "relation", "index": i, "field": "object"},
+                evidence={"evidenceText": _snippet((r.evidenceText or ""), r.object)},
+                detail={"valueKind": kind},
+                suggestion={"action": "restore_expected", "value": expected})
+
+
+# ============================================================================
+# W5 关系引用：未命中实体表 / 仅模糊命中（由解析层写入 resolution 元数据）
+# ============================================================================
+def audit_reference(payload: LlmExtractionPayload, rep: QualityReport) -> None:
+    for i, r in enumerate(payload.relations):
+        for field_name, res in (("subject", getattr(r, "subjectResolution", None)),
+                                ("object", getattr(r, "objectResolution", None))):
+            if not isinstance(res, dict):
+                continue
+            method = res.get("method")
+            if method == "fuzzy_rejected":
+                rep.add("WARN", "W5_FUZZY_REF_MATCH",
+                        f"关系引用 '{res.get('source')}' 与实体表 '{res.get('candidate')}' "
+                        f"仅模糊命中（{res.get('match')}，score={res.get('score')}），未采用",
+                        relation_idx=i,
+                        target={"kind": "relation", "index": i, "field": field_name},
+                        detail=res)
+            elif method == "unresolved":
+                rep.add("INFO", "W5_REF_NOT_IN_TABLE",
+                        f"关系引用 '{res.get('source')}' 不在实体表，将落占位节点",
+                        relation_idx=i,
+                        target={"kind": "relation", "index": i, "field": field_name},
+                        detail=res)
+        if r.subject == r.object:
+            rep.add("ERROR", "W8_SELF_LOOP",
+                    f"自环关系：{r.subject} -[{r.predicate}]-> {r.object}",
+                    relation_idx=i,
+                    target={"kind": "relation", "index": i, "field": "subject/object"},
+                    suggestion={"action": "review"})
+
+
+# ============================================================================
+# W6 低置信（只打标记）
+# ============================================================================
+def audit_low_confidence(payload: LlmExtractionPayload, rep: QualityReport) -> None:
+    for i, r in enumerate(payload.relations):
+        if r.confidence < CONF_RELATION_KEEP:
+            rep.add("INFO", "W6_LOW_CONFIDENCE",
+                    f"关系 ({r.subject},{r.predicate},{r.object}) conf={r.confidence:.2f} < "
+                    f"{CONF_RELATION_KEEP}，标记 lowConfidence",
+                    relation_idx=i, legacy_code="W5_RELATION_CONF_LOW",
+                    target={"kind": "relation", "index": i, "field": "confidence"})
+    for i, c in enumerate(payload.causalEdges):
+        if c.confidence < CONF_CAUSAL_KEEP:
+            rep.add("INFO", "W6_LOW_CONFIDENCE",
+                    f"因果 ({c.causeEvent}->{c.effectEvent}) conf={c.confidence:.2f} < "
+                    f"{CONF_CAUSAL_KEEP}，标记 lowConfidence",
+                    causal_idx=i, legacy_code="W5_CAUSAL_CONF_LOW",
+                    target={"kind": "causal", "index": i, "field": "confidence"})
+
+
+# ============================================================================
+# W7 / W9 / W11
+# ============================================================================
+def audit_types(payload: LlmExtractionPayload, rep: QualityReport,
+                ontology_types: Optional[List[str]] = None) -> None:
+    if not ontology_types:
+        return
+    allowed = set(ontology_types)
+    for i, e in enumerate(payload.entities):
+        if e.type not in allowed:
+            rep.add("WARN", "W7_TYPE_OUT_OF_ONTOLOGY",
+                    f"实体 '{e.canonicalName}' 类型 '{e.type}' 不在本体闭集内",
+                    entity_idx=i, actual=e.type,
+                    target={"kind": "entity", "index": i, "field": "type"},
+                    detail={"ontologyTypes": sorted(allowed)})
+
+
+def audit_event_name_merge(payload: LlmExtractionPayload, rep: QualityReport) -> None:
+    events = [(i, e) for i, e in enumerate(payload.entities) if e.type == "事件"]
+    for x in range(len(events)):
+        for y in range(x + 1, len(events)):
+            i, a = events[x]
+            j, b = events[y]
+            if a.canonicalName == b.canonicalName:
+                continue
+            sim = name_sim(a.canonicalName, b.canonicalName)
+            if sim >= EVENT_MERGE_SIM:
+                rep.add("WARN", "W9_EVENT_NAME_MERGED_SUSPECT",
+                        f"事件名高度相似（sim={sim:.2f}），请确认论元是否被合并："
+                        f"'{a.canonicalName}' vs '{b.canonicalName}'",
+                        entity_idx=j,
+                        target={"kind": "entity", "index": j, "field": "canonicalName"},
+                        detail={"sim": round(sim, 4), "eventA": a.canonicalName,
+                                "eventB": b.canonicalName},
+                        suggestion={"action": "review"})
+
+
+def audit_duplicate_triples(payload: LlmExtractionPayload, rep: QualityReport) -> None:
+    seen: Dict[Tuple[str, str, str], int] = {}
+    for i, r in enumerate(payload.relations):
+        key = (r.subject, r.predicate, r.object)
+        if key in seen:
+            rep.add("INFO", "W11_DUPLICATE_TRIPLE",
+                    f"重复三元组 {r.subject}-[{r.predicate}]->{r.object}（首次出现在第 {seen[key]} 条）",
+                    relation_idx=i,
+                    target={"kind": "relation", "index": i},
+                    detail={"first_index": seen[key]},
+                    suggestion={"action": "dedup_view"})
+        else:
+            seen[key] = i
+
+
+# ============================================================================
+# 主入口：只读审计（返回同一 payload，不做任何修改）
 # ============================================================================
 def run_quality_pipeline(
-    payload: LlmExtractionPayload, text: str
+    payload: LlmExtractionPayload,
+    text: str,
+    anchors: Optional[List[TimeAnchor]] = None,
+    ontology_types: Optional[List[str]] = None,
 ) -> Tuple[LlmExtractionPayload, QualityReport]:
+    """执行只读审计。
+
+    保证：返回的 payload 与传入对象**内容完全一致**（契约测试强制）。
+    所有发现都以 QualityReport.issues 形式返回，不自动修改任何字段。
+    """
     rep = QualityReport()
-    validate_w1_spans(payload, text, rep)
-    validate_w2_temporal(payload, rep)
-    validate_w3_entity_dedup(payload, rep)
-    validate_w35_temporal_event_chaining(payload, rep, text)
-    # W3.6 孤立实体兜底补边已禁用：自动补边会引入无证据的弱关系（篇章关联/文本共现关联），
-    # 降低后续推理确定性，且评估 evidenceValidity 时需特殊处理。允许孤立实体存在。
-    # validate_w36_isolated_static_entity_patch(payload, rep, text)
-    validate_w4_causal_dag(payload, rep)
-    validate_w5_low_confidence(payload, rep)
-    # 计数统计
+    rep.derived["ruleVersion"] = RULE_VERSION
+
+    audit_evidence(payload, text, rep)
+    audit_temporal(payload, rep)
+    audit_entity_alias(payload, rep)
+    audit_value_consistency(payload, rep, anchors or payload.timeAnchors)
+    audit_upstream_mutation(payload, rep)
+    audit_reference(payload, rep)
+    audit_low_confidence(payload, rep)
+    audit_types(payload, rep, ontology_types)
+    audit_event_name_merge(payload, rep)
+    audit_duplicate_triples(payload, rep)
+
     rep.stats["entities_final"] = len(payload.entities)
     rep.stats["timeAnchors_final"] = len(payload.timeAnchors)
     rep.stats["relations_final"] = len(payload.relations)
@@ -656,10 +565,25 @@ def run_quality_pipeline(
     return payload, rep
 
 
+# 兼容旧导入名（行为已改为只读）
+validate_w1_spans = audit_evidence
+validate_w2_temporal = audit_temporal
+validate_w3_entity_dedup = audit_entity_alias
+validate_w5_low_confidence = audit_low_confidence
+
 __all__ = [
     "run_quality_pipeline",
     "QualityReport",
     "QualityIssue",
-    "CONF_RELATION_KEEP",
-    "CONF_CAUSAL_KEEP",
+    "RULE_VERSION",
+    "audit_evidence",
+    "audit_temporal",
+    "audit_entity_alias",
+    "audit_value_consistency",
+    "audit_upstream_mutation",
+    "audit_reference",
+    "audit_low_confidence",
+    "audit_types",
+    "audit_event_name_merge",
+    "audit_duplicate_triples",
 ]

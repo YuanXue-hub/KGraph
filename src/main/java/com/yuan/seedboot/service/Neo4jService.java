@@ -691,6 +691,62 @@ public class Neo4jService {
             "startNodeElementId", "endNodeElementId", "sourceName", "targetName");
 
     /**
+     * 新增关系（起点实体 → 终点实体）
+     *
+     * @param modelId       模型 id
+     * @param sourceNodeId  起点节点 elementId
+     * @param targetNodeId  终点节点 elementId
+     * @param relationType  关系类型（关系显示名，存入 type 属性）
+     * @param properties    业务属性（键值对，不能包含系统字段）
+     * @return 新建关系 Map（含 sourceName / targetName），起点或终点不存在时返回 null
+     */
+    public Map<String, Object> createRelation(Long modelId, String sourceNodeId, String targetNodeId,
+                                              String relationType, Map<String, Object> properties) {
+        Map<String, Object> safeProps = filterRelationSystemFields(properties);
+        Map<String, Object> params = new HashMap<>();
+        params.put("modelId", modelId);
+        params.put("sourceNodeId", sourceNodeId);
+        params.put("targetNodeId", targetNodeId);
+        params.put("relationType", relationType);
+        params.put("properties", safeProps);
+        // 与实体写入统一：ISO 8601 秒级字符串
+        params.put("now", LocalDateTime.now()
+                .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")));
+
+        List<Map<String, Object>> result = executeQuery(
+                "MATCH (a:Entity) WHERE elementId(a) = $sourceNodeId "
+                        + "MATCH (b:Entity) WHERE elementId(b) = $targetNodeId "
+                        + "CREATE (a)-[r:RELATION]->(b) "
+                        + "SET r.type = $relationType, r.modelId = $modelId, "
+                        + "    r.createTime = $now, r.updateTime = $now "
+                        + "SET r += $properties "
+                        + "RETURN r, a.name as sourceName, b.name as targetName",
+                params,
+                record -> {
+                    Map<String, Object> row = relationshipToMap(record.get("r").asRelationship());
+                    row.put("sourceName", record.get("sourceName").isNull() ? "" : record.get("sourceName").asString());
+                    row.put("targetName", record.get("targetName").isNull() ? "" : record.get("targetName").asString());
+                    return row;
+                });
+        return result.isEmpty() ? null : result.get(0);
+    }
+
+    /**
+     * 过滤掉关系 Map 中的系统字段
+     */
+    private Map<String, Object> filterRelationSystemFields(Map<String, Object> properties) {
+        Map<String, Object> safe = new HashMap<>();
+        if (properties != null) {
+            for (Map.Entry<String, Object> entry : properties.entrySet()) {
+                if (!RELATION_SYSTEM_FIELDS.contains(entry.getKey())) {
+                    safe.put(entry.getKey(), entry.getValue());
+                }
+            }
+        }
+        return safe;
+    }
+
+    /**
      * 分页查询关系列表（按 modelId）
      * 返回每条关系的关系名(type属性)、起点名、终点名、关系属性等。
      *

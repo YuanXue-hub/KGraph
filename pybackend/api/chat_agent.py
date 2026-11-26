@@ -16,9 +16,10 @@ from typing import Any, Dict, Optional
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
-from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import HumanMessage, SystemMessage
+from langgraph.graph import StateGraph, MessagesState, START, END
+from langgraph.prebuilt import ToolNode
 
 from core.agent_tools import ALL_TOOLS
 from core.llm_client import LLMClient
@@ -351,15 +352,15 @@ def _extract_content(chunk: Any) -> str:
                     parts.append(item)
             return "".join(parts)
 
-    # 2. dict 结构 { "content": "..." }
+    # 2. dict 结构 { "messages": [...] } 或 { "content": "..." }
     if isinstance(chunk, dict):
-        c = chunk.get("content", "")
-        if isinstance(c, str):
-            return c
-        # 如果 data.messages → 提取第一个 message 的 content
+        # 优先提取 messages（手写 StateGraph 节点返回 {"messages": [...]}）
         msgs = chunk.get("messages", [])
         if msgs:
             return _extract_content(msgs[-1])
+        c = chunk.get("content", "")
+        if isinstance(c, str) and c:
+            return c
         # 如果 chunk 字段
         if "chunk" in chunk:
             return _extract_content(chunk["chunk"])
@@ -412,11 +413,37 @@ async def _stream_agent_response(config: Dict[str, Any], model_id: int, message:
     )
     chat_model_name = model_cfg.get("model_name", "deepseek-chat")
 
-    agent = create_agent(
-        model=llm,
-        tools=ALL_TOOLS,
-        system_prompt=SYSTEM_PROMPT,
-    )
+    # ── 手写 LangGraph：model 节点 + tools 节点（替代 create_agent） ──
+    # 节点名 "model"、图名 "LangGraph" 刻意保持，以兼容下方 astream_events 的事件分发。
+    llm_with_tools = llm.bind_tools(ALL_TOOLS)
+
+    async def call_model(state: dict):
+        """模型节点：流式调用 LLM（async generator），逐 token yield 以支持打字机式输出。
+
+        逐个 yield 原始 chunk 触发 on_chat_model_stream（逐 token）；最后 yield 手动 merge
+        的完整 AIMessage，确保 tool_calls 被正确累积（add_messages 按 id 替换，不会丢 tool_calls）。
+        """
+        full = None
+        async for chunk in llm_with_tools.astream(state["messages"]):
+            full = chunk if full is None else full + chunk
+            yield {"messages": [chunk]}
+        if full is not None:
+            yield {"messages": [full]}
+
+    def should_continue(state: dict):
+        """条件边：模型产出 tool_calls → 进工具节点；否则结束。"""
+        last = state["messages"][-1]
+        if getattr(last, "tool_calls", None):
+            return "tools"
+        return END
+
+    graph = StateGraph(MessagesState)
+    graph.add_node("model", call_model)
+    graph.add_node("tools", ToolNode(ALL_TOOLS))
+    graph.add_edge(START, "model")
+    graph.add_conditional_edges("model", should_continue, {"tools": "tools", END: END})
+    graph.add_edge("tools", "model")
+    agent = graph.compile()
 
     user_message = f"[modelId={model_id}] {message}"
 
@@ -431,11 +458,12 @@ async def _stream_agent_response(config: Dict[str, Any], model_id: int, message:
             # 记忆加载失败不阻断对话，降级为无记忆模式
 
     # 拼接：历史记忆 + 当前用户消息
-    agent_messages = history_messages + [HumanMessage(content=user_message)]
+    agent_messages = [SystemMessage(content=SYSTEM_PROMPT)] + history_messages + [HumanMessage(content=user_message)]
 
     try:
         tool_calls_made = False
         tool_executed = False  # 关键：是否已经有至少一个工具执行完成（on_tool_end 已触发）→ 进入正式回答阶段
+        saw_chat_model_stream = False  # 是否已触发过 on_chat_model_stream（逐 token），用于去重 on_chain_stream
         running_tools: Dict[str, str] = {}  # run_id → tool_name
         thinking_streamed_len = 0   # 流式阶段实际已推送的思考字数
         answer_streamed_len = 0     # 流式阶段实际已推送的回答字数
@@ -504,6 +532,11 @@ async def _stream_agent_response(config: Dict[str, Any], model_id: int, message:
             # 注意：实测（deepseek-chat / v4-flash）模型节点整段回答作为单个事件到达，
             # 事件 content 是"本次增量"，多事件时各事件内容依次拼接。
             elif (kind == "on_chat_model_stream") or (kind == "on_chain_stream" and name == "model"):
+                if kind == "on_chat_model_stream":
+                    saw_chat_model_stream = True
+                elif saw_chat_model_stream:
+                    # async generator 节点下 on_chain_stream（完整 message）与 on_chat_model_stream（逐 token）重复，跳过
+                    continue
                 raw_chunk = data.get("chunk") if "chunk" in data else data
                 # 捕获流式 token 用量（stream_usage=True 时最后一个 chunk 携带 usage_metadata）
                 try:

@@ -1,0 +1,23 @@
+[project]
+name = "fde-visual-workbench"
+version = "0.1.0"
+description = "FDE 本体检索与知识协同可视化实战"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "langgraph>=1,<2",
+  "httpx==0.28.1",
+  "rdflib==7.6.0",
+  "numpy>=2,<3",
+  "pdfplumber>=0.11,<1",
+  "rank-bm25==0.2.2",
+  "jieba==0.42.1",
+  "semantica @ https://github.com/semantica-agi/semantica/archive/c5e2fbffca38cb9e44ba5dc52369832a47f22379.tar.gz",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.uv]
+package = false

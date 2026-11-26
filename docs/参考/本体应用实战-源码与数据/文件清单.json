@@ -1,0 +1,457 @@
+{
+  "名称": "本体应用实战-源码与数据",
+  "生成时间": "2026-09-22T16:34:47+08:00",
+  "项目": {
+    "01-本体问答": {
+      "文件数": 11,
+      "未压缩字节数": 7362517
+    },
+    "02-Semantica问答项目": {
+      "文件数": 19,
+      "未压缩字节数": 7484833
+    },
+    "03-本体应用工作台": {
+      "文件数": 56,
+      "未压缩字节数": 8015461
+    }
+  },
+  "排除项": [
+    "依赖安装目录和虚拟环境",
+    "缓存、向量索引、构建和临时验证产物",
+    "APK及其他安装包",
+    "本地.env和凭据文件",
+    "Git历史、编辑器状态和运行日志"
+  ],
+  "文件": [
+    {
+      "路径": "01-本体问答/.gitignore",
+      "字节数": 67,
+      "sha256": "1509530ebab79e4ae8c99f39cf60b9a3b65d7e0241f8da1b7de36dca8e45c12c"
+    },
+    {
+      "路径": "01-本体问答/AGENTS.md",
+      "字节数": 1789,
+      "sha256": "24eff37ecdceb642bf7d67e4762555dffa5b9384d8780be7ff5f6da0f315ec73"
+    },
+    {
+      "路径": "01-本体问答/README.md",
+      "字节数": 2955,
+      "sha256": "042c960315d45718cfaa2765598e26624dbc16f3664111add31f919df955ffe0"
+    },
+    {
+      "路径": "01-本体问答/业务本体.owl",
+      "字节数": 7344489,
+      "sha256": "baee0cf7919495459729773b5dfa1d809ea3425dcd47042be83a3e0ac0b2eced"
+    },
+    {
+      "路径": "01-本体问答/现场提示词.md",
+      "字节数": 3675,
+      "sha256": "0f0ab457bc84372cb16cb41f890498f10241196cc8aea405165d7b2f6ed6a892"
+    },
+    {
+      "路径": "01-本体问答/skills/ontology-query-graph/SKILL.md",
+      "字节数": 2963,
+      "sha256": "fb422b0fda54c1b972353161a8e7c138597c5abce52d11fe0d50224fdabc29f6"
+    },
+    {
+      "路径": "01-本体问答/skills/ontology-query-graph/agents/openai.yaml",
+      "字节数": 290,
+      "sha256": "e46a160dd661787f3176e59e2460b452d7542d8cea126a84967fc23b96a5f539"
+    },
+    {
+      "路径": "01-本体问答/skills/ontology-query-semantic/SKILL.md",
+      "字节数": 2819,
+      "sha256": "88aaacd5f92a2bc975c418fa6bdc23cf252651a1da8d55a74677f4ecd15bc3a4"
+    },
+    {
+      "路径": "01-本体问答/skills/ontology-query-semantic/agents/openai.yaml",
+      "字节数": 296,
+      "sha256": "f6c6f90a0e11d678dbf6bb551e7324a7626e532627c11e2e5886c7c4fb3d9e79"
+    },
+    {
+      "路径": "01-本体问答/skills/ontology-query-structured/SKILL.md",
+      "字节数": 2873,
+      "sha256": "93460fb19c5ebebd988a49bbd1e41ffc270670663884bd8a6fed81284ddbeee5"
+    },
+    {
+      "路径": "01-本体问答/skills/ontology-query-structured/agents/openai.yaml",
+      "字节数": 301,
+      "sha256": "dab1025fc517d5c88200d8e9a44df586b79ee426884099b5d0c28b871fe00331"
+    },
+    {
+      "路径": "02-Semantica问答项目/.env.example",
+      "字节数": 177,
+      "sha256": "28fd5ae82b936a338bdcd41820ca234d0edfb94547073ce35b69dd3c4c2d0a88"
+    },
+    {
+      "路径": "02-Semantica问答项目/.gitignore",
+      "字节数": 78,
+      "sha256": "3fcf798e150738d58230e4e4763cde349165b658a824cfbbc8ceb6a9ef4f882a"
+    },
+    {
+      "路径": "02-Semantica问答项目/AGENTS.md",
+      "字节数": 1490,
+      "sha256": "2d42fe7a94fa6f99b30face45b5a54abb5148e79d6332653717d4d4ce1669583"
+    },
+    {
+      "路径": "02-Semantica问答项目/NOTICE.md",
+      "字节数": 752,
+      "sha256": "8037e5ba37bf9df18b57c0914a08e17636990b89822c0d09ae1ccb4d162ce3f5"
+    },
+    {
+      "路径": "02-Semantica问答项目/README.md",
+      "字节数": 6628,
+      "sha256": "b1359120619e4cf50b34f445416cbd76135acb064768a71dd101b4cc4d48bb5f"
+    },
+    {
+      "路径": "02-Semantica问答项目/demo.py",
+      "字节数": 4998,
+      "sha256": "b37f63bd7dc9bf2479ec3a0e531ce9e933b252d67f121f9c7cbe2fc44a8fe1ac"
+    },
+    {
+      "路径": "02-Semantica问答项目/main.py",
+      "字节数": 2500,
+      "sha256": "de177ec97d9927811c3800fc0b02c4cdcf7becfccc8739667b9739f654b02c7b"
+    },
+    {
+      "路径": "02-Semantica问答项目/pyproject.toml",
+      "字节数": 414,
+      "sha256": "c93a42c23f7b2993857792ac754111891eed4fa07d1e0d53451413c64eea3137"
+    },
+    {
+      "路径": "02-Semantica问答项目/uv.lock",
+      "字节数": 91416,
+      "sha256": "18dbb9e04c74d3c64885223e70e9d6e3bac9d13ce24e1362f093004fffd7b96b"
+    },
+    {
+      "路径": "02-Semantica问答项目/data/业务本体.owl",
+      "字节数": 7344489,
+      "sha256": "baee0cf7919495459729773b5dfa1d809ea3425dcd47042be83a3e0ac0b2eced"
+    },
+    {
+      "路径": "02-Semantica问答项目/data/来源.json",
+      "字节数": 370,
+      "sha256": "69d4ef4f1193bb560acbf3452ee68184b5e29f20652241e464f59258bacaa97d"
+    },
+    {
+      "路径": "02-Semantica问答项目/ontology_qa/__init__.py",
+      "字节数": 87,
+      "sha256": "159d0d80c86d4473c922322ee9ce7c8deb3e206187eb76e6534787af3d3bf90d"
+    },
+    {
+      "路径": "02-Semantica问答项目/ontology_qa/adapters.py",
+      "字节数": 5478,
+      "sha256": "6aa560b4ab80b70cc6817760514f4c10505fb57c8d1cb537035cba67cd5ecd83"
+    },
+    {
+      "路径": "02-Semantica问答项目/ontology_qa/ontology.py",
+      "字节数": 8525,
+      "sha256": "cff227c14ef5e4127749fe0e4f0412c1e634f3a2ecce54e4fcddd3d65a8ebfec"
+    },
+    {
+      "路径": "02-Semantica问答项目/ontology_qa/openrouter.py",
+      "字节数": 5532,
+      "sha256": "2b30c77fe6fd3c07ef8eecf6deb9d1d56e2bd6b07c6f724f99ac547db50cd0d7"
+    },
+    {
+      "路径": "02-Semantica问答项目/ontology_qa/service.py",
+      "字节数": 4729,
+      "sha256": "265741533f25d32ac737734af09db081f5602feff50807e9f4b2bf19bf943266"
+    },
+    {
+      "路径": "02-Semantica问答项目/scripts/package.py",
+      "字节数": 843,
+      "sha256": "2381abdb26dcb79e0a1ecf52c1913e5a9ad6a9deedb6fa0006da45f679d5c542"
+    },
+    {
+      "路径": "02-Semantica问答项目/scripts/run.py",
+      "字节数": 629,
+      "sha256": "ec12aef544e6461492b3e4408a6d100c25ccc9bea9c24058e958fa9ac6e92375"
+    },
+    {
+      "路径": "02-Semantica问答项目/tests/test_qa.py",
+      "字节数": 5698,
+      "sha256": "5421d2db745436c255cc8841a4c7f2f362fc144024fc20d97300224781fc1aed"
+    },
+    {
+      "路径": "03-本体应用工作台/.env.example",
+      "字节数": 234,
+      "sha256": "748813d34de8bd2dc41ee4d89eabfc6b09ecc05720ae01e7f120a813edc9aa23"
+    },
+    {
+      "路径": "03-本体应用工作台/.gitignore",
+      "字节数": 131,
+      "sha256": "aa33eac82c3e0261f386790ef90945aa1c6e3e6f1e0a8326ad1044ce86aa89e3"
+    },
+    {
+      "路径": "03-本体应用工作台/AGENTS.md",
+      "字节数": 1037,
+      "sha256": "06c76e037fe2b1ab6b62e3891526997a8b768f46cb5ef4e2e024e9704beca2bf"
+    },
+    {
+      "路径": "03-本体应用工作台/README.md",
+      "字节数": 14897,
+      "sha256": "41def22585e72595c92dff5483b7c22ed823f9a9689cfa8254073bae61debb8a"
+    },
+    {
+      "路径": "03-本体应用工作台/pyproject.toml",
+      "字节数": 548,
+      "sha256": "244aa3eabc341883d078c2b415e93065a24e5023687cce52ffbc957854efe129"
+    },
+    {
+      "路径": "03-本体应用工作台/uv.lock",
+      "字节数": 168929,
+      "sha256": "b7106707461a4292de984f6f33260c1c27aa8a268e1223d4f1ebe88ca79d5510"
+    },
+    {
+      "路径": "03-本体应用工作台/backend/__init__.py",
+      "字节数": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "路径": "03-本体应用工作台/backend/agent.py",
+      "字节数": 19577,
+      "sha256": "f25420283b1eb3edee51c20a7d02de29005e6346ed6058fac16ed82605eec379"
+    },
+    {
+      "路径": "03-本体应用工作台/backend/app.py",
+      "字节数": 19023,
+      "sha256": "8bfa5fbc379e6c2459600fff9719ea60878f76aaeb5e22e67c67f82ce72a8278"
+    },
+    {
+      "路径": "03-本体应用工作台/data/业务本体.owl",
+      "字节数": 7344489,
+      "sha256": "baee0cf7919495459729773b5dfa1d809ea3425dcd47042be83a3e0ac0b2eced"
+    },
+    {
+      "路径": "03-本体应用工作台/data/来源.json",
+      "字节数": 460,
+      "sha256": "61ddfab130d36b820a395c9d79333d9e98a912101e1b3e08025f192db5c92066"
+    },
+    {
+      "路径": "03-本体应用工作台/data/documents/系统字段与状态对照.pdf",
+      "字节数": 3755,
+      "sha256": "a37a00eccd1a915b0d3bbde06a92d57ba445a96256022f57046e8229a51f745d"
+    },
+    {
+      "路径": "03-本体应用工作台/data/documents/订单履约口径.pdf",
+      "字节数": 3543,
+      "sha256": "3fe91de2ba34d8382b1a48febf8d66834e28734256656033612e363ccfaf11a6"
+    },
+    {
+      "路径": "03-本体应用工作台/docs/实现范围.md",
+      "字节数": 1012,
+      "sha256": "02e81288635585f5342e686b8cb9ac8b55ad318aff83b2682f35989845cb35d7"
+    },
+    {
+      "路径": "03-本体应用工作台/docs/检索路径可视化.md",
+      "字节数": 5972,
+      "sha256": "2670a57516966c10be058de780c487f6e616f0994dfd9f9df7a58a10d7c8ec6f"
+    },
+    {
+      "路径": "03-本体应用工作台/docs/界面复刻记录.md",
+      "字节数": 3087,
+      "sha256": "3df885b0d8921188bdcc2d0f92c251f3fe32e9d3c662e53a5173aafcb5b0aca5"
+    },
+    {
+      "路径": "03-本体应用工作台/docs/验证记录.md",
+      "字节数": 23202,
+      "sha256": "9b2947e8b6c63084e0f53bc1406ac43664ee7884c10dcf1c910bce46fe1cbb1a"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/index.html",
+      "字节数": 320,
+      "sha256": "76c9cd5c706d74bf4ebab437ffb87fe61b75ec05b490dbf21196223dac8140d4"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/package-lock.json",
+      "字节数": 81731,
+      "sha256": "09bdf02af20f0620f434199163ceda97ef1909581751a8906c78518ffc286a2a"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/package.json",
+      "字节数": 768,
+      "sha256": "a38b024f95c506673b4ded2452f7d262a147fe3687ffc5f88eb2b0f72a0963c9"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/tsconfig.json",
+      "字节数": 333,
+      "sha256": "e6e6c2de4bf206321fa342c42d19d9abb32225a49e4ab91a2238d0f6039282b3"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/vite.config.ts",
+      "字节数": 184,
+      "sha256": "047001781e8b0565503ad2448ce37aae1225e7a1fc5072701cc9012ea037bd8d"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/public/brand/ff-logo.png",
+      "字节数": 17497,
+      "sha256": "522944bbaee48d98190c8c5a0a0ac80f05b71b1975838807742a782e2aeceedc"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/scripts/copy-pdf-assets.mjs",
+      "字节数": 244,
+      "sha256": "6dc871eea95c50cfe995a9c46962ff504b9475d99075def1722f5dab8f931911"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/scripts/verify-retrieval-ui.mjs",
+      "字节数": 7467,
+      "sha256": "45ae0a0c6cd5588407e7c4c71d93d81ea718674b812b5d93f38bf3da8e8eb094"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/BusinessGraph.tsx",
+      "字节数": 18246,
+      "sha256": "c975e613bf3140298453f36048c24d74394982506510c4dd49ee9337a5d42b6c"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/CustomerService.tsx",
+      "字节数": 16213,
+      "sha256": "503d0f732e5bd2fbf969ec2ab9a287754e16700b361679207d4c90c2654809b6"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/CustomerTrace.tsx",
+      "字节数": 22632,
+      "sha256": "d5667ebad761e14dc969b6aecc50d8ae9983b6be1059e3b365436b77050be189"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/HumanReviewCard.tsx",
+      "字节数": 4307,
+      "sha256": "b208bac6fe3f6ad10a04b811f1aa543a65a2f5e7ad46a9d551785d01ed60b3ce"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/ModelSettings.tsx",
+      "字节数": 6142,
+      "sha256": "c59262a6128eecbad71e420199f440e6e9e4917cfba884496054a2335e7e101a"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/OntologyDataset.tsx",
+      "字节数": 2167,
+      "sha256": "dbfd0745b18297982907a45fab90912600570d9a2b40945fcba421c1887548b1"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/RetrievalPath.tsx",
+      "字节数": 11473,
+      "sha256": "bdd03c11970b41e69098a8fa4a4f75a909829cbc3a5775e91b7046b6e8a8fba3"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/ThemeSelect.tsx",
+      "字节数": 3139,
+      "sha256": "0311dbb82dbb12bdbad021ceff2dc287047cd05aaa4d5becbd594890d5dc4ad5"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/customer-service.css",
+      "字节数": 28207,
+      "sha256": "4d1a27854f65db1b8f4f225cdab2aa6f083d0f080fea1283965b6a6b7a1f677a"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/human-review.css",
+      "字节数": 6824,
+      "sha256": "1a2ab6e321aa3c982dc409a826ad2d09f90d3ca7873810e1e09a8fc8dcf3fafb"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/main.tsx",
+      "字节数": 36642,
+      "sha256": "eb347e6a58e9812d3e5e146b0ab72d3d316f781763b2405c2b282e7d9e8c39a9"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/model-settings.css",
+      "字节数": 4355,
+      "sha256": "08c86d13a0d0b35137b0017161250e153405a81b32b115cb25a473fdb7013791"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/ontology-dataset.css",
+      "字节数": 3793,
+      "sha256": "fb44df4662076091448160f6c138d82a3b23e2f25590972cc8fd8323f138b184"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/reference.css",
+      "字节数": 23849,
+      "sha256": "479ba6331691900ebe29046918b612dea0b3e884391e8e5c273156465069cab6"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/retrieval-layout.css",
+      "字节数": 5963,
+      "sha256": "5ffd1685eba49e02830de9aaf53df44c6c5caa3dc6e187783a61979b60429c2b"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/retrieval-path.css",
+      "字节数": 7147,
+      "sha256": "9ff08d7f0e5b5372735930aeae9bc48d14abfb7782fad9e899be1ff3cd5caf43"
+    },
+    {
+      "路径": "03-本体应用工作台/frontend/src/style.css",
+      "字节数": 21308,
+      "sha256": "a27891cd881854c52cc8c98f1fd3df1213622bfe1a0c7f56647bf2a3cb7fad81"
+    },
+    {
+      "路径": "03-本体应用工作台/scripts/package_source.py",
+      "字节数": 858,
+      "sha256": "78a1723360dd4ecc6fdc7a22a641577a75b1f5581fe751f790e9a0fa41c9808d"
+    },
+    {
+      "路径": "03-本体应用工作台/scripts/run_backend.py",
+      "字节数": 503,
+      "sha256": "5a6e1a460b5da52da747e99b35c8ede53a995da0fda40da1161612ff9fcf04b0"
+    },
+    {
+      "路径": "03-本体应用工作台/scripts/validate_online.py",
+      "字节数": 1806,
+      "sha256": "e40da38c1ff6dbff2ade4cac5dd12afb04a7d804938f993e2e653aacc27c07fc"
+    },
+    {
+      "路径": "03-本体应用工作台/tests/test_case.py",
+      "字节数": 4057,
+      "sha256": "227181cd071289eb1982f9f56da69ce351b7c37216bdb6d2791a05a7fdca5e1d"
+    },
+    {
+      "路径": "03-本体应用工作台/tests/test_customer_service.py",
+      "字节数": 3772,
+      "sha256": "6bfe352c384ff567c8dbd63cf256040bb6926e970403e4bf24a06e26f0076150"
+    },
+    {
+      "路径": "03-本体应用工作台/tests/test_human_review.py",
+      "字节数": 6302,
+      "sha256": "56e2e2118882d800d5cdf482d2ba7c07d2b02cc630df267d7d606eba63cb5e0c"
+    },
+    {
+      "路径": "03-本体应用工作台/tests/test_model_settings.py",
+      "字节数": 3480,
+      "sha256": "a9d6ac369e3749b580ecf153e53982e5c8f24e9b2033e1085eac08d8fa625570"
+    },
+    {
+      "路径": "03-本体应用工作台/tests/test_ontology_import.py",
+      "字节数": 4209,
+      "sha256": "314d19ce9d41aa167c497caf07b76beeee93a52f10da798d17a6cf1a9aa33f0a"
+    },
+    {
+      "路径": "03-本体应用工作台/tests/test_retrieval_trace.py",
+      "字节数": 7035,
+      "sha256": "33c3da1be76b0b6617f14ae59eb81402d797ea794e0ef92d080ac65b1b0e5758"
+    },
+    {
+      "路径": "03-本体应用工作台/tools/__init__.py",
+      "字节数": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "路径": "03-本体应用工作台/tools/documents.py",
+      "字节数": 7002,
+      "sha256": "6a183683b0211e80f55974e106ef921522b08d7f844accc9006da94cf844a92c"
+    },
+    {
+      "路径": "03-本体应用工作台/tools/ontology.py",
+      "字节数": 10363,
+      "sha256": "c97c472ea4df68ce097725cd851976fc24ba8d8182570c2be8a65ab6192dc91a"
+    },
+    {
+      "路径": "03-本体应用工作台/tools/provider.py",
+      "字节数": 5682,
+      "sha256": "a7f9fa94bfbf1dbcf3e8e51561fb4c057f6bb48640fcafa8bb5df053f0fff771"
+    },
+    {
+      "路径": "03-本体应用工作台/tools/retrieval.py",
+      "字节数": 19545,
+      "sha256": "15ede77560435c3f0f0a1e0d12b2484433e0d677b68ce0a4aaa17853971a09af"
+    }
+  ]
+}

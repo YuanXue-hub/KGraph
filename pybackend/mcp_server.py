@@ -6,7 +6,7 @@ MCP（Model Context Protocol）兼容所有支持 MCP 的客户端：
   - 任何实现了 mcp client 的 LLM 应用
 
 提供且仅提供两个 Tool：
-  kg_extract_full  两阶段 LLM 抽取 + W1-W5 质量管道 → 实体/关系/时间锚点/质量报告
+  kg_extract_full  两阶段 LLM 抽取 + W1/W2/W3/W5 质量管道 → 实体/关系/时间锚点/质量报告
   kg_evaluate      G-Eval 风格评估 → 内在指标 + LLM-as-Judge 五维裁判
 
 运行方式（任选其一）：
@@ -113,7 +113,7 @@ def kg_extract_full(
               "entities": [{"name": "人物", "description": "..."}],
               "relations": [{"name": "任职于", "source": "人物", "target": "组织"}]
             }
-        skip_pipeline: True 则跳过 W1-W5 质量管道，纯 LLM 原生输出
+        skip_pipeline: True 则跳过 W1/W2/W3/W5 质量管道，纯 LLM 原生输出
     """
     import json as _json
 
@@ -141,9 +141,11 @@ def kg_extract_full(
             aliasMap=stage1.alias_map,
         )
         if not skip_pipeline:
-            payload, rep2 = run_quality_pipeline(payload, text)
-            for i in rep2.issues:
-                rep.add(i.level, i.code, i.message)
+            payload, rep2 = run_quality_pipeline(payload, text, anchors=stage1.time_anchors)
+            rep.issues.extend(rep2.issues)
+            rep.derived.update(rep2.derived)
+            for k, v in rep2.stats.items():
+                rep.stats[k] = rep.stats.get(k, 0) + v
 
         result = _serialize_payload(payload, rep)
         return _json.dumps(result, ensure_ascii=False, indent=2)
@@ -368,15 +370,15 @@ def _serialize_payload(payload, rep) -> Dict[str, Any]:
     entities = []
     for e in payload.entities:
         entities.append({
-            "name": e.canonicalName, "mention": e.mention, "type": e.type,
-            "span": _span(e.span),
+            "name": e.canonicalName, "evidenceText": e.evidenceText, "type": e.type,
+            "evidenceSpans": [_span(s) for s in e.evidenceSpans],
         })
     anchors = []
     for a in payload.timeAnchors:
         anchors.append({
-            "expr": a.expr, "type": a.type, "normISO": a.normISO,
+            "evidenceText": a.evidenceText, "type": a.type, "normISO": a.normISO,
             "precision": a.precision, "relativeAnchor": a.relativeAnchor,
-            "span": _span(a.span),
+            "evidenceSpans": [_span(s) for s in a.evidenceSpans],
         })
     relations = []
     for r in payload.relations:
@@ -387,14 +389,19 @@ def _serialize_payload(payload, rep) -> Dict[str, Any]:
             "vt_precision_from": r.vt_precision_from,
             "vt_precision_to": r.vt_precision_to,
             "confidence": r.confidence,
+            "evidenceText": r.evidenceText,
             "evidenceSpans": [_span(s) for s in r.evidenceSpans],
+            "subjectResolution": getattr(r, "subjectResolution", None),
+            "objectResolution": getattr(r, "objectResolution", None),
         })
     issues = []
     for i in rep.issues:
-        issues.append({
-            "level": i.level, "code": i.code,
-            "message": i.message,
-        })
+        d = {"level": i.level, "code": i.code, "message": i.message}
+        for k in ("target", "actual", "expected", "evidence", "detail", "suggestion"):
+            v = getattr(i, k, None)
+            if v is not None:
+                d[k] = v
+        issues.append(d)
     return {
         "entities": entities,
         "timeAnchors": anchors,
@@ -402,6 +409,7 @@ def _serialize_payload(payload, rep) -> Dict[str, Any]:
         "causalEdges": [],
         "qualityReport": issues,
         "qualityStats": rep.stats,
+        "derived": rep.derived,
     }
 
 

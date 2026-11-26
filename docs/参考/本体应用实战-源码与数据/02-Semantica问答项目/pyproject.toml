@@ -1,0 +1,14 @@
+[project]
+name = "semantica-ontology-qa-course"
+version = "0.1.0"
+description = "使用真实 Semantica SDK 与 OpenRouter 构建有依据的本体问答"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "semantica @ https://github.com/semantica-agi/semantica/archive/c5e2fbffca38cb9e44ba5dc52369832a47f22379.tar.gz",
+  "httpx==0.28.1",
+  "rdflib==7.6.0",
+  "python-dotenv==1.2.3",
+]
+
+[tool.uv]
+package = false

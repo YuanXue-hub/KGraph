@@ -4,7 +4,8 @@
   extract_entities(llm_client, text, ontology, rep)
       → 阶段1 节点抽取：静态实体 + 事件实体 + 指代消解链 + 时间锚点
   extract_relations(llm_client, text, entities, alias_map, ontology, rep)
-      → 阶段2 关系抽取：注入阶段1 实体表硬约束，主语/宾语引用解析 + 证据句定位
+      → 阶段2 关系抽取：注入阶段1 实体表硬约束，主语/宾语引用解析（只记录、不改写）
+        + 证据句定位
 
 复用场景：
   · api/extraction.py 的 /api/extract 端点（在线抽取）
@@ -19,7 +20,7 @@
     · 实体 evidenceText / 时间锚点 evidenceText 直接作为原文证据片段，不再 find() 定位 span
     · 关系 evidenceText 直接作为证据有效性评估的唯一数据源，不再 find() 定位 span
     · 事件 type 归一化（统一为「事件」，语义靠 canonicalName 描述）
-    · 关系主语/宾语引用检查（5 级解析：精确 → 别名 → 包含 → Jaccard → 占位）
+    · 关系主语/宾语引用检查（精确 → 别名 → 模糊候选仅记录，不改写）
     · subjectType/objectType 从实体表反查、vt_precision 从 ISO 格式推断
 
 异常约定：本模块不依赖 FastAPI，失败统一抛 ValueError，由调用方决定如何呈现。
@@ -181,13 +182,16 @@ def _parse_nodes(
             continue
         if not evidence_text:
             evidence_text = canonical
+            rep.add("INFO", "NODE_EVIDENCE_FALLBACK",
+                    f"实体 '{canonical}' 未给出 evidenceText，已用规范名兜底（W1 将校验其是否在原文）")
         etype = _normalize_event_type(etype, rep, canonical)
-        # evidenceSpans 不再用 find() 反推坐标（evidenceText 本身即原文证据片段），置空
+        # evidenceSpans 不反推坐标（evidenceText 本身即原文证据片段），置空；
+        # 坐标由校验墙派生后放在 qualityReport.derived，不回写 payload。
         if canonical not in name_set:
             name_set[canonical] = etype
-            entities.append(ExtractedEntity(
-                evidenceText=evidence_text, canonicalName=canonical, type=etype, evidenceSpans=[],
-            ))
+        entities.append(ExtractedEntity(
+            evidenceText=evidence_text, canonicalName=canonical, type=etype, evidenceSpans=[],
+        ))
 
     # ---- 指代消解链（别名并入映射表，不建独立节点）----
     for c in node_json.get("coreferenceChains") or []:
@@ -240,15 +244,17 @@ def _parse_relations(
     name_set: Dict[str, str], alias_map: Dict[str, str],
     rep: QualityReport,
 ) -> List[ExtractedRelation]:
-    """主语/宾语引用解析（允许实体表外名称 → 后处理 ensure_node 会补占位节点）。
+    """主语/宾语引用解析（**只解析，不改写**；允许实体表外名称 → ensure_node 补占位节点）。
 
-    解析顺序：
-      1. 精确命中 name_set
-      2. alias_map 别名映射（阶段1 coreferenceChains 产生）
-      3. 名称包含 + 类型匹配（如「省疾控中心」 ⊆ 「广东省疾病预防控制中心」，且 type=组织/疾控中心）
-      4. 字符串相似度 ≥ 0.80 的近邻命中（错别字/遗漏字容错）
-      5. 完全没命中 → 仍然保留（允许 create placeholder，不 DROP 关系）
-    证据句必须能在原文中定位（否则丢弃——没有证据的关系不可信）。
+    解析策略（2026-10 重构：只标记，不改答案）：
+      1. 精确命中 name_set → 原样使用
+      2. alias_map 别名映射（阶段1 coreferenceChains 产物）→ 采用（属抽取结果的一部分）
+      3. 名称包含 / Jaccard≥0.80 → **只记录为 fuzzy_rejected 元数据，不采用**，
+         原值原样保留，交由 W5 审计规则提示人工复核
+      4. 完全没命中 → 原值保留，落占位节点，记录 unresolved
+
+    证据为空、自环、重复三元组均**不再丢弃/去重**，统一交给校验墙标记（W1/W8/W11）。
+    仅「主谓宾为空」这种结构上无法建边的关系仍会丢弃。
     """
     relations: List[ExtractedRelation] = []
 
@@ -256,46 +262,52 @@ def _parse_relations(
         sa, sb = set(a), set(b)
         return len(sa & sb) / max(1, len(sa | sb))
 
-    def _resolve(name: str) -> Optional[Tuple[str, Optional[str]]]:
-        """返回 (规范实体名, 已知类型或None)。没命中实体表时类型返回None，后续占位节点。"""
+    def _find_fuzzy_candidate(n: str) -> Optional[Tuple[str, float, str]]:
+        """找最可能的实体表候选，仅用于审计元数据，不改变引用。"""
+        best = None
+        for canon in name_set:
+            if n in canon or canon in n:
+                if best is None or len(canon) > len(best[0]):
+                    best = (canon, 1.0, "substring")
+        sim, cand = 0.0, None
+        for canon in name_set:
+            s = _jaccard_sim(n, canon)
+            if s >= 0.80 and s > sim:
+                sim, cand = s, canon
+        if best:
+            return best
+        if cand:
+            return (cand, sim, "jaccard")
+        return None
+
+    def _resolve(name: str) -> Optional[Tuple[str, Optional[str], Dict[str, Any]]]:
+        """返回 (引用值, 已知类型或None, 解析元数据)。不改变引用值。"""
         n = (name or "").strip()
         if not n:
             return None
-        # 1) 精确
         if n in name_set:
-            return n, name_set[n]
-        # 2) 别名映射
+            return n, name_set[n], {"method": "exact", "source": n}
         mapped = alias_map.get(n)
         if mapped and mapped in name_set:
-            return mapped, name_set[mapped]
-        # 3) 名称包含（优先同类型 -> 更长的 canonicalName 命中）
-        best_match = None
-        best_len = 0
-        for canon, ctype in name_set.items():
-            if n in canon or canon in n:
-                if len(canon) > best_len:
-                    best_match = (canon, ctype)
-                    best_len = len(canon)
-        if best_match:
-            rep.add("WARNING", "REL_NAME_SUBSTRING_MATCHED",
-                    f"关系引用 '{n}' 名称包含匹配到 canonical='{best_match[0]}' (type={best_match[1]})")
-            return best_match
-        # 4) 近邻 Jaccard 字符合集 ≥ 0.80
-        best_sim = 0.0
-        best_neighbor = None
-        for canon, ctype in name_set.items():
-            sim = _jaccard_sim(n, canon)
-            if sim >= 0.80 and sim > best_sim:
-                best_sim = sim
-                best_neighbor = (canon, ctype)
-        if best_neighbor:
-            rep.add("WARNING", "REL_NAME_JACCARD_MATCHED",
-                    f"关系引用 '{n}' Jaccard≈{best_sim:.2f} 匹配到 canonical='{best_neighbor[0]}'")
-            return best_neighbor
-        # 5) 完全没命中 → 允许，类型返回 None（占位节点 未分类实体）
-        return n, None
+            return mapped, name_set[mapped], {
+                "method": "alias", "source": n, "canonical": mapped,
+            }
+        cand = _find_fuzzy_candidate(n)
+        if cand:
+            canon, score, how = cand
+            rep.add("WARNING", "REL_NAME_FUZZY_REJECTED",
+                    f"关系引用 '{n}' 与实体表 '{canon}' 仅模糊命中"
+                    f"（{how}，score={score:.2f}），按只标记不改写原则保留原值",
+                    legacy_code=("REL_NAME_SUBSTRING_MATCHED" if how == "substring"
+                                 else "REL_NAME_JACCARD_MATCHED"))
+            return n, None, {
+                "method": "fuzzy_rejected", "source": n, "candidate": canon,
+                "score": round(score, 4), "match": how,
+            }
+        rep.add("INFO", "REL_REF_PLACEHOLDER",
+                f"关系引用 '{n}' 不在实体表，将创建占位节点")
+        return n, None, {"method": "unresolved", "source": n}
 
-    seen_triples: Dict[Tuple[str, str, str], int] = {}  # 三元组key → relations下标
 
     for r in rel_json.get("relations") or []:
         if not isinstance(r, dict):
@@ -307,21 +319,11 @@ def _parse_relations(
             rep.add("WARNING", "REL_EMPTY_FIELD_DROPPED",
                     f"关系主谓宾有空字段已丢弃: {r.get('subject')} -[{pred}]-> {r.get('object')}")
             continue
-        subj, subj_type_hint = subj_resolved
-        obj, obj_type_hint = obj_resolved
-        if subj == obj:
-            rep.add("WARNING", "REL_SELF_LOOP_DROPPED",
-                    f"自环关系已丢弃: {subj} -[{pred}]-> {obj}")
-            continue
-
-        # 证据句：LLM 直接输出的原文片段（必须是原文子串，禁止改写）。
-        # 不再用 find() 反推 span —— evidenceText 即评估 evidenceValidity 的唯一数据源；
-        # evidenceSpans 留空（前端高亮用坐标，后续如需可补）。
+        subj, subj_type_hint, subj_res = subj_resolved
+        obj, obj_type_hint, obj_res = obj_resolved
+        # 自环不再丢弃：原样保留，由 W8_SELF_LOOP 标记
+        # 证据为空不再丢弃：原样保留，由 W1_EVIDENCE_EMPTY 标记
         evidence = str(r.get("evidenceText") or "").strip()
-        if not evidence:
-            rep.add("WARNING", "REL_EVIDENCE_MISS_DROPPED",
-                    f"关系无 evidenceText 已丢弃: {subj} -[{pred}]-> {obj}")
-            continue
 
         conf = r.get("confidence")
         conf = float(conf) if isinstance(conf, (int, float)) else 0.8
@@ -330,31 +332,7 @@ def _parse_relations(
         vt_from = str(r.get("vt_from") or "").strip() or None
         vt_to = str(r.get("vt_to") or "").strip() or None
 
-        # ========== 三元组去重（subj/pred/obj 全同取最大置信度保留一条）==========
-        dedup_key = (subj, pred, obj)
-        if dedup_key in seen_triples:
-            idx = seen_triples[dedup_key]
-            if conf > relations[idx].confidence:
-                # 替换为更高置信度的那条，保留更多信息
-                relations[idx] = ExtractedRelation(
-                    subject=subj, predicate=pred, object=obj,
-                    subjectType=subj_type_hint or relations[idx].subjectType,
-                    objectType=obj_type_hint or relations[idx].objectType,
-                    vt_from=vt_from or relations[idx].vt_from,
-                    vt_to=vt_to or relations[idx].vt_to,
-                    vt_precision_from=_infer_precision(vt_from or relations[idx].vt_from),
-                    vt_precision_to=_infer_precision(vt_to or relations[idx].vt_to),
-                    confidence=conf,
-                    evidenceText=evidence,
-                    evidenceSpans=[],
-                )
-                rep.add("WARNING", "REL_TRIPLE_DEDUP_REPLACED",
-                        f"重复三元组 {subj}-[{pred}]->{obj} 替换为更高置信度 conf={conf:.2f}")
-            else:
-                rep.add("WARNING", "REL_TRIPLE_DEDUP_SKIPPED",
-                        f"重复三元组 {subj}-[{pred}]->{obj} (本项conf={conf:.2f}) 丢弃")
-            continue
-        seen_triples[dedup_key] = len(relations)
+        # 重复三元组不再去重：全部保留，由 W11_DUPLICATE_TRIPLE 标记（视图层去重）
 
         # 如果映射后子/宾type已知，就用已知的；否则用解析阶段hint
         subj_t = name_set.get(subj, subj_type_hint)
@@ -368,6 +346,8 @@ def _parse_relations(
             confidence=conf,
             evidenceText=evidence,
             evidenceSpans=[],
+            subjectResolution=subj_res,
+            objectResolution=obj_res,
         ))
     return relations
 

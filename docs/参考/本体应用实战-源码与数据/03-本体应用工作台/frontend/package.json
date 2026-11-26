@@ -1,0 +1,29 @@
+{
+  "name": "fde-visual-workbench-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/copy-pdf-assets.mjs",
+    "prebuild": "node scripts/copy-pdf-assets.mjs",
+    "dev": "vite --host 127.0.0.1 --port 5187 --strictPort",
+    "build": "tsc -b && vite build"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.10.0",
+    "cytoscape": "^3.33.0",
+    "lucide-react": "^0.468.0",
+    "pdfjs-dist": "^5.4.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/cytoscape": "^3.21.9",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "~5.8.3",
+    "vite": "^7.0.0",
+    "@playwright/test": "^1.55.0"
+  }
+}

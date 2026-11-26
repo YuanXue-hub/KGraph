@@ -21,7 +21,6 @@
           :class="{ active: !tab.action && activeView === tab.name }"
           @click="onTabClick(tab)"
         >
-          <el-icon><component :is="tab.icon" /></el-icon>
           <span>{{ tab.label }}</span>
         </div>
       </div>
@@ -202,6 +201,7 @@
             <div class="entity-panel">
               <div class="panel-header">
                 <span class="panel-title">关系列表</span>
+                <el-button type="primary" size="small" :icon="Plus" @click="openAddNeoRelation">新增关系</el-button>
               </div>
               <div class="panel-search">
                 <el-input
@@ -461,6 +461,57 @@
         <el-button type="primary" :loading="neoRelationPropSubmitting" @click="submitNeoRelationProp">确定</el-button>
       </template>
     </el-dialog>
+
+    <!-- Neo4j 新增关系对话框 -->
+    <el-dialog v-model="neoRelationDialog" title="新增关系" width="520px">
+      <el-form ref="neoRelationFormRef" :model="neoRelationForm" :rules="neoRelationRules" label-width="90px">
+        <el-form-item label="起点实体" prop="sourceNodeId">
+          <el-select
+            v-model="neoRelationForm.sourceNodeId"
+            filterable
+            remote
+            reserve-keyword
+            placeholder="搜索并选择起点实体"
+            :remote-method="searchEntitiesForRelation"
+            :loading="neoRelationEntityLoading"
+            style="width: 100%"
+          >
+            <el-option
+              v-for="e in neoRelationEntityOptions"
+              :key="e.elementId"
+              :label="`${e.name}（${e.type || '未分类'}）`"
+              :value="e.elementId"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="终点实体" prop="targetNodeId">
+          <el-select
+            v-model="neoRelationForm.targetNodeId"
+            filterable
+            remote
+            reserve-keyword
+            placeholder="搜索并选择终点实体"
+            :remote-method="searchEntitiesForRelation"
+            :loading="neoRelationEntityLoading"
+            style="width: 100%"
+          >
+            <el-option
+              v-for="e in neoRelationEntityOptions"
+              :key="e.elementId"
+              :label="`${e.name}（${e.type || '未分类'}）`"
+              :value="e.elementId"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="关系类型" prop="relationType">
+          <el-input v-model="neoRelationForm.relationType" placeholder="如：废止、修订自、解释" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="neoRelationDialog = false">取消</el-button>
+        <el-button type="primary" :loading="neoRelationSubmitting" @click="submitNeoRelation">确定</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -468,7 +519,7 @@
 import { onMounted, ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
-import { Plus, Edit, Delete, DocumentCopy, Right, Back, Setting, Connection, Search } from '@element-plus/icons-vue'
+import { Plus, Edit, Delete, Right, Back, Search } from '@element-plus/icons-vue'
 import { projectApi, modelApi, relationTypeApi, relationPropertyApi, entityNeo4jApi, relationNeo4jApi } from '@/api'
 
 interface Project { id: number | string; projectName: string }
@@ -497,10 +548,10 @@ const selectedModel = ref<ModelInfo | null>(null)
 const activeView = ref<'list' | 'object' | 'relation'>('list')
 
 const tabs = [
-  { name: 'add' as const, label: '新建模型', icon: Plus, action: true },
-  { name: 'copy' as const, label: '复制模型', icon: DocumentCopy, action: true },
-  { name: 'object' as const, label: '实体管理', icon: Setting, action: false },
-  { name: 'relation' as const, label: '关系管理', icon: Connection, action: false },
+  { name: 'add' as const, label: '新建模型', action: true },
+  { name: 'copy' as const, label: '复制模型', action: true },
+  { name: 'object' as const, label: '实体管理', action: false },
+  { name: 'relation' as const, label: '关系管理', action: false },
 ]
 
 // ===== 实体类型（schema，供关系管理使用） =====
@@ -556,6 +607,18 @@ const isEditNeoRelationProp = ref(false)
 const neoRelationPropSubmitting = ref(false)
 const neoRelationPropFormRef = ref<FormInstance>()
 const neoRelationPropForm = ref({ key: '', value: '' })
+// 新增关系对话框
+const neoRelationDialog = ref(false)
+const neoRelationSubmitting = ref(false)
+const neoRelationFormRef = ref<FormInstance>()
+const neoRelationForm = ref({ sourceNodeId: '', targetNodeId: '', relationType: '' })
+const neoRelationRules: FormRules = {
+  sourceNodeId: [{ required: true, message: '请选择起点实体', trigger: 'change' }],
+  targetNodeId: [{ required: true, message: '请选择终点实体', trigger: 'change' }],
+  relationType: [{ required: true, message: '请输入关系类型', trigger: 'blur' }]
+}
+const neoRelationEntityOptions = ref<NeoEntity[]>([])
+const neoRelationEntityLoading = ref(false)
 
 // ===== 新建模型对话框 =====
 const addDialog = ref(false)
@@ -1162,6 +1225,48 @@ async function deleteNeoRelation(row: NeoRelation) {
     }
     loadNeoRelations()
   } catch {}
+}
+
+function openAddNeoRelation() {
+  neoRelationForm.value = { sourceNodeId: '', targetNodeId: '', relationType: '' }
+  neoRelationEntityOptions.value = []
+  neoRelationDialog.value = true
+  searchEntitiesForRelation('')
+}
+
+async function searchEntitiesForRelation(keyword: string) {
+  if (!selectedModel.value) return
+  neoRelationEntityLoading.value = true
+  try {
+    const res = await entityNeo4jApi.list({
+      modelId: selectedModel.value.id,
+      keyword: keyword || undefined,
+      pageNum: 1,
+      pageSize: 50
+    })
+    neoRelationEntityOptions.value = (res.data?.records || []) as NeoEntity[]
+  } finally {
+    neoRelationEntityLoading.value = false
+  }
+}
+
+async function submitNeoRelation() {
+  if (!neoRelationFormRef.value) return
+  try { await neoRelationFormRef.value.validate() } catch { return }
+  neoRelationSubmitting.value = true
+  try {
+    await relationNeo4jApi.add({
+      modelId: selectedModel.value!.id,
+      sourceNodeId: neoRelationForm.value.sourceNodeId,
+      targetNodeId: neoRelationForm.value.targetNodeId,
+      relationType: neoRelationForm.value.relationType.trim()
+    })
+    ElMessage.success('新增成功')
+    neoRelationDialog.value = false
+    loadNeoRelations()
+  } finally {
+    neoRelationSubmitting.value = false
+  }
 }
 
 function openAddNeoRelationProp() {

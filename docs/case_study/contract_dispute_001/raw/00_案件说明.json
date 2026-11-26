@@ -1,0 +1,678 @@
+{
+  "entities": [
+    {
+      "name": "北京华盛科技有限公司",
+      "evidenceText": "北京华盛科技有限公司",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司",
+      "evidenceText": "上海远景贸易有限公司",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "深圳鼎盛担保有限公司",
+      "evidenceText": "深圳鼎盛担保有限公司",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "《电子产品买卖合同》",
+      "evidenceText": "《电子产品买卖合同》",
+      "type": "合同",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "电子元器件",
+      "evidenceText": "电子元器件",
+      "type": "货物",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "850,000元",
+      "evidenceText": "850,000 元",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "1,200,000元",
+      "evidenceText": "1,200,000 元",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "350,000元",
+      "evidenceText": "350,000 元",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "逾期付款违约金",
+      "evidenceText": "逾期付款违约金",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "本案诉讼费用",
+      "evidenceText": "本案诉讼费用",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司与上海远景贸易有限公司签订《电子产品买卖合同》",
+      "evidenceText": "原告华盛公司与被告远景公司签订《电子产品买卖合同》",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付全部电子元器件",
+      "evidenceText": "原告依约于 2023 年 4 月 15 日交付全部货物",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司签署交货确认单",
+      "evidenceText": "被告签署了交货确认单",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司于2023年5月20日支付首付款350,000元",
+      "evidenceText": "被告仅于 2023 年 5 月 20 日支付了首付款 350,000 元",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司多次催讨剩余货款850,000元",
+      "evidenceText": "剩余货款 850,000 元经原告多次催讨至今未付",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司逾期未支付剩余货款850,000元",
+      "evidenceText": "剩余货款 850,000 元经原告多次催讨至今未付",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "深圳鼎盛担保有限公司为上海远景贸易有限公司债务提供连带责任保证",
+      "evidenceText": "第三人鼎盛公司为被告上述债务提供连带责任保证",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司向法院提起诉讼",
+      "evidenceText": "特诉至贵院",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司请求上海远景贸易有限公司支付货款850,000元",
+      "evidenceText": "判令被告远景公司支付货款人民币 850,000 元",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司请求上海远景贸易有限公司支付逾期付款违约金",
+      "evidenceText": "判令被告远景公司支付逾期付款违约金",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司请求深圳鼎盛担保有限公司承担连带保证责任",
+      "evidenceText": "判令第三人鼎盛公司对上述债务承担连带保证责任",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司请求上海远景贸易有限公司承担本案诉讼费用",
+      "evidenceText": "本案诉讼费用由被告承担",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司诉上海远景贸易有限公司买卖合同纠纷案",
+      "evidenceText": "北京华盛科技有限公司诉上海远景贸易有限公司买卖合同纠纷案",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    }
+  ],
+  "relations": [
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "签订",
+      "tail": "《电子产品买卖合同》",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": "2023-03-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 1.0,
+      "evidenceText": "2023 年 3 月 10 日，原告华盛公司与被告远景公司签订《电子产品买卖合同》，约定原告向被告供应一批电子元器件，总价款人民币 1,200,000 元。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "签订",
+      "tail": "《电子产品买卖合同》",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": "2023-03-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 1.0,
+      "evidenceText": "2023 年 3 月 10 日，原告华盛公司与被告远景公司签订《电子产品买卖合同》，约定原告向被告供应一批电子元器件，总价款人民币 1,200,000 元。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司与上海远景贸易有限公司签订《电子产品买卖合同》",
+      "relation": "涉及金额",
+      "tail": "1,200,000元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": "2023-03-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 1.0,
+      "evidenceText": "2023 年 3 月 10 日，原告华盛公司与被告远景公司签订《电子产品买卖合同》，约定原告向被告供应一批电子元器件，总价款人民币 1,200,000 元。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司与上海远景贸易有限公司签订《电子产品买卖合同》",
+      "relation": "涉及货物",
+      "tail": "电子元器件",
+      "subjectType": "事件",
+      "objectType": "货物",
+      "vt_from": "2023-03-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 1.0,
+      "evidenceText": "2023 年 3 月 10 日，原告华盛公司与被告远景公司签订《电子产品买卖合同》，约定原告向被告供应一批电子元器件，总价款人民币 1,200,000 元。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司与上海远景贸易有限公司签订《电子产品买卖合同》",
+      "relation": "发生于",
+      "tail": "2023-03-10",
+      "subjectType": "事件",
+      "objectType": null,
+      "vt_from": "2023-03-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 1.0,
+      "evidenceText": "2023 年 3 月 10 日，原告华盛公司与被告远景公司签订《电子产品买卖合同》，约定原告向被告供应一批电子元器件，总价款人民币 1,200,000 元。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "交货",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 1.0,
+      "evidenceText": "合同签订后，原告依约于 2023 年 4 月 15 日交付全部货物，被告签署了交货确认单。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司于2023年4月15日向上海远景贸易有限公司交付全部电子元器件",
+      "relation": "涉及货物",
+      "tail": "电子元器件",
+      "subjectType": "事件",
+      "objectType": "货物",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "合同签订后，原告依约于 2023 年 4 月 15 日交付全部货物，被告签署了交货确认单。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "签署",
+      "tail": "上海远景贸易有限公司签署交货确认单",
+      "subjectType": "当事人",
+      "objectType": "事件",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 1.0,
+      "evidenceText": "合同签订后，原告依约于 2023 年 4 月 15 日交付全部货物，被告签署了交货确认单。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "付款",
+      "tail": "北京华盛科技有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 1.0,
+      "evidenceText": "被告仅于 2023 年 5 月 20 日支付了首付款 350,000 元，剩余货款 850,000 元经原告多次催讨至今未付。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司于2023年5月20日支付首付款350,000元",
+      "relation": "涉及金额",
+      "tail": "850,000元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 1.0,
+      "evidenceText": "被告仅于 2023 年 5 月 20 日支付了首付款 350,000 元，剩余货款 850,000 元经原告多次催讨至今未付。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "欠款",
+      "tail": "北京华盛科技有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "被告仅于 2023 年 5 月 20 日支付了首付款 350,000 元，剩余货款 850,000 元经原告多次催讨至今未付。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司逾期未支付剩余货款850,000元",
+      "relation": "涉及金额",
+      "tail": "850,000元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "被告仅于 2023 年 5 月 20 日支付了首付款 350,000 元，剩余货款 850,000 元经原告多次催讨至今未付。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "催款",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "被告仅于 2023 年 5 月 20 日支付了首付款 350,000 元，剩余货款 850,000 元经原告多次催讨至今未付。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司多次催讨剩余货款850,000元",
+      "relation": "涉及金额",
+      "tail": "850,000元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "被告仅于 2023 年 5 月 20 日支付了首付款 350,000 元，剩余货款 850,000 元经原告多次催讨至今未付。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "深圳鼎盛担保有限公司",
+      "relation": "担保",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "第三人鼎盛公司为被告上述债务提供连带责任保证。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "起诉",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "案件名称：北京华盛科技有限公司诉上海远景贸易有限公司买卖合同纠纷案",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司诉上海远景贸易有限公司买卖合同纠纷案",
+      "relation": "原告为",
+      "tail": "北京华盛科技有限公司",
+      "subjectType": "事件",
+      "objectType": "当事人",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "案件名称：北京华盛科技有限公司诉上海远景贸易有限公司买卖合同纠纷案",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司诉上海远景贸易有限公司买卖合同纠纷案",
+      "relation": "被告为",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "事件",
+      "objectType": "当事人",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "案件名称：北京华盛科技有限公司诉上海远景贸易有限公司买卖合同纠纷案",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司请求上海远景贸易有限公司支付货款850,000元",
+      "relation": "涉及金额",
+      "tail": "850,000元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 1.0,
+      "evidenceText": "1. 判令被告远景公司支付货款人民币 850,000 元；",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司请求上海远景贸易有限公司支付逾期付款违约金",
+      "relation": "涉及金额",
+      "tail": "逾期付款违约金",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 1.0,
+      "evidenceText": "2. 判令被告远景公司支付逾期付款违约金（以 850,000 元为基数，按日万分之五，自 2023 年 6 月 16 日起计算至实际清偿之日止）；",
+      "evidenceSpans": []
+    },
+    {
+      "head": "逾期付款违约金",
+      "relation": "计算基数为",
+      "tail": "850,000元",
+      "subjectType": "金额",
+      "objectType": "金额",
+      "vt_from": "2023-06-16",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "2. 判令被告远景公司支付逾期付款违约金（以 850,000 元为基数，按日万分之五，自 2023 年 6 月 16 日起计算至实际清偿之日止）；",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "请求承担连带保证责任",
+      "tail": "深圳鼎盛担保有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "3. 判令第三人鼎盛公司对上述债务承担连带保证责任；",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "承担",
+      "tail": "本案诉讼费用",
+      "subjectType": "当事人",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "4. 本案诉讼费用由被告承担。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司请求上海远景贸易有限公司承担本案诉讼费用",
+      "relation": "涉及金额",
+      "tail": "本案诉讼费用",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "4. 本案诉讼费用由被告承担。",
+      "evidenceSpans": []
+    }
+  ],
+  "timeAnchors": [
+    {
+      "evidenceText": "2023 年 3 月 10 日",
+      "type": "DATE",
+      "normISO": "2023-03-10",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023 年 4 月 15 日",
+      "type": "DATE",
+      "normISO": "2023-04-15",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023 年 5 月 20 日",
+      "type": "DATE",
+      "normISO": "2023-05-20",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023 年 6 月 16 日",
+      "type": "DATE",
+      "normISO": "2023-06-16",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023 年 6 月 15 日",
+      "type": "DATE",
+      "normISO": "2023-06-15",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023 年 7 月 1 日",
+      "type": "DATE",
+      "normISO": "2023-07-01",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023 年 4 月-7 月",
+      "type": "DATERANGE",
+      "normISO": "2023-04/2023-07",
+      "precision": "month",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2024",
+      "type": "DATE",
+      "normISO": "2024",
+      "precision": "year",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "至今",
+      "type": "RELATIVE",
+      "normISO": null,
+      "precision": "unknown",
+      "relativeAnchor": "文档成文时间",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "实际清偿之日",
+      "type": "OPEN",
+      "normISO": null,
+      "precision": "unknown",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    }
+  ],
+  "coreferenceChains": [
+    {
+      "canonicalName": "北京华盛科技有限公司",
+      "aliases": [
+        "华盛公司",
+        "原告"
+      ]
+    },
+    {
+      "canonicalName": "上海远景贸易有限公司",
+      "aliases": [
+        "远景公司",
+        "被告"
+      ]
+    },
+    {
+      "canonicalName": "深圳鼎盛担保有限公司",
+      "aliases": [
+        "鼎盛公司",
+        "第三人"
+      ]
+    },
+    {
+      "canonicalName": "《电子产品买卖合同》",
+      "aliases": [
+        "电子产品买卖合同",
+        "合同"
+      ]
+    },
+    {
+      "canonicalName": "850,000元",
+      "aliases": [
+        "货款人民币 850,000 元",
+        "剩余货款 850,000 元",
+        "850,000 元为基数"
+      ]
+    },
+    {
+      "canonicalName": "1,200,000元",
+      "aliases": [
+        "总价款人民币 1,200,000 元"
+      ]
+    },
+    {
+      "canonicalName": "350,000元",
+      "aliases": [
+        "首付款 350,000 元"
+      ]
+    }
+  ],
+  "causalEdges": [],
+  "qualityReport": [
+    {
+      "level": "INFO",
+      "code": "PIPELINE_TWO_STAGE",
+      "message": "[Semantica 式两阶段] 阶段1 节点抽取: 实体×23、时间锚点×10、指代链别名×13"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_NAME_SUBSTRING_MATCHED",
+      "message": "关系引用 '交货确认单' 名称包含匹配到 canonical='上海远景贸易有限公司签署交货确认单' (type=事件)"
+    },
+    {
+      "level": "WARNING",
+      "code": "W3_ENTITY_NEAR_DUP",
+      "message": "近邻合并 (sim=0.88)：关系中 '350,000元'→'850,000元'（同类型 金额）；宽松策略：实体节点仍不删除"
+    }
+  ],
+  "qualityStats": {
+    "PIPELINE_TWO_STAGE": 1,
+    "REL_NAME_SUBSTRING_MATCHED": 1,
+    "relations_extracted": 24,
+    "W3_ENTITY_NEAR_DUP": 1
+  },
+  "tokenConsumed": 23543,
+  "duration": 97188,
+  "writeCount": {
+    "entities": 23,
+    "timeAnchors": 10,
+    "relations": 24,
+    "causalEdges": 0,
+    "missing_nodes_created": 1
+  }
+}

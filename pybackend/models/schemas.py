@@ -38,6 +38,7 @@ class ExtractionResult(BaseModel):
     causalEdges: List[Dict[str, Any]] = Field(default_factory=list)  # 新增：因果边 [:CAUSES]
     qualityReport: List[Dict[str, Any]] = Field(default_factory=list)  # 新增：Semantica 质量告警清单
     qualityStats: Dict[str, Any] = Field(default_factory=dict)       # 新增：质量计数统计
+    derived: Dict[str, Any] = Field(default_factory=dict)            # 派生元数据（证据坐标/规则版本）
     tokenConsumed: int = 0
     duration: int = 0
     writeCount: Dict[str, Any] = Field(default_factory=dict)

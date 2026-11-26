@@ -8,6 +8,7 @@ import com.yuan.seedboot.exception.ThrowUtils;
 import com.yuan.seedboot.model.request.EntityPropertyDeleteRequest;
 import com.yuan.seedboot.model.request.EntityPropertySetRequest;
 import com.yuan.seedboot.model.request.EntityNeo4jNodeIdRequest;
+import com.yuan.seedboot.model.request.RelationNeo4jAddRequest;
 import com.yuan.seedboot.service.Neo4jService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.annotation.Resource;
@@ -46,6 +47,21 @@ public class GraphRelationController {
         ThrowUtils.throwIf(StrUtil.isBlank(relId), ErrorCode.PARAMS_ERROR, "relId 为空");
         Map<String, Object> data = neo4jService.getRelationDetail(relId);
         ThrowUtils.throwIf(data == null, ErrorCode.NOT_FOUND_ERROR, "关系不存在");
+        return ResultUtils.success(data);
+    }
+
+    @PostMapping("/add")
+    @Operation(summary = "新增关系")
+    public BaseResponse<Map<String, Object>> createRelation(@RequestBody RelationNeo4jAddRequest request) {
+        ThrowUtils.throwIf(request == null, ErrorCode.PARAMS_ERROR);
+        ThrowUtils.throwIf(request.getModelId() == null || request.getModelId() <= 0, ErrorCode.PARAMS_ERROR, "modelId 为空");
+        ThrowUtils.throwIf(StrUtil.isBlank(request.getSourceNodeId()), ErrorCode.PARAMS_ERROR, "起点实体为空");
+        ThrowUtils.throwIf(StrUtil.isBlank(request.getTargetNodeId()), ErrorCode.PARAMS_ERROR, "终点实体为空");
+        ThrowUtils.throwIf(StrUtil.isBlank(request.getRelationType()), ErrorCode.PARAMS_ERROR, "关系类型为空");
+        Map<String, Object> data = neo4jService.createRelation(
+                request.getModelId(), request.getSourceNodeId(), request.getTargetNodeId(),
+                request.getRelationType(), request.getProperties());
+        ThrowUtils.throwIf(data == null, ErrorCode.NOT_FOUND_ERROR, "起点或终点实体不存在");
         return ResultUtils.success(data);
     }
 

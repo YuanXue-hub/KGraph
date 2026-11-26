@@ -4,7 +4,7 @@
 extract_relations 两个方法），本模块只负责：
   · HTTP 协议层：参数校验、llm_model 动态选模型、异常 → HTTPException
   · 两阶段编排：extract_entities → extract_relations
-  · 质量管道兜底（W1-W5）与 Neo4j 写入
+  · 质量管道兜底（W1/W2/W3/W5）与 Neo4j 写入
   · Pydantic payload → API dict 转换
 
 因果边（causalEdges）不做 LLM 抽取：等图谱构建完成后走图上离线推理。
@@ -98,27 +98,50 @@ def _to_api_payload(
     def _span_dict(s):
         return {"start": s.start, "end": s.end} if s else None
 
-    def _ent(e: ExtractedEntity) -> Dict[str, Any]:
-        return {"name": e.canonicalName, "evidenceText": e.evidenceText,
-                "type": e.type, "span": None, "evidenceSpans": []}
+    def _derived_span(kind: str, idx: int):
+        sp = (rep.derived.get(kind) or {}).get(str(idx))
+        return {"start": sp[0], "end": sp[1]} if sp else None
 
-    def _anc(a: TimeAnchor) -> Dict[str, Any]:
+    def _ent(e: ExtractedEntity, idx: int) -> Dict[str, Any]:
+        return {"name": e.canonicalName, "evidenceText": e.evidenceText,
+                "type": e.type, "span": _derived_span("entitySpans", idx),
+                "evidenceSpans": [_derived_span("entitySpans", idx)] if _derived_span("entitySpans", idx) else []}
+
+    def _anc(a: TimeAnchor, idx: int) -> Dict[str, Any]:
         return {"evidenceText": a.evidenceText, "type": a.type, "normISO": a.normISO,
                 "precision": a.precision, "relativeAnchor": a.relativeAnchor,
-                "span": None, "evidenceSpans": []}
+                "span": _derived_span("anchorSpans", idx),
+                "evidenceSpans": [_derived_span("anchorSpans", idx)] if _derived_span("anchorSpans", idx) else []}
 
-    def _rel(r: ExtractedRelation) -> Dict[str, Any]:
-        return {"head": r.subject, "relation": r.predicate, "tail": r.object,
-                "subjectType": r.subjectType, "objectType": r.objectType,
-                "vt_from": r.vt_from, "vt_to": r.vt_to,
-                "vt_precision_from": r.vt_precision_from,
-                "vt_precision_to": r.vt_precision_to,
-                "confidence": r.confidence,
-                "evidenceText": r.evidenceText,
-                "evidenceSpans": [_span_dict(s) for s in r.evidenceSpans]}
+    def _rel(r: ExtractedRelation, idx: int) -> Dict[str, Any]:
+        rel = {"head": r.subject, "relation": r.predicate, "tail": r.object,
+               "subjectType": r.subjectType, "objectType": r.objectType,
+               "vt_from": r.vt_from, "vt_to": r.vt_to,
+               "vt_precision_from": r.vt_precision_from,
+               "vt_precision_to": r.vt_precision_to,
+               "confidence": r.confidence,
+               "evidenceText": r.evidenceText,
+               "evidenceSpans": ([_derived_span("relationSpans", idx)]
+                                 if _derived_span("relationSpans", idx) else [])}
+        if getattr(r, "subjectResolution", None):
+            rel["subjectResolution"] = r.subjectResolution
+        if getattr(r, "objectResolution", None):
+            rel["objectResolution"] = r.objectResolution
+        return rel
 
     def _iss(i) -> Dict[str, Any]:
-        return {"level": i.level, "code": i.code, "message": i.message}
+        d: Dict[str, Any] = {"level": i.level, "code": i.code, "message": i.message}
+        for k in ("target", "actual", "expected", "evidence", "detail", "suggestion"):
+            v = getattr(i, k, None)
+            if v is not None:
+                d[k] = v
+        if getattr(i, "auto_applicable", False):
+            d["autoApplicable"] = True
+        for k in ("entity_idx", "relation_idx", "causal_idx", "anchor_idx"):
+            v = getattr(i, k, None)
+            if v is not None:
+                d[k] = v
+        return d
 
     # 从 alias_map 还原 coreferenceChains（别名 → 规范名 分组）
     from collections import defaultdict
@@ -131,13 +154,14 @@ def _to_api_payload(
     ]
 
     return {
-        "entities": [_ent(e) for e in payload.entities],
-        "timeAnchors": [_anc(a) for a in payload.timeAnchors],
+        "entities": [_ent(e, i) for i, e in enumerate(payload.entities)],
+        "timeAnchors": [_anc(a, i) for i, a in enumerate(payload.timeAnchors)],
         "coreferenceChains": coreference_chains,
-        "relations": [_rel(r) for r in payload.relations],
+        "relations": [_rel(r, i) for i, r in enumerate(payload.relations)],
         "causalEdges": [],
         "qualityReport": [_iss(i) for i in rep.issues],
         "qualityStats": rep.stats,
+        "derived": rep.derived,
     }
 
 
@@ -178,7 +202,7 @@ def extract(req: ExtractionRequest, request: Request) -> ExtractionResult:
     total_tokens += tok2
     _log_call(req.userId, llm_client, tok2, int((time.time() - t_stage) * 1000))
 
-    # ---- 组装 payload + 质量管道兜底（W1-W5：span 夹紧 / 时态交换 / 消歧 / DAG / 低置信标记）----
+    # ---- 组装 payload（原样保留抽取结果，不做任何改写）----
     payload = LlmExtractionPayload(
         docTime=stage1.doc_time,
         entities=stage1.entities,
@@ -187,9 +211,18 @@ def extract(req: ExtractionRequest, request: Request) -> ExtractionResult:
         causalEdges=[],
         aliasMap=stage1.alias_map,
     )
-    payload, rep2 = run_quality_pipeline(payload, text)
-    for i in rep2.issues:
-        rep.add(i.level, i.code, i.message)
+
+    # ---- 只读审计（W1 证据 / W2 时态 / W3 同指 / W4 值一致 / W5 引用 / W6 低置信 / W7 类型 / W8 自环 / W9 事件 / W10 改写金丝雀 / W11 重复）
+    #      不补边、不改因果、不改写任何答案；全部问题只进 qualityReport
+    otypes = [x.get("name") for x in (req.ontology or {}).get("entities", [])
+              if isinstance(x, dict) and x.get("name")]
+    payload, rep2 = run_quality_pipeline(
+        payload, text, anchors=stage1.time_anchors, ontology_types=otypes or None,
+    )
+    rep.issues.extend(rep2.issues)
+    rep.derived.update(rep2.derived)
+    for k, v in rep2.stats.items():
+        rep.stats[k] = rep.stats.get(k, 0) + v
 
     # ---- 写入 Neo4j ----
     try:
@@ -210,6 +243,7 @@ def extract(req: ExtractionRequest, request: Request) -> ExtractionResult:
         causalEdges=api_dict["causalEdges"],
         qualityReport=api_dict["qualityReport"],
         qualityStats=api_dict["qualityStats"],
+        derived=api_dict.get("derived", {}),
         tokenConsumed=total_tokens,
         duration=duration_ms,
         writeCount=write_count,
@@ -220,24 +254,31 @@ def extract(req: ExtractionRequest, request: Request) -> ExtractionResult:
 # 纯计算接口（不写库）：分层抽取，供对比实验/分层消融复用
 # ============================================================================
 def _rebuild_stage1(entity_stage: Dict[str, Any]) -> EntityStageResult:
-    """把阶段1 API 输出（dict）重建为 EntityStageResult（Pydantic 校验兜底）。"""
+    """把阶段1 API 输出（dict）重建为 EntityStageResult（Pydantic 校验兜底）。
+
+    注意：schema 已统一为 evidenceText（旧字段 mention / expr / span 已废弃）。
+    本函数同时兼容新旧两种输出，避免分层接口因字段改名而 500。
+    """
     entities = [
         ExtractedEntity(
-            mention=e["mention"],
-            canonicalName=e.get("name") or e.get("canonicalName"),
-            type=e["type"],
-            span=e["span"],
+            evidenceText=e.get("evidenceText") or e.get("mention")
+            or e.get("name") or e.get("canonicalName") or "",
+            canonicalName=e.get("name") or e.get("canonicalName") or "",
+            type=e.get("type") or "未分类",
         )
         for e in entity_stage.get("entities", [])
-        if e.get("name") or e.get("canonicalName")
+        if (e.get("name") or e.get("canonicalName"))
+        and (e.get("evidenceText") or e.get("mention") or e.get("name") or e.get("canonicalName"))
     ]
     anchors = [
         TimeAnchor(
-            expr=a["expr"], type=a.get("type", "UNKNOWN"),
+            evidenceText=a.get("evidenceText") or a.get("expr") or "",
+            type=a.get("type", "UNKNOWN"),
             normISO=a.get("normISO"), precision=a.get("precision", "unknown"),
-            relativeAnchor=a.get("relativeAnchor"), span=a["span"],
+            relativeAnchor=a.get("relativeAnchor"),
         )
         for a in entity_stage.get("timeAnchors", [])
+        if (a.get("evidenceText") or a.get("expr"))
     ]
     return EntityStageResult(
         entities=entities,
@@ -267,13 +308,13 @@ def extract_entities_api(req: EntityExtractRequest, request: Request) -> Dict[st
     _log_call(req.userId, llm_client, stage1.tokens, int((time.time() - t0) * 1000))
 
     def _ent(e: ExtractedEntity):
-        return {"name": e.canonicalName, "mention": e.mention, "type": e.type,
-                "span": {"start": e.span.start, "end": e.span.end} if e.span else None}
+        return {"name": e.canonicalName, "evidenceText": e.evidenceText, "type": e.type,
+                "span": None, "evidenceSpans": []}
 
     def _anc(a: TimeAnchor):
-        return {"expr": a.expr, "type": a.type, "normISO": a.normISO,
+        return {"evidenceText": a.evidenceText, "type": a.type, "normISO": a.normISO,
                 "precision": a.precision, "relativeAnchor": a.relativeAnchor,
-                "span": {"start": a.span.start, "end": a.span.end} if a.span else None}
+                "span": None, "evidenceSpans": []}
 
     return {
         "entities": [_ent(e) for e in stage1.entities],
@@ -310,7 +351,7 @@ def extract_relations_api(req: RelationExtractRequest, request: Request) -> Dict
         raise HTTPException(status_code=502, detail=str(e))
     _log_call(req.userId, llm_client, tok2, int((time.time() - t0) * 1000))
 
-    # 纯抽取结果：不跑 W1-W5 质量管道（主链路 /api/extract 才跑，这里保留方法原生输出）
+    # 纯抽取结果：不跑只读审计（W1–W11 只在主链路 /api/extract 执行，这里保留方法原生输出）
     payload = LlmExtractionPayload(
         docTime=stage1.doc_time,
         entities=stage1.entities,

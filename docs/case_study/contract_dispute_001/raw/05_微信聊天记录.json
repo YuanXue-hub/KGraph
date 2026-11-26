@@ -1,0 +1,1625 @@
+{
+  "entities": [
+    {
+      "name": "华盛公司",
+      "evidenceText": "华盛公司",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "远景公司",
+      "evidenceText": "远景公司",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "鼎盛公司",
+      "evidenceText": "鼎盛公司",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "赵磊",
+      "evidenceText": "赵磊（华盛公司销售经理）",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "李华",
+      "evidenceText": "李华（远景公司总经理）",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "王主管",
+      "evidenceText": "王主管",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "鼎盛公司李总",
+      "evidenceText": "鼎盛公司的李总",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "集成电路芯片",
+      "evidenceText": "货物",
+      "type": "货物",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "华盛公司与远景公司之间的货物买卖合同",
+      "evidenceText": "按照合同",
+      "type": "合同",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "交货确认单",
+      "evidenceText": "确认单",
+      "type": "合同",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "催款函",
+      "evidenceText": "催款函",
+      "type": "合同",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "保证协议",
+      "evidenceText": "保证协议",
+      "type": "合同",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "尾款85万元",
+      "evidenceText": "剩余货款 85 万",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "首付款35万元",
+      "evidenceText": "首付款 35 万",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "远景公司仓库",
+      "evidenceText": "你们仓库",
+      "type": "地点",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "2023年4月18日",
+      "evidenceText": "2023 年 4 月 18 日",
+      "type": "日期",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "2023年5月15日",
+      "evidenceText": "5 月 15 号",
+      "type": "日期",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "2023年5月20日",
+      "evidenceText": "5 月 20 号",
+      "type": "日期",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "2023年7月15日",
+      "evidenceText": "7 月 15 号",
+      "type": "日期",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "2023年8月底",
+      "evidenceText": "8 月底",
+      "type": "日期",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "华盛公司向远景公司交付货物并由王主管签署交货确认单",
+      "evidenceText": "货物已经送到你们仓库了，王主管签了确认单",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "李华安排远景公司仓库验收货物",
+      "evidenceText": "我让仓库验收了",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "赵磊要求远景公司于2023年5月15日前支付剩余货款85万元",
+      "evidenceText": "按照合同，剩余货款 85 万您这边 5 月 15 号前安排一下",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "远景公司使用部分货物发现集成电路芯片质量不稳定并有芯片烧毁",
+      "evidenceText": "这批货我们用了一部分，发现集成电路芯片有个别质量不稳定，有几块烧了",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "赵磊主张交货确认单已签署质量合格",
+      "evidenceText": "交货确认单上你们签的是质量合格啊",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "李华以未全检为由请求缓付尾款",
+      "evidenceText": "当时没全检，后来用的时候才发现的。这个尾款是不是能缓一缓？",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "赵磊告知合同约定收货后30天内付款并说明质量问题走售后流程不影响付款义务",
+      "evidenceText": "合同约定是收货后 30 天内付款，质量问题可以走售后流程，但不影响付款义务",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "赵磊确认收到远景公司首付款35万元",
+      "evidenceText": "首付款 35 万我们收到了，谢谢您",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "李华称远景公司已于2023年5月初支付首付款",
+      "evidenceText": "5 月初就打过去了，怎么才到账？",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "赵磊查明首付款于2023年5月20日到账",
+      "evidenceText": "我们查到是 5 月 20 号到账的",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "赵磊催告远景公司支付逾期尾款85万元",
+      "evidenceText": "尾款 85 万已经逾期快一个月了，您这边什么时候能付？",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "李华以远景公司现金流紧张为由请求宽限付款",
+      "evidenceText": "最近公司现金流确实紧张，再宽限一段时间",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "赵磊提示远景公司合同约定违约金",
+      "evidenceText": "合同约定的违约金您也清楚，再拖下去对大家都不好",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "李华提议由鼎盛公司李总为尾款提供担保",
+      "evidenceText": "鼎盛公司的李总跟我关系不错，实在不行我让他做担保",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "赵磊询问李华是否收到催款函",
+      "evidenceText": "催款函您应该收到了吧？",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "李华确认收到催款函并称正在安排付款",
+      "evidenceText": "收到了，我在安排",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "赵磊询问鼎盛公司担保事项进展",
+      "evidenceText": "您说的鼎盛公司担保的事，有进展吗？",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "李华称鼎盛公司李总基本同意担保并拟签署保证协议",
+      "evidenceText": "李总那边基本同意了，过两天签个保证协议",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "赵磊催告远景公司尾款及保证协议未到位",
+      "evidenceText": "已经 7 月份了，尾款还是没到账，保证协议也没收到",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "李华承诺2023年8月底前付清尾款",
+      "evidenceText": "再给我一个月时间，8 月底之前一定付清",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "赵磊表示华盛公司已多次给予远景公司付款宽限",
+      "evidenceText": "我们已经给了很多次机会了",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "赵磊警告若2023年7月15日前未收到款将走法律程序",
+      "evidenceText": "如果 7 月 15 号前还收不到款，我们只能走法律程序了",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    }
+  ],
+  "relations": [
+    {
+      "head": "华盛公司",
+      "relation": "交货",
+      "tail": "远景公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-04-18",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：李总，货物已经送到你们仓库了，王主管签了确认单，您那边收到了吧？",
+      "evidenceSpans": []
+    },
+    {
+      "head": "王主管",
+      "relation": "签署",
+      "tail": "交货确认单",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": "2023-04-18",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：李总，货物已经送到你们仓库了，王主管签了确认单，您那边收到了吧？",
+      "evidenceSpans": []
+    },
+    {
+      "head": "华盛公司向远景公司交付货物并由王主管签署交货确认单",
+      "relation": "涉及货物",
+      "tail": "集成电路芯片",
+      "subjectType": "事件",
+      "objectType": "货物",
+      "vt_from": "2023-04-18",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "赵磊：李总，货物已经送到你们仓库了，王主管签了确认单，您那边收到了吧？",
+      "evidenceSpans": []
+    },
+    {
+      "head": "华盛公司向远景公司交付货物并由王主管签署交货确认单",
+      "relation": "涉及地点",
+      "tail": "远景公司仓库",
+      "subjectType": "事件",
+      "objectType": "地点",
+      "vt_from": "2023-04-18",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "赵磊：李总，货物已经送到你们仓库了，王主管签了确认单，您那边收到了吧？",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华",
+      "relation": "安排验收",
+      "tail": "远景公司仓库",
+      "subjectType": "当事人",
+      "objectType": "地点",
+      "vt_from": "2023-04-18",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "李华：收到了，东西不少，我让仓库验收了。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华安排远景公司仓库验收货物",
+      "relation": "涉及地点",
+      "tail": "远景公司仓库",
+      "subjectType": "事件",
+      "objectType": "地点",
+      "vt_from": "2023-04-18",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "李华：收到了，东西不少，我让仓库验收了。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊",
+      "relation": "要求付款",
+      "tail": "远景公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-04-18",
+      "vt_to": "2023-05-15",
+      "vt_precision_from": "day",
+      "vt_precision_to": "day",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：好的，按照合同，剩余货款 85 万您这边 5 月 15 号前安排一下。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊要求远景公司于2023年5月15日前支付剩余货款85万元",
+      "relation": "涉及金额",
+      "tail": "尾款85万元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": "2023-04-18",
+      "vt_to": "2023-05-15",
+      "vt_precision_from": "day",
+      "vt_precision_to": "day",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：好的，按照合同，剩余货款 85 万您这边 5 月 15 号前安排一下。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊要求远景公司于2023年5月15日前支付剩余货款85万元",
+      "relation": "涉及合同",
+      "tail": "华盛公司与远景公司之间的货物买卖合同",
+      "subjectType": "事件",
+      "objectType": "合同",
+      "vt_from": "2023-04-18",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "赵磊：好的，按照合同，剩余货款 85 万您这边 5 月 15 号前安排一下。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "远景公司",
+      "relation": "使用发现质量问题",
+      "tail": "集成电路芯片",
+      "subjectType": "当事人",
+      "objectType": "货物",
+      "vt_from": "2023-05-08",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "李华：赵经理，跟你说个事，这批货我们用了一部分，发现集成电路芯片有个别质量不稳定，有几块烧了。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "远景公司使用部分货物发现集成电路芯片质量不稳定并有芯片烧毁",
+      "relation": "涉及货物",
+      "tail": "集成电路芯片",
+      "subjectType": "事件",
+      "objectType": "货物",
+      "vt_from": "2023-05-08",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "李华：赵经理，跟你说个事，这批货我们用了一部分，发现集成电路芯片有个别质量不稳定，有几块烧了。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华",
+      "relation": "告知",
+      "tail": "赵磊",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-05-08",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "李华：赵经理，跟你说个事，这批货我们用了一部分，发现集成电路芯片有个别质量不稳定，有几块烧了。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊",
+      "relation": "主张质量合格",
+      "tail": "交货确认单",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": "2023-05-08",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：李总，交货确认单上你们签的是质量合格啊。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊主张交货确认单已签署质量合格",
+      "relation": "涉及合同",
+      "tail": "交货确认单",
+      "subjectType": "事件",
+      "objectType": "合同",
+      "vt_from": "2023-05-08",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "赵磊：李总，交货确认单上你们签的是质量合格啊。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华",
+      "relation": "请求缓付",
+      "tail": "尾款85万元",
+      "subjectType": "当事人",
+      "objectType": "金额",
+      "vt_from": "2023-05-08",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "李华：当时没全检，后来用的时候才发现的。这个尾款是不是能缓一缓？",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华以未全检为由请求缓付尾款",
+      "relation": "涉及金额",
+      "tail": "尾款85万元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": "2023-05-08",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "李华：当时没全检，后来用的时候才发现的。这个尾款是不是能缓一缓？",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊",
+      "relation": "告知付款义务",
+      "tail": "远景公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-05-08",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：合同约定是收货后 30 天内付款，质量问题可以走售后流程，但不影响付款义务。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊告知合同约定收货后30天内付款并说明质量问题走售后流程不影响付款义务",
+      "relation": "涉及合同",
+      "tail": "华盛公司与远景公司之间的货物买卖合同",
+      "subjectType": "事件",
+      "objectType": "合同",
+      "vt_from": "2023-05-08",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "赵磊：合同约定是收货后 30 天内付款，质量问题可以走售后流程，但不影响付款义务。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "华盛公司与远景公司之间的货物买卖合同",
+      "relation": "约定",
+      "tail": "赵磊告知合同约定收货后30天内付款并说明质量问题走售后流程不影响付款义务",
+      "subjectType": "合同",
+      "objectType": "事件",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.5,
+      "evidenceText": "赵磊：合同约定是收货后 30 天内付款，质量问题可以走售后流程，但不影响付款义务。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊",
+      "relation": "确认收到",
+      "tail": "首付款35万元",
+      "subjectType": "当事人",
+      "objectType": "金额",
+      "vt_from": "2023-05-22",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：李总，首付款 35 万我们收到了，谢谢您。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊确认收到远景公司首付款35万元",
+      "relation": "涉及金额",
+      "tail": "首付款35万元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": "2023-05-22",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：李总，首付款 35 万我们收到了，谢谢您。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "远景公司",
+      "relation": "付款",
+      "tail": "华盛公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-05",
+      "vt_to": null,
+      "vt_precision_from": "month",
+      "vt_precision_to": "unknown",
+      "confidence": 0.65,
+      "evidenceText": "李华：应该的，5 月初就打过去了，怎么才到账？",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华称远景公司已于2023年5月初支付首付款",
+      "relation": "涉及金额",
+      "tail": "首付款35万元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": "2023-05-22",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "李华：应该的，5 月初就打过去了，怎么才到账？",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊",
+      "relation": "查明到账",
+      "tail": "首付款35万元",
+      "subjectType": "当事人",
+      "objectType": "金额",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：我们查到是 5 月 20 号到账的。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "首付款35万元",
+      "relation": "到账于",
+      "tail": "2023年5月15日",
+      "subjectType": "金额",
+      "objectType": "日期",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：我们查到是 5 月 20 号到账的。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊查明首付款于2023年5月20日到账",
+      "relation": "涉及金额",
+      "tail": "首付款35万元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：我们查到是 5 月 20 号到账的。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊",
+      "relation": "催款",
+      "tail": "远景公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-06-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：李总，尾款 85 万已经逾期快一个月了，您这边什么时候能付？",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊催告远景公司支付逾期尾款85万元",
+      "relation": "涉及金额",
+      "tail": "尾款85万元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": "2023-06-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：李总，尾款 85 万已经逾期快一个月了，您这边什么时候能付？",
+      "evidenceSpans": []
+    },
+    {
+      "head": "远景公司",
+      "relation": "欠款",
+      "tail": "华盛公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-05-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：李总，尾款 85 万已经逾期快一个月了，您这边什么时候能付？",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华",
+      "relation": "请求宽限",
+      "tail": "赵磊",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-06-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "李华：最近公司现金流确实紧张，再宽限一段时间。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊",
+      "relation": "提示违约金",
+      "tail": "李华",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-06-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：合同约定的违约金您也清楚，再拖下去对大家都不好。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊提示远景公司合同约定违约金",
+      "relation": "涉及合同",
+      "tail": "华盛公司与远景公司之间的货物买卖合同",
+      "subjectType": "事件",
+      "objectType": "合同",
+      "vt_from": "2023-06-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "赵磊：合同约定的违约金您也清楚，再拖下去对大家都不好。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华",
+      "relation": "提议担保",
+      "tail": "鼎盛公司李总",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-06-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "李华：我知道，我再想想办法。鼎盛公司的李总跟我关系不错，实在不行我让他做担保。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "鼎盛公司李总",
+      "relation": "拟担保",
+      "tail": "尾款85万元",
+      "subjectType": "当事人",
+      "objectType": "金额",
+      "vt_from": "2023-06-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "李华：我知道，我再想想办法。鼎盛公司的李总跟我关系不错，实在不行我让他做担保。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊",
+      "relation": "询问",
+      "tail": "李华",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-06-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：李总，催款函您应该收到了吧？",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华",
+      "relation": "收到",
+      "tail": "催款函",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": "2023-06-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "李华：收到了，我在安排。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华",
+      "relation": "安排付款",
+      "tail": "华盛公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-06-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "李华：收到了，我在安排。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊",
+      "relation": "询问担保进展",
+      "tail": "李华",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-06-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：您说的鼎盛公司担保的事，有进展吗？",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华",
+      "relation": "称同意担保",
+      "tail": "鼎盛公司李总",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-06-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "李华：李总那边基本同意了，过两天签个保证协议。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "鼎盛公司李总",
+      "relation": "拟签署",
+      "tail": "保证协议",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": "2023-06-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "李华：李总那边基本同意了，过两天签个保证协议。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华称鼎盛公司李总基本同意担保并拟签署保证协议",
+      "relation": "涉及合同",
+      "tail": "保证协议",
+      "subjectType": "事件",
+      "objectType": "合同",
+      "vt_from": "2023-06-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "李华：李总那边基本同意了，过两天签个保证协议。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊",
+      "relation": "催告尾款及保证协议",
+      "tail": "远景公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-07-05",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：李总，已经 7 月份了，尾款还是没到账，保证协议也没收到。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊",
+      "relation": "未收到",
+      "tail": "保证协议",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": "2023-07-05",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：李总，已经 7 月份了，尾款还是没到账，保证协议也没收到。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华",
+      "relation": "承诺付款",
+      "tail": "尾款85万元",
+      "subjectType": "当事人",
+      "objectType": "金额",
+      "vt_from": "2023-07-05",
+      "vt_to": "2023-08-31",
+      "vt_precision_from": "day",
+      "vt_precision_to": "day",
+      "confidence": 0.95,
+      "evidenceText": "李华：赵经理，我这边确实困难，再给我一个月时间，8 月底之前一定付清。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华承诺2023年8月底前付清尾款",
+      "relation": "涉及金额",
+      "tail": "尾款85万元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": "2023-07-05",
+      "vt_to": "2023-08-31",
+      "vt_precision_from": "day",
+      "vt_precision_to": "day",
+      "confidence": 0.95,
+      "evidenceText": "李华：赵经理，我这边确实困难，再给我一个月时间，8 月底之前一定付清。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊",
+      "relation": "已多次宽限",
+      "tail": "远景公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-07-05",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "赵磊：李总，我们已经给了很多次机会了，如果 7 月 15 号前还收不到款，我们只能走法律程序了。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊",
+      "relation": "警告将起诉",
+      "tail": "远景公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-07-05",
+      "vt_to": "2023-07-15",
+      "vt_precision_from": "day",
+      "vt_precision_to": "day",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：李总，我们已经给了很多次机会了，如果 7 月 15 号前还收不到款，我们只能走法律程序了。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊警告若2023年7月15日前未收到款将走法律程序",
+      "relation": "截止日期",
+      "tail": "2023年5月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-07-05",
+      "vt_to": "2023-07-15",
+      "vt_precision_from": "day",
+      "vt_precision_to": "day",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：李总，我们已经给了很多次机会了，如果 7 月 15 号前还收不到款，我们只能走法律程序了。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊催告远景公司尾款及保证协议未到位",
+      "relation": "涉及合同",
+      "tail": "保证协议",
+      "subjectType": "事件",
+      "objectType": "合同",
+      "vt_from": "2023-07-05",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "赵磊：李总，已经 7 月份了，尾款还是没到账，保证协议也没收到。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "华盛公司向远景公司交付货物并由王主管签署交货确认单",
+      "relation": "发生于",
+      "tail": "2023年4月18日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-04-18",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-04-18 10:23】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华安排远景公司仓库验收货物",
+      "relation": "发生于",
+      "tail": "2023年4月18日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-04-18",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-04-18 10:23】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊要求远景公司于2023年5月15日前支付剩余货款85万元",
+      "relation": "发生于",
+      "tail": "2023年4月18日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-04-18",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-04-18 10:23】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "远景公司使用部分货物发现集成电路芯片质量不稳定并有芯片烧毁",
+      "relation": "发生于",
+      "tail": "2023年5月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-05-08",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-05-08 14:10】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊主张交货确认单已签署质量合格",
+      "relation": "发生于",
+      "tail": "2023年5月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-05-08",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-05-08 14:10】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华以未全检为由请求缓付尾款",
+      "relation": "发生于",
+      "tail": "2023年5月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-05-08",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-05-08 14:10】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊告知合同约定收货后30天内付款并说明质量问题走售后流程不影响付款义务",
+      "relation": "发生于",
+      "tail": "2023年5月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-05-08",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-05-08 14:10】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊确认收到远景公司首付款35万元",
+      "relation": "发生于",
+      "tail": "2023年5月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-05-22",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-05-22 09:30】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华称远景公司已于2023年5月初支付首付款",
+      "relation": "发生于",
+      "tail": "2023年5月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-05-22",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-05-22 09:30】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊查明首付款于2023年5月20日到账",
+      "relation": "发生于",
+      "tail": "2023年5月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "赵磊：我们查到是 5 月 20 号到账的。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊催告远景公司支付逾期尾款85万元",
+      "relation": "发生于",
+      "tail": "2023年6月10日",
+      "subjectType": "事件",
+      "objectType": null,
+      "vt_from": "2023-06-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-06-10 16:45】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华以远景公司现金流紧张为由请求宽限付款",
+      "relation": "发生于",
+      "tail": "2023年6月10日",
+      "subjectType": "事件",
+      "objectType": null,
+      "vt_from": "2023-06-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-06-10 16:45】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊提示远景公司合同约定违约金",
+      "relation": "发生于",
+      "tail": "2023年6月10日",
+      "subjectType": "事件",
+      "objectType": null,
+      "vt_from": "2023-06-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-06-10 16:45】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华提议由鼎盛公司李总为尾款提供担保",
+      "relation": "发生于",
+      "tail": "2023年6月10日",
+      "subjectType": "事件",
+      "objectType": null,
+      "vt_from": "2023-06-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-06-10 16:45】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊询问李华是否收到催款函",
+      "relation": "发生于",
+      "tail": "2023年6月20日",
+      "subjectType": "事件",
+      "objectType": null,
+      "vt_from": "2023-06-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-06-20 11:20】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华确认收到催款函并称正在安排付款",
+      "relation": "发生于",
+      "tail": "2023年6月20日",
+      "subjectType": "事件",
+      "objectType": null,
+      "vt_from": "2023-06-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-06-20 11:20】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊询问鼎盛公司担保事项进展",
+      "relation": "发生于",
+      "tail": "2023年6月20日",
+      "subjectType": "事件",
+      "objectType": null,
+      "vt_from": "2023-06-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-06-20 11:20】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华称鼎盛公司李总基本同意担保并拟签署保证协议",
+      "relation": "发生于",
+      "tail": "2023年6月20日",
+      "subjectType": "事件",
+      "objectType": null,
+      "vt_from": "2023-06-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-06-20 11:20】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊催告远景公司尾款及保证协议未到位",
+      "relation": "发生于",
+      "tail": "2023年5月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-07-05",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-07-05 15:00】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "李华承诺2023年8月底前付清尾款",
+      "relation": "发生于",
+      "tail": "2023年5月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-07-05",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-07-05 15:00】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊表示华盛公司已多次给予远景公司付款宽限",
+      "relation": "发生于",
+      "tail": "2023年5月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-07-05",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-07-05 15:00】",
+      "evidenceSpans": []
+    },
+    {
+      "head": "赵磊警告若2023年7月15日前未收到款将走法律程序",
+      "relation": "发生于",
+      "tail": "2023年5月15日",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-07-05",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "【2023-07-05 15:00】",
+      "evidenceSpans": []
+    }
+  ],
+  "timeAnchors": [
+    {
+      "evidenceText": "2023 年 4 月 18 日 — 2023 年 7 月 5 日",
+      "type": "DATERANGE",
+      "normISO": "2023-04-18/2023-07-05",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023-04-18 10:23",
+      "type": "DATE",
+      "normISO": "2023-04-18",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "5 月 15 号",
+      "type": "DATE",
+      "normISO": "2023-05-15",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "收货后 30 天内",
+      "type": "RELATIVE",
+      "normISO": null,
+      "precision": "unknown",
+      "relativeAnchor": "交货/收货日（2023-04-18）",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023-05-08 14:10",
+      "type": "DATE",
+      "normISO": "2023-05-08",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023-05-22 09:30",
+      "type": "DATE",
+      "normISO": "2023-05-22",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "5 月初",
+      "type": "DATE",
+      "normISO": "2023-05",
+      "precision": "month",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "5 月 20 号",
+      "type": "DATE",
+      "normISO": "2023-05-20",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023-06-10 16:45",
+      "type": "DATE",
+      "normISO": "2023-06-10",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "快一个月",
+      "type": "RELATIVE",
+      "normISO": null,
+      "precision": "unknown",
+      "relativeAnchor": "2023-06-10 16:45",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023-06-20 11:20",
+      "type": "DATE",
+      "normISO": "2023-06-20",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "过两天",
+      "type": "RELATIVE",
+      "normISO": null,
+      "precision": "unknown",
+      "relativeAnchor": "2023-06-20 11:20",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023-07-05 15:00",
+      "type": "DATE",
+      "normISO": "2023-07-05",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "7 月份",
+      "type": "DATE",
+      "normISO": "2023-07",
+      "precision": "month",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "一个月",
+      "type": "RELATIVE",
+      "normISO": null,
+      "precision": "unknown",
+      "relativeAnchor": "2023-07-05 15:00",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "8 月底",
+      "type": "DATE",
+      "normISO": "2023-08-31",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "7 月 15 号",
+      "type": "DATE",
+      "normISO": "2023-07-15",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    }
+  ],
+  "coreferenceChains": [
+    {
+      "canonicalName": "华盛公司",
+      "aliases": [
+        "华盛",
+        "我们公司",
+        "我方"
+      ]
+    },
+    {
+      "canonicalName": "远景公司",
+      "aliases": [
+        "远景",
+        "你们公司",
+        "你们"
+      ]
+    },
+    {
+      "canonicalName": "鼎盛公司",
+      "aliases": [
+        "鼎盛"
+      ]
+    },
+    {
+      "canonicalName": "赵磊",
+      "aliases": [
+        "赵经理"
+      ]
+    },
+    {
+      "canonicalName": "李华",
+      "aliases": [
+        "李总"
+      ]
+    },
+    {
+      "canonicalName": "鼎盛公司李总",
+      "aliases": [
+        "鼎盛公司的李总",
+        "李总那边"
+      ]
+    },
+    {
+      "canonicalName": "集成电路芯片",
+      "aliases": [
+        "货物",
+        "这批货",
+        "货",
+        "东西"
+      ]
+    },
+    {
+      "canonicalName": "华盛公司与远景公司之间的货物买卖合同",
+      "aliases": [
+        "合同"
+      ]
+    },
+    {
+      "canonicalName": "交货确认单",
+      "aliases": [
+        "确认单"
+      ]
+    },
+    {
+      "canonicalName": "尾款85万元",
+      "aliases": [
+        "剩余货款85万",
+        "尾款85万",
+        "尾款",
+        "85万"
+      ]
+    },
+    {
+      "canonicalName": "首付款35万元",
+      "aliases": [
+        "首付款35万",
+        "35万"
+      ]
+    },
+    {
+      "canonicalName": "远景公司仓库",
+      "aliases": [
+        "你们仓库",
+        "仓库"
+      ]
+    }
+  ],
+  "causalEdges": [],
+  "qualityReport": [
+    {
+      "level": "INFO",
+      "code": "PIPELINE_TWO_STAGE",
+      "message": "[Semantica 式两阶段] 阶段1 节点抽取: 实体×42、时间锚点×17、指代链别名×25"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_NAME_SUBSTRING_MATCHED",
+      "message": "关系引用 '收货后30天内付款' 名称包含匹配到 canonical='赵磊告知合同约定收货后30天内付款并说明质量问题走售后流程不影响付款义务' (type=事件)"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_NAME_JACCARD_MATCHED",
+      "message": "关系引用 '2023年5月8日' Jaccard≈0.88 匹配到 canonical='2023年5月20日'"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_NAME_JACCARD_MATCHED",
+      "message": "关系引用 '2023年5月8日' Jaccard≈0.88 匹配到 canonical='2023年5月20日'"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_NAME_JACCARD_MATCHED",
+      "message": "关系引用 '2023年5月8日' Jaccard≈0.88 匹配到 canonical='2023年5月20日'"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_NAME_JACCARD_MATCHED",
+      "message": "关系引用 '2023年5月8日' Jaccard≈0.88 匹配到 canonical='2023年5月20日'"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_NAME_JACCARD_MATCHED",
+      "message": "关系引用 '2023年5月22日' Jaccard≈1.00 匹配到 canonical='2023年5月20日'"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_NAME_JACCARD_MATCHED",
+      "message": "关系引用 '2023年5月22日' Jaccard≈1.00 匹配到 canonical='2023年5月20日'"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_NAME_JACCARD_MATCHED",
+      "message": "关系引用 '2023年7月5日' Jaccard≈0.89 匹配到 canonical='2023年7月15日'"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_NAME_JACCARD_MATCHED",
+      "message": "关系引用 '2023年7月5日' Jaccard≈0.89 匹配到 canonical='2023年7月15日'"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_NAME_JACCARD_MATCHED",
+      "message": "关系引用 '2023年7月5日' Jaccard≈0.89 匹配到 canonical='2023年7月15日'"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_NAME_JACCARD_MATCHED",
+      "message": "关系引用 '2023年7月5日' Jaccard≈0.89 匹配到 canonical='2023年7月15日'"
+    },
+    {
+      "level": "WARNING",
+      "code": "W3_ENTITY_NEAR_DUP",
+      "message": "近邻合并 (sim=0.88)：关系中 '2023年5月20日'→'2023年5月15日'（同类型 日期）；宽松策略：实体节点仍不删除"
+    },
+    {
+      "level": "WARNING",
+      "code": "W3_ENTITY_NEAR_DUP",
+      "message": "近邻合并 (sim=0.90)：关系中 '2023年7月15日'→'2023年5月15日'（同类型 日期）；宽松策略：实体节点仍不删除"
+    }
+  ],
+  "qualityStats": {
+    "PIPELINE_TWO_STAGE": 1,
+    "REL_NAME_SUBSTRING_MATCHED": 1,
+    "REL_NAME_JACCARD_MATCHED": 10,
+    "relations_extracted": 71,
+    "W3_ENTITY_NEAR_DUP": 2
+  },
+  "tokenConsumed": 34040,
+  "duration": 134627,
+  "writeCount": {
+    "entities": 42,
+    "timeAnchors": 17,
+    "relations": 71,
+    "causalEdges": 0,
+    "missing_nodes_created": 8
+  }
+}

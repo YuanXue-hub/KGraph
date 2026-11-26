@@ -1,0 +1,623 @@
+{
+  "source_system": "物流聚合平台",
+  "snapshot_at": "2026-09-21T10:00:00+08:00",
+  "business_batch": "20260919",
+  "events": [
+    {
+      "event_id": "EV20260919000010101",
+      "waybill_no": "SF202609000000",
+      "status": "picked_up",
+      "event_time": "2026-09-19T17:30:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000010102",
+      "waybill_no": "SF202609000000",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T03:30:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000010103",
+      "waybill_no": "SF202609000000",
+      "status": "delivered",
+      "event_time": "2026-09-20T15:20:00+08:00",
+      "location": "杭州配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919000010201",
+      "waybill_no": "SF202609000001",
+      "status": "picked_up",
+      "event_time": "2026-09-19T18:30:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000010202",
+      "waybill_no": "SF202609000001",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T16:20:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000020101",
+      "waybill_no": "YT202609000010",
+      "status": "已揽收",
+      "event_time": "2026-09-19T14:15:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000020102",
+      "waybill_no": "YT202609000010",
+      "status": "运输中",
+      "event_time": "2026-09-20T00:15:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000020103",
+      "waybill_no": "YT202609000010",
+      "status": "已签收",
+      "event_time": "2026-09-20T10:15:00+08:00",
+      "location": "上海配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919000080101",
+      "waybill_no": "YT202609000070",
+      "status": "已揽收",
+      "event_time": "2026-09-19T20:49:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000080102",
+      "waybill_no": "YT202609000070",
+      "status": "运输中",
+      "event_time": "2026-09-20T06:49:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000080103",
+      "waybill_no": "YT202609000070",
+      "status": "已签收",
+      "event_time": "2026-09-20T16:49:00+08:00",
+      "location": "上海配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919000170101",
+      "waybill_no": "SF202609000160",
+      "status": "picked_up",
+      "event_time": "2026-09-19T17:52:00+08:00",
+      "location": "成都转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000170102",
+      "waybill_no": "SF202609000160",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T03:52:00+08:00",
+      "location": "成都转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000170103",
+      "waybill_no": "SF202609000160",
+      "status": "delivered",
+      "event_time": "2026-09-20T13:52:00+08:00",
+      "location": "成都配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919000170201",
+      "waybill_no": "SF202609000161",
+      "status": "picked_up",
+      "event_time": "2026-09-19T18:52:00+08:00",
+      "location": "成都转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000170202",
+      "waybill_no": "SF202609000161",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T04:52:00+08:00",
+      "location": "成都转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000170203",
+      "waybill_no": "SF202609000161",
+      "status": "delivered",
+      "event_time": "2026-09-20T14:52:00+08:00",
+      "location": "成都配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919000260101",
+      "waybill_no": "YT202609000250",
+      "status": "已揽收",
+      "event_time": "2026-09-19T14:55:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000260102",
+      "waybill_no": "YT202609000250",
+      "status": "运输中",
+      "event_time": "2026-09-20T00:55:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000260103",
+      "waybill_no": "YT202609000250",
+      "status": "已签收",
+      "event_time": "2026-09-20T10:55:00+08:00",
+      "location": "杭州配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919000440101",
+      "waybill_no": "YT202609000430",
+      "status": "已揽收",
+      "event_time": "2026-09-19T20:01:00+08:00",
+      "location": "天津转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000440102",
+      "waybill_no": "YT202609000430",
+      "status": "运输中",
+      "event_time": "2026-09-20T06:01:00+08:00",
+      "location": "天津转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000440103",
+      "waybill_no": "YT202609000430",
+      "status": "已签收",
+      "event_time": "2026-09-20T16:01:00+08:00",
+      "location": "北京配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919000530101",
+      "waybill_no": "SF202609000520",
+      "status": "picked_up",
+      "event_time": "2026-09-19T17:04:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000530102",
+      "waybill_no": "SF202609000520",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T03:04:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000530103",
+      "waybill_no": "SF202609000520",
+      "status": "out_for_delivery",
+      "event_time": "2026-09-20T13:04:00+08:00",
+      "location": "广州配送站",
+      "description": "快件正在派送"
+    },
+    {
+      "event_id": "EV20260919000530201",
+      "waybill_no": "SF202609000521",
+      "status": "picked_up",
+      "event_time": "2026-09-19T18:04:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000530202",
+      "waybill_no": "SF202609000521",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T04:04:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000530203",
+      "waybill_no": "SF202609000521",
+      "status": "out_for_delivery",
+      "event_time": "2026-09-20T14:04:00+08:00",
+      "location": "广州配送站",
+      "description": "快件正在派送"
+    },
+    {
+      "event_id": "EV20260919000620101",
+      "waybill_no": "YT202609000610",
+      "status": "已揽收",
+      "event_time": "2026-09-19T14:07:00+08:00",
+      "location": "天津转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000620102",
+      "waybill_no": "YT202609000610",
+      "status": "运输中",
+      "event_time": "2026-09-20T00:07:00+08:00",
+      "location": "天津转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000620103",
+      "waybill_no": "YT202609000610",
+      "status": "已签收",
+      "event_time": "2026-09-20T10:07:00+08:00",
+      "location": "北京配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919000710101",
+      "waybill_no": "SF202609000700",
+      "status": "picked_up",
+      "event_time": "2026-09-19T23:10:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000710102",
+      "waybill_no": "SF202609000700",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T09:10:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000710103",
+      "waybill_no": "SF202609000700",
+      "status": "delivered",
+      "event_time": "2026-09-20T19:10:00+08:00",
+      "location": "广州配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919000800101",
+      "waybill_no": "YT202609000790",
+      "status": "已揽收",
+      "event_time": "2026-09-19T20:13:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000800102",
+      "waybill_no": "YT202609000790",
+      "status": "运输中",
+      "event_time": "2026-09-20T06:13:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000800103",
+      "waybill_no": "YT202609000790",
+      "status": "已签收",
+      "event_time": "2026-09-20T16:13:00+08:00",
+      "location": "上海配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919000890101",
+      "waybill_no": "SF202609000880",
+      "status": "picked_up",
+      "event_time": "2026-09-19T17:16:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000890102",
+      "waybill_no": "SF202609000880",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T03:16:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000890103",
+      "waybill_no": "SF202609000880",
+      "status": "delivered",
+      "event_time": "2026-09-20T13:16:00+08:00",
+      "location": "广州配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919000890201",
+      "waybill_no": "SF202609000881",
+      "status": "picked_up",
+      "event_time": "2026-09-19T18:16:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000890202",
+      "waybill_no": "SF202609000881",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T04:16:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000890203",
+      "waybill_no": "SF202609000881",
+      "status": "delivered",
+      "event_time": "2026-09-20T14:16:00+08:00",
+      "location": "广州配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919000980101",
+      "waybill_no": "YT202609000970",
+      "status": "已揽收",
+      "event_time": "2026-09-19T14:19:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919000980102",
+      "waybill_no": "YT202609000970",
+      "status": "运输中",
+      "event_time": "2026-09-20T00:19:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919000980103",
+      "waybill_no": "YT202609000970",
+      "status": "已签收",
+      "event_time": "2026-09-20T10:19:00+08:00",
+      "location": "上海配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919001070101",
+      "waybill_no": "SF202609001060",
+      "status": "picked_up",
+      "event_time": "2026-09-19T23:22:00+08:00",
+      "location": "成都转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919001070102",
+      "waybill_no": "SF202609001060",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T09:22:00+08:00",
+      "location": "成都转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919001070103",
+      "waybill_no": "SF202609001060",
+      "status": "delivered",
+      "event_time": "2026-09-20T19:22:00+08:00",
+      "location": "成都配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919001250101",
+      "waybill_no": "SF202609001240",
+      "status": "picked_up",
+      "event_time": "2026-09-19T17:28:00+08:00",
+      "location": "成都转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919001250102",
+      "waybill_no": "SF202609001240",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T03:28:00+08:00",
+      "location": "成都转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919001250103",
+      "waybill_no": "SF202609001240",
+      "status": "delivered",
+      "event_time": "2026-09-20T13:28:00+08:00",
+      "location": "成都配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919001250201",
+      "waybill_no": "SF202609001241",
+      "status": "picked_up",
+      "event_time": "2026-09-19T18:28:00+08:00",
+      "location": "成都转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919001250202",
+      "waybill_no": "SF202609001241",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T04:28:00+08:00",
+      "location": "成都转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919001250203",
+      "waybill_no": "SF202609001241",
+      "status": "delivered",
+      "event_time": "2026-09-20T14:28:00+08:00",
+      "location": "成都配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919001340101",
+      "waybill_no": "YT202609001330",
+      "status": "已揽收",
+      "event_time": "2026-09-19T14:31:00+08:00",
+      "location": "天津转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919001340102",
+      "waybill_no": "YT202609001330",
+      "status": "运输中",
+      "event_time": "2026-09-20T00:31:00+08:00",
+      "location": "天津转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919001340103",
+      "waybill_no": "YT202609001330",
+      "status": "异常滞留",
+      "event_time": "2026-09-20T10:31:00+08:00",
+      "location": "北京配送站",
+      "description": "快件暂留网点，原因待核查"
+    },
+    {
+      "event_id": "EV20260919001430101",
+      "waybill_no": "SF202609001420",
+      "status": "picked_up",
+      "event_time": "2026-09-19T23:34:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919001430102",
+      "waybill_no": "SF202609001420",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T09:34:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919001430103",
+      "waybill_no": "SF202609001420",
+      "status": "delivered",
+      "event_time": "2026-09-20T19:34:00+08:00",
+      "location": "广州配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919001520101",
+      "waybill_no": "YT202609001510",
+      "status": "已揽收",
+      "event_time": "2026-09-19T20:37:00+08:00",
+      "location": "天津转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919001520102",
+      "waybill_no": "YT202609001510",
+      "status": "运输中",
+      "event_time": "2026-09-20T06:37:00+08:00",
+      "location": "天津转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919001520103",
+      "waybill_no": "YT202609001510",
+      "status": "已签收",
+      "event_time": "2026-09-20T16:37:00+08:00",
+      "location": "北京配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919001610101",
+      "waybill_no": "SF202609001600",
+      "status": "picked_up",
+      "event_time": "2026-09-19T17:40:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919001610102",
+      "waybill_no": "SF202609001600",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T03:40:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919001610103",
+      "waybill_no": "SF202609001600",
+      "status": "delivered",
+      "event_time": "2026-09-20T13:40:00+08:00",
+      "location": "广州配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919001610201",
+      "waybill_no": "SF202609001601",
+      "status": "picked_up",
+      "event_time": "2026-09-19T18:40:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919001610202",
+      "waybill_no": "SF202609001601",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T04:40:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919001610203",
+      "waybill_no": "SF202609001601",
+      "status": "delivered",
+      "event_time": "2026-09-20T14:40:00+08:00",
+      "location": "广州配送站",
+      "description": "快件已完成签收"
+    },
+    {
+      "event_id": "EV20260919001700101",
+      "waybill_no": "YT202609001690",
+      "status": "已揽收",
+      "event_time": "2026-09-19T14:43:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919001700102",
+      "waybill_no": "YT202609001690",
+      "status": "运输中",
+      "event_time": "2026-09-20T00:43:00+08:00",
+      "location": "杭州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919001700103",
+      "waybill_no": "YT202609001690",
+      "status": "派送中",
+      "event_time": "2026-09-20T10:43:00+08:00",
+      "location": "上海配送站",
+      "description": "快件正在派送"
+    },
+    {
+      "event_id": "EV20260919001790101",
+      "waybill_no": "SF202609001780",
+      "status": "picked_up",
+      "event_time": "2026-09-19T23:46:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已由揽收网点接收"
+    },
+    {
+      "event_id": "EV20260919001790102",
+      "waybill_no": "SF202609001780",
+      "status": " in_transit ",
+      "event_time": "2026-09-20T09:46:00+08:00",
+      "location": "广州转运中心",
+      "description": "快件已到达转运中心，等待下一程运输"
+    },
+    {
+      "event_id": "EV20260919001790103",
+      "waybill_no": "SF202609001780",
+      "status": "delivered",
+      "event_time": "2026-09-20T19:46:00+08:00",
+      "location": "广州配送站",
+      "description": "快件已完成签收"
+    }
+  ]
+}

@@ -75,3 +75,6 @@ assets/file/
 .DS_Store
 Thumbs.db
 *.log
+
+# trae 临时分享目录
+.trae-html-share-packages/

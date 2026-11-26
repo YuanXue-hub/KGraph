@@ -6,7 +6,7 @@ Semantica「LLM 只负责抽取、Quality Layer 做确定性治理」的分层�
 """
 from __future__ import annotations
 
-from typing import Dict, List, Literal, Optional
+from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel, Field, validator
 
@@ -113,7 +113,24 @@ class ExtractedRelation(BaseModel):
     evidenceSpans: List[EvidenceSpan] = Field(
         default_factory=list, description="原文证据坐标（前端高亮用，可空）。"
     )
-
+    # ---- 引用解析元数据（只记录，不改变 subject/object 原值）----
+    subjectResolution: Optional[Dict[str, Any]] = Field(
+        None,
+        description=(
+            "阶段2 对 subject 的解析记录：{method: exact|alias|fuzzy_rejected|unresolved, "
+            "source, candidate, score}。只用于审计，不参与建边。"
+        ),
+    )
+    objectResolution: Optional[Dict[str, Any]] = Field(
+        None, description="同 subjectResolution，针对 object。"
+    )
+    rewriteAudit: Optional[Dict[str, Any]] = Field(
+        None,
+        description=(
+            "若上游确实做过引用改写，必须在此登记 {operator, rule, before, after, evidence}；"
+            "缺失时 W10 金丝雀会判定为『答案被静默改写』。"
+        ),
+    )
 
 # ============================================================================
 # 4. 因果边（独立关系类型，借鉴 Semantica Decision Intelligence）

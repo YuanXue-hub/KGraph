@@ -1,0 +1,4 @@
+interface:
+  display_name: "本体设计"
+  short_description: "根据领域目标和资料设计概念、属性、关系、公理及可验证的本体方案"
+  default_prompt: "使用 $ontology-design，依据我的目标与输入资料制定本体方案，明确概念、关系、标识规则和验收问题。"

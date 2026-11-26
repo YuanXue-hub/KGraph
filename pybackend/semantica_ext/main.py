@@ -105,7 +105,7 @@ class SemanticaExtractRequest(BaseModel):
     text: str
     llmModelId: Optional[int] = None   # llm_model 表 id；空则用 config.json 默认模型
     entityTypes: List[str] = Field(default_factory=list)
-    fairness: bool = True                # 公平校验墙（对齐 KGraph W1-W5 的等价后处理）
+    fairness: bool = True                # 公平校验墙（对齐 KGraph W1/W2/W3/W5 的等价后处理）
 
 
 @app.post("/api/extract")

@@ -1,0 +1,9 @@
+.venv/
+.cache/
+.env
+__pycache__/
+*.pyc
+build/
+dist/
+*.egg-info/
+验证记录/

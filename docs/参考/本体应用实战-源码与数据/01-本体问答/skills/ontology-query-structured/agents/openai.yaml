@@ -1,0 +1,4 @@
+interface:
+  display_name: "本体结构化查询"
+  short_description: "根据本地本体的真实字段执行结构化查询，返回精确结果和可核对依据。"
+  default_prompt: "使用 $ontology-query-structured 读取我提供的本体文件，回答问题并给出真实查询依据。"

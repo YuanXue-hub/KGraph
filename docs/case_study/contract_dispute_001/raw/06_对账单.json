@@ -1,0 +1,1109 @@
+{
+  "entities": [
+    {
+      "name": "上海远景贸易有限公司",
+      "evidenceText": "上海远景贸易有限公司",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司",
+      "evidenceText": "北京华盛科技有限公司",
+      "type": "当事人",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "陈静",
+      "evidenceText": "财务联系人：陈静",
+      "type": "人物",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "1,200,000.00元",
+      "evidenceText": "¥1,200,000.00",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "350,000.00元",
+      "evidenceText": "¥350,000.00",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "850,000.00元",
+      "evidenceText": "¥850,000.00",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "19,975.00元",
+      "evidenceText": "¥19,975.00",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "869,975.00元",
+      "evidenceText": "¥869,975.00",
+      "type": "金额",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "电子产品买卖合同",
+      "evidenceText": "合同名称：电子产品买卖合同",
+      "type": "合同",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "对账单",
+      "evidenceText": "对账单",
+      "type": "合同",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "交货确认单",
+      "evidenceText": "详见交货确认单",
+      "type": "合同",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "电子产品",
+      "evidenceText": "合同名称：电子产品买卖合同",
+      "type": "货物",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "2023-03-10",
+      "evidenceText": "2023 年 3 月 10 日",
+      "type": "日期",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "2023-04-15",
+      "evidenceText": "2023 年 4 月 15 日",
+      "type": "日期",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "2023-05-20",
+      "evidenceText": "2023-05-20",
+      "type": "日期",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "2023-05-16",
+      "evidenceText": "2023 年 5 月 16 日",
+      "type": "日期",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "2023-07-01",
+      "evidenceText": "日期：2023 年 7 月 1 日",
+      "type": "日期",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司向上海远景贸易有限公司出具对账单",
+      "evidenceText": "对账单 致：上海远景贸易有限公司",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司与北京华盛科技有限公司签订电子产品买卖合同",
+      "evidenceText": "合同编号：HS-2023-0310 合同名称：电子产品买卖合同 签订日期：2023 年 3 月 10 日",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司向上海远景贸易有限公司交付全部货物",
+      "evidenceText": "交货日期：2023 年 4 月 15 日 交货数量：全部货物（详见交货确认单）",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司签收全部货物",
+      "evidenceText": "交货数量：全部货物（详见交货确认单） 交货状态：已签收",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司向北京华盛科技有限公司支付首付款350,000.00元",
+      "evidenceText": "1 | 2023-05-20 | 350,000.00 | 首付款",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "上海远景贸易有限公司逾期未付应收余款850,000.00元",
+      "evidenceText": "应收余款：¥850,000.00 逾期天数：47 天（自 2023 年 5 月 16 日起算）",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司计算截至2023年7月1日应付违约金19,975.00元",
+      "evidenceText": "截至 2023 年 7 月 1 日应付违约金：¥850,000 × 0.05% × 47 = ¥19,975.00",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司要求上海远景贸易有限公司核对账款",
+      "evidenceText": "请贵司核对上述账款",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司要求上海远景贸易有限公司尽快安排付款",
+      "evidenceText": "请尽快安排付款",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司要求上海远景贸易有限公司在收到对账单后3日内联系",
+      "evidenceText": "如有疑问，请于收到本对账单后 3 日内与我司联系。",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "对账单加盖财务专用章后生效",
+      "evidenceText": "（本对账单加盖财务专用章后生效）",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司指定陈静为财务联系人",
+      "evidenceText": "财务联系人：陈静",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "name": "北京华盛科技有限公司确认上海远景贸易有限公司欠款合计869,975.00元",
+      "evidenceText": "贵司尚欠我司货款本金 ¥850,000.00 及违约金 ¥19,975.00，合计 ¥869,975.00。",
+      "type": "事件",
+      "span": null,
+      "evidenceSpans": []
+    }
+  ],
+  "relations": [
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "签订",
+      "tail": "电子产品买卖合同",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": "2023-03-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.75,
+      "evidenceText": "合同名称：电子产品买卖合同",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "签订",
+      "tail": "电子产品买卖合同",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": "2023-03-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.75,
+      "evidenceText": "合同名称：电子产品买卖合同",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司与北京华盛科技有限公司签订电子产品买卖合同",
+      "relation": "发生于",
+      "tail": "2023-03-10",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-03-10",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "签订日期：2023 年 3 月 10 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司与北京华盛科技有限公司签订电子产品买卖合同",
+      "relation": "涉及金额",
+      "tail": "1,200,000.00元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "合同总金额：¥1,200,000.00",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司与北京华盛科技有限公司签订电子产品买卖合同",
+      "relation": "涉及合同",
+      "tail": "电子产品买卖合同",
+      "subjectType": "事件",
+      "objectType": "合同",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "合同名称：电子产品买卖合同",
+      "evidenceSpans": []
+    },
+    {
+      "head": "电子产品买卖合同",
+      "relation": "涉及金额",
+      "tail": "1,200,000.00元",
+      "subjectType": "合同",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "合同总金额：¥1,200,000.00",
+      "evidenceSpans": []
+    },
+    {
+      "head": "电子产品买卖合同",
+      "relation": "涉及货物",
+      "tail": "电子产品",
+      "subjectType": "合同",
+      "objectType": "货物",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.7,
+      "evidenceText": "合同名称：电子产品买卖合同",
+      "evidenceSpans": []
+    },
+    {
+      "head": "对账单",
+      "relation": "涉及合同",
+      "tail": "电子产品买卖合同",
+      "subjectType": "合同",
+      "objectType": "合同",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "合同名称：电子产品买卖合同",
+      "evidenceSpans": []
+    },
+    {
+      "head": "对账单",
+      "relation": "涉及金额",
+      "tail": "1,200,000.00元",
+      "subjectType": "合同",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.75,
+      "evidenceText": "合同总金额：¥1,200,000.00",
+      "evidenceSpans": []
+    },
+    {
+      "head": "对账单",
+      "relation": "涉及金额",
+      "tail": "350,000.00元",
+      "subjectType": "合同",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "已收款金额：¥350,000.00",
+      "evidenceSpans": []
+    },
+    {
+      "head": "对账单",
+      "relation": "涉及金额",
+      "tail": "350,000.00元",
+      "subjectType": "合同",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "应收余款：¥850,000.00",
+      "evidenceSpans": []
+    },
+    {
+      "head": "对账单",
+      "relation": "涉及金额",
+      "tail": "869,975.00元",
+      "subjectType": "合同",
+      "objectType": "金额",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "截至 2023 年 7 月 1 日应付违约金：¥850,000 × 0.05% × 47 = ¥19,975.00",
+      "evidenceSpans": []
+    },
+    {
+      "head": "对账单",
+      "relation": "涉及金额",
+      "tail": "869,975.00元",
+      "subjectType": "合同",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "贵司尚欠我司货款本金 ¥850,000.00 及违约金 ¥19,975.00，合计 ¥869,975.00。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "对账单",
+      "relation": "涉及合同",
+      "tail": "交货确认单",
+      "subjectType": "合同",
+      "objectType": "合同",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.7,
+      "evidenceText": "交货数量：全部货物（详见交货确认单）",
+      "evidenceSpans": []
+    },
+    {
+      "head": "对账单",
+      "relation": "截至",
+      "tail": "2023-07-01",
+      "subjectType": "合同",
+      "objectType": "日期",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "截至 2023 年 7 月 1 日，贵司与我司（北京华盛科技有限公司）往来账款情况如下：",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "交货",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.7,
+      "evidenceText": "交货日期：2023 年 4 月 15 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司向上海远景贸易有限公司交付全部货物",
+      "relation": "发生于",
+      "tail": "2023-04-15",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "交货日期：2023 年 4 月 15 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司向上海远景贸易有限公司交付全部货物",
+      "relation": "涉及货物",
+      "tail": "电子产品",
+      "subjectType": "事件",
+      "objectType": "货物",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.6,
+      "evidenceText": "交货数量：全部货物（详见交货确认单）",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司向上海远景贸易有限公司交付全部货物",
+      "relation": "涉及合同",
+      "tail": "交货确认单",
+      "subjectType": "事件",
+      "objectType": "合同",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "交货数量：全部货物（详见交货确认单）",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "签收",
+      "tail": "电子产品",
+      "subjectType": "当事人",
+      "objectType": "货物",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.55,
+      "evidenceText": "交货状态：已签收",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司签收全部货物",
+      "relation": "涉及货物",
+      "tail": "电子产品",
+      "subjectType": "事件",
+      "objectType": "货物",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.6,
+      "evidenceText": "交货数量：全部货物（详见交货确认单）",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司签收全部货物",
+      "relation": "发生于",
+      "tail": "2023-04-15",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-04-15",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.6,
+      "evidenceText": "交货日期：2023 年 4 月 15 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "付款",
+      "tail": "北京华盛科技有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "1 | 2023-05-20 | 350,000.00 | 首付款",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司向北京华盛科技有限公司支付首付款350,000.00元",
+      "relation": "涉及金额",
+      "tail": "350,000.00元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "1 | 2023-05-20 | 350,000.00 | 首付款",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司向北京华盛科技有限公司支付首付款350,000.00元",
+      "relation": "发生于",
+      "tail": "2023-05-20",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-05-20",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "1 | 2023-05-20 | 350,000.00 | 首付款",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "欠款",
+      "tail": "北京华盛科技有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-05-16",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "贵司尚欠我司货款本金 ¥850,000.00 及违约金 ¥19,975.00，合计 ¥869,975.00。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司",
+      "relation": "逾期未付",
+      "tail": "北京华盛科技有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-05-16",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "逾期天数：47 天（自 2023 年 5 月 16 日起算）",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司逾期未付应收余款850,000.00元",
+      "relation": "涉及金额",
+      "tail": "350,000.00元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": "2023-05-16",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "应收余款：¥850,000.00",
+      "evidenceSpans": []
+    },
+    {
+      "head": "上海远景贸易有限公司逾期未付应收余款850,000.00元",
+      "relation": "发生于",
+      "tail": "2023-05-16",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-05-16",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "逾期天数：47 天（自 2023 年 5 月 16 日起算）",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "计算违约金",
+      "tail": "869,975.00元",
+      "subjectType": "当事人",
+      "objectType": "金额",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "截至 2023 年 7 月 1 日应付违约金：¥850,000 × 0.05% × 47 = ¥19,975.00",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司计算截至2023年7月1日应付违约金19,975.00元",
+      "relation": "涉及金额",
+      "tail": "869,975.00元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "截至 2023 年 7 月 1 日应付违约金：¥850,000 × 0.05% × 47 = ¥19,975.00",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司计算截至2023年7月1日应付违约金19,975.00元",
+      "relation": "发生于",
+      "tail": "2023-07-01",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "截至 2023 年 7 月 1 日应付违约金：¥850,000 × 0.05% × 47 = ¥19,975.00",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "确认欠款",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "贵司尚欠我司货款本金 ¥850,000.00 及违约金 ¥19,975.00，合计 ¥869,975.00。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司确认上海远景贸易有限公司欠款合计869,975.00元",
+      "relation": "涉及金额",
+      "tail": "869,975.00元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.95,
+      "evidenceText": "贵司尚欠我司货款本金 ¥850,000.00 及违约金 ¥19,975.00，合计 ¥869,975.00。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司确认上海远景贸易有限公司欠款合计869,975.00元",
+      "relation": "发生于",
+      "tail": "2023-07-01",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "日期：2023 年 7 月 1 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "出具",
+      "tail": "对账单",
+      "subjectType": "当事人",
+      "objectType": "合同",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.55,
+      "evidenceText": "北京华盛科技有限公司",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司向上海远景贸易有限公司出具对账单",
+      "relation": "致",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "事件",
+      "objectType": "当事人",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "致：上海远景贸易有限公司",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司向上海远景贸易有限公司出具对账单",
+      "relation": "发生于",
+      "tail": "2023-07-01",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "日期：2023 年 7 月 1 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司向上海远景贸易有限公司出具对账单",
+      "relation": "涉及金额",
+      "tail": "869,975.00元",
+      "subjectType": "事件",
+      "objectType": "金额",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.9,
+      "evidenceText": "贵司尚欠我司货款本金 ¥850,000.00 及违约金 ¥19,975.00，合计 ¥869,975.00。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "要求核对账款",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "请贵司核对上述账款，如无异议，请尽快安排付款。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司要求上海远景贸易有限公司尽快安排付款",
+      "relation": "发生于",
+      "tail": "2023-07-01",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "日期：2023 年 7 月 1 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "催款",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "请贵司核对上述账款，如无异议，请尽快安排付款。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司要求上海远景贸易有限公司尽快安排付款",
+      "relation": "发生于",
+      "tail": "2023-07-01",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "日期：2023 年 7 月 1 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "要求3日内联系",
+      "tail": "上海远景贸易有限公司",
+      "subjectType": "当事人",
+      "objectType": "当事人",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.75,
+      "evidenceText": "如有疑问，请于收到本对账单后 3 日内与我司联系。",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司要求上海远景贸易有限公司在收到对账单后3日内联系",
+      "relation": "发生于",
+      "tail": "2023-07-01",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.7,
+      "evidenceText": "日期：2023 年 7 月 1 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "对账单",
+      "relation": "加盖财务专用章后生效",
+      "tail": "对账单加盖财务专用章后生效",
+      "subjectType": "合同",
+      "objectType": "事件",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.85,
+      "evidenceText": "（本对账单加盖财务专用章后生效）",
+      "evidenceSpans": []
+    },
+    {
+      "head": "对账单加盖财务专用章后生效",
+      "relation": "涉及合同",
+      "tail": "对账单",
+      "subjectType": "事件",
+      "objectType": "合同",
+      "vt_from": null,
+      "vt_to": null,
+      "vt_precision_from": "unknown",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "（本对账单加盖财务专用章后生效）",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司",
+      "relation": "指定财务联系人",
+      "tail": "陈静",
+      "subjectType": "当事人",
+      "objectType": "人物",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "财务联系人：陈静",
+      "evidenceSpans": []
+    },
+    {
+      "head": "陈静",
+      "relation": "担任财务联系人",
+      "tail": "北京华盛科技有限公司",
+      "subjectType": "人物",
+      "objectType": "当事人",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "财务联系人：陈静",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司指定陈静为财务联系人",
+      "relation": "发生于",
+      "tail": "2023-07-01",
+      "subjectType": "事件",
+      "objectType": "日期",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.7,
+      "evidenceText": "日期：2023 年 7 月 1 日",
+      "evidenceSpans": []
+    },
+    {
+      "head": "北京华盛科技有限公司指定陈静为财务联系人",
+      "relation": "指定",
+      "tail": "陈静",
+      "subjectType": "事件",
+      "objectType": "人物",
+      "vt_from": "2023-07-01",
+      "vt_to": null,
+      "vt_precision_from": "day",
+      "vt_precision_to": "unknown",
+      "confidence": 0.8,
+      "evidenceText": "财务联系人：陈静",
+      "evidenceSpans": []
+    }
+  ],
+  "timeAnchors": [
+    {
+      "evidenceText": "截至 2023 年 7 月 1 日",
+      "type": "DATE",
+      "normISO": "2023-07-01",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023 年 3 月 10 日",
+      "type": "DATE",
+      "normISO": "2023-03-10",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023 年 4 月 15 日",
+      "type": "DATE",
+      "normISO": "2023-04-15",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023-05-20",
+      "type": "DATE",
+      "normISO": "2023-05-20",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023 年 5 月 16 日",
+      "type": "DATE",
+      "normISO": "2023-05-16",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "2023 年 7 月 1 日",
+      "type": "DATE",
+      "normISO": "2023-07-01",
+      "precision": "day",
+      "relativeAnchor": null,
+      "span": null,
+      "evidenceSpans": []
+    },
+    {
+      "evidenceText": "收到本对账单后 3 日内",
+      "type": "RELATIVE",
+      "normISO": null,
+      "precision": "day",
+      "relativeAnchor": "收到本对账单",
+      "span": null,
+      "evidenceSpans": []
+    }
+  ],
+  "coreferenceChains": [
+    {
+      "canonicalName": "上海远景贸易有限公司",
+      "aliases": [
+        "贵司"
+      ]
+    },
+    {
+      "canonicalName": "北京华盛科技有限公司",
+      "aliases": [
+        "我司"
+      ]
+    },
+    {
+      "canonicalName": "陈静",
+      "aliases": [
+        "财务联系人"
+      ]
+    },
+    {
+      "canonicalName": "电子产品买卖合同",
+      "aliases": [
+        "合同编号HS-2023-0310",
+        "HS-2023-0310"
+      ]
+    },
+    {
+      "canonicalName": "对账单",
+      "aliases": [
+        "本对账单"
+      ]
+    },
+    {
+      "canonicalName": "电子产品",
+      "aliases": [
+        "全部货物"
+      ]
+    },
+    {
+      "canonicalName": "1,200,000.00元",
+      "aliases": [
+        "合同总金额"
+      ]
+    },
+    {
+      "canonicalName": "350,000.00元",
+      "aliases": [
+        "首付款",
+        "已收款金额"
+      ]
+    },
+    {
+      "canonicalName": "850,000.00元",
+      "aliases": [
+        "应收余款",
+        "货款本金"
+      ]
+    },
+    {
+      "canonicalName": "19,975.00元",
+      "aliases": [
+        "违约金"
+      ]
+    },
+    {
+      "canonicalName": "869,975.00元",
+      "aliases": [
+        "合计"
+      ]
+    }
+  ],
+  "causalEdges": [],
+  "qualityReport": [
+    {
+      "level": "INFO",
+      "code": "PIPELINE_TWO_STAGE",
+      "message": "[Semantica 式两阶段] 阶段1 节点抽取: 实体×30、时间锚点×7、指代链别名×14"
+    },
+    {
+      "level": "WARNING",
+      "code": "REL_NAME_SUBSTRING_MATCHED",
+      "message": "关系引用 '财务专用章' 名称包含匹配到 canonical='对账单加盖财务专用章后生效' (type=事件)"
+    },
+    {
+      "level": "WARNING",
+      "code": "W3_ENTITY_NEAR_DUP",
+      "message": "近邻合并 (sim=0.91)：关系中 '850,000.00元'→'350,000.00元'（同类型 金额）；宽松策略：实体节点仍不删除"
+    },
+    {
+      "level": "WARNING",
+      "code": "W3_ENTITY_NEAR_DUP",
+      "message": "近邻合并 (sim=0.86)：关系中 '19,975.00元'→'869,975.00元'（同类型 金额）；宽松策略：实体节点仍不删除"
+    },
+    {
+      "level": "WARNING",
+      "code": "W3_ENTITY_NEAR_DUP",
+      "message": "近邻合并 (sim=0.85)：关系中 '北京华盛科技有限公司要求上海远景贸易有限公司核对账款'→'北京华盛科技有限公司要求上海远景贸易有限公司尽快安排付款'（同类型 事件）；宽松策略：实体节点仍不删除"
+    }
+  ],
+  "qualityStats": {
+    "PIPELINE_TWO_STAGE": 1,
+    "REL_NAME_SUBSTRING_MATCHED": 1,
+    "relations_extracted": 51,
+    "W3_ENTITY_NEAR_DUP": 3
+  },
+  "tokenConsumed": 24841,
+  "duration": 92192,
+  "writeCount": {
+    "entities": 30,
+    "timeAnchors": 7,
+    "relations": 51,
+    "causalEdges": 0,
+    "missing_nodes_created": 0
+  }
+}

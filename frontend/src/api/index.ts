@@ -356,6 +356,9 @@ export const relationNeo4jApi = {
   detail(relId: string) {
     return request({ url: '/relation/detail', method: 'get', params: { relId } })
   },
+  add(data: { modelId: number | string; sourceNodeId: string; targetNodeId: string; relationType: string; properties?: Record<string, any> }) {
+    return request({ url: '/relation/add', method: 'post', data })
+  },
   delete(relId: string) {
     return request({ url: '/relation/delete', method: 'post', data: { nodeId: relId } })
   },

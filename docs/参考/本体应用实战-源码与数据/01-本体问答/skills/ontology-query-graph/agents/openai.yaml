@@ -1,0 +1,4 @@
+interface:
+  display_name: "本体关系路径检索"
+  short_description: "沿本体中的关系查找关联实体，展示路径、事实来源与查找范围。"
+  default_prompt: "使用 $ontology-query-graph 读取我提供的本体文件，回答问题并给出真实查询依据。"

@@ -127,6 +127,22 @@ python mcp_server.py --transport streamable-http --port 8003 # Docker/远程部�
 | `kg_extract_full` | 两阶段 LLM 抽取与质量管道，输出实体、关系、时间锚点 |
 | `kg_evaluate` | 内在指标与 G-Eval 五维裁判，对抽取结果打分 |
 
+## 案例研究：合同纠纷 001
+
+用 7 份真实文书体例的卷宗（起诉状摘要、买卖合同、银行回单、交货确认单、催款函、微信聊天记录、对账单）
+跑通「两阶段抽取 → 证据校验 → 跨文档归并 → 时间线/矛盾检测 → 可复核事实底稿」的完整链路。
+
+| 产物 | 说明 |
+|------|------|
+| [case_study.html](docs/case_study/contract_dispute_001/case_study.html) | 可视化展示版（浏览器直接打开） |
+| [case_study.md](docs/case_study/contract_dispute_001/case_study.md) | 完整报告（结论、指标、质量发现、下一步） |
+| [metrics.json](docs/case_study/contract_dispute_001/metrics.json) | 全部指标明细，可由 `build_case_view.py` 重算 |
+| [KGraph 优化方案](docs/KGraph优化方案-基于CaseStudy.md) | 基于上述真实缺陷的 P0/P1 修复方案（含验收指标与回归计划） |
+
+关键结果：7 份文档 → 162 个归一实体 / 275 条关系 / 58 个时间锚点；关系证据可回溯率 100%，
+关键事实覆盖 90%，自动检出 4 个跨文书矛盾；同时暴露出 **W3 近邻消歧改写原文字面值**（22 次近邻合并中
+16 次涉及日期/金额）、事件日期挂错（17/52）、跨文档实体未归一三类工程缺陷。
+
 ## 项目结构
 
 ```

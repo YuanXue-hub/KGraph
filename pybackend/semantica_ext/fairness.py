@@ -1,8 +1,8 @@
-"""Semantica 公平校验墙：对 Semantica 抽取结果应用与 KGraph W1-W5 等价的后处理。
+"""Semantica 公平校验墙：对 Semantica 抽取结果应用与 KGraph W1/W2/W3/W5 等价的后处理。
 
 公平性说明（对比实验用）：
-  KGraph 的抽取结果默认经过 W1-W5 质量管道（span 修正 / 时态交换 / 实体消歧 /
-  因果环标记 / 低置信标记），Semantica 原生输出无任何后处理。直接对比时，
+  KGraph 的抽取结果默认经过 W1/W2/W3/W5 质量管道（span 修正 / 时态交换 / 实体消歧 /
+  低置信标记），Semantica 原生输出无任何后处理。直接对比时，
   KGraph 的分数含校验墙增益——为隔离「prompt 设计」与「后处理规则」两个变量，
   本模块把等价规则应用于 Semantica 结果，且**可在前端开关**：
     fairness=on  → 应用（对比两套 prompt + 同规则后处理的净效果）

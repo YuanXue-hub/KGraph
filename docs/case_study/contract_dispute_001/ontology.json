@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "name": "当事人",
+      "description": "合同纠纷中的公司、个人等法律主体"
+    },
+    {
+      "name": "金额",
+      "description": "货款、违约金、首付款、赔偿金等金钱数额"
+    },
+    {
+      "name": "合同",
+      "description": "合同、协议、保证函、催款函等法律文件"
+    },
+    {
+      "name": "货物",
+      "description": "交易标的物及其规格型号"
+    },
+    {
+      "name": "日期",
+      "description": "签订、交货、付款、催款、起诉等关键日期"
+    },
+    {
+      "name": "事件",
+      "description": "签订合同、交货、付款、违约等法律事件"
+    }
+  ],
+  "relations": [
+    {
+      "name": "签订",
+      "description": "当事人之间签订合同或协议",
+      "source": "当事人",
+      "target": "合同"
+    },
+    {
+      "name": "交货",
+      "description": "卖方向买方交付货物",
+      "source": "当事人",
+      "target": "当事人"
+    },
+    {
+      "name": "付款",
+      "description": "买方向卖方支付货款",
+      "source": "当事人",
+      "target": "当事人"
+    },
+    {
+      "name": "欠款",
+      "description": "买方拖欠卖方货款",
+      "source": "当事人",
+      "target": "当事人"
+    },
+    {
+      "name": "担保",
+      "description": "第三人为债务提供保证担保",
+      "source": "当事人",
+      "target": "当事人"
+    },
+    {
+      "name": "催款",
+      "description": "卖方向买方催收货款",
+      "source": "当事人",
+      "target": "当事人"
+    },
+    {
+      "name": "违约",
+      "description": "一方违反合同约定",
+      "source": "当事人",
+      "target": "当事人"
+    },
+    {
+      "name": "起诉",
+      "description": "一方向法院提起诉讼",
+      "source": "当事人",
+      "target": "当事人"
+    },
+    {
+      "name": "涉及金额",
+      "description": "事件涉及的金额",
+      "source": "事件",
+      "target": "金额"
+    },
+    {
+      "name": "发生于",
+      "description": "事件发生的日期",
+      "source": "事件",
+      "target": "日期"
+    },
+    {
+      "name": "涉及货物",
+      "description": "事件涉及的货物",
+      "source": "事件",
+      "target": "货物"
+    },
+    {
+      "name": "涉及合同",
+      "description": "事件涉及的合同",
+      "source": "事件",
+      "target": "合同"
+    }
+  ]
+}

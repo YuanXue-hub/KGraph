@@ -1,0 +1,12 @@
+cffi==2.1.1
+charset-normalizer==3.5.1
+cryptography==50.0.1
+pdfminer-six==20260107
+pdfplumber==0.11.10
+pillow==12.3.0
+pycparser==3.0
+pyparsing==3.3.2
+pypdf==6.19.0
+pypdfium2==5.13.0
+rdflib==7.6.0
+reportlab==5.0.1

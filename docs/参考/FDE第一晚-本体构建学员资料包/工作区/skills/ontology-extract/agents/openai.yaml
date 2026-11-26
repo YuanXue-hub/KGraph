@@ -1,0 +1,4 @@
+interface:
+  display_name: "知识抽取"
+  short_description: "依据本体方案解析多种资料，抽取可溯源的事实并处理实体对齐和歧义"
+  default_prompt: "使用 $ontology-extract，按已有本体方案解析输入资料，输出带证据的事实记录和抽取报告。"

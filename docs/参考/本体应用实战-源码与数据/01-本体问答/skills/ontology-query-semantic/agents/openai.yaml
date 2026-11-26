@@ -1,0 +1,4 @@
+interface:
+  display_name: "语义检索与图扩展"
+  short_description: "使用可用的向量检索能力召回相关实体，再沿图关系核对事实依据。"
+  default_prompt: "使用 $ontology-query-semantic 读取我提供的本体文件，回答问题并给出真实查询依据。"

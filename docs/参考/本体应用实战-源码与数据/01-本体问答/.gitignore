@@ -1,0 +1,6 @@
+.venv/
+.cache/
+业务本体.owl
+__pycache__/
+**/__pycache__/
+*.pyc
