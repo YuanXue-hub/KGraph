@@ -472,12 +472,12 @@
             remote
             reserve-keyword
             placeholder="搜索并选择起点实体"
-            :remote-method="searchEntitiesForRelation"
-            :loading="neoRelationEntityLoading"
+            :remote-method="(kw: string) => searchEntitiesForRelation(kw, 'source')"
+            :loading="neoRelationSourceLoading"
             style="width: 100%"
           >
             <el-option
-              v-for="e in neoRelationEntityOptions"
+              v-for="e in neoRelationSourceOptions"
               :key="e.elementId"
               :label="`${e.name}（${e.type || '未分类'}）`"
               :value="e.elementId"
@@ -491,12 +491,12 @@
             remote
             reserve-keyword
             placeholder="搜索并选择终点实体"
-            :remote-method="searchEntitiesForRelation"
-            :loading="neoRelationEntityLoading"
+            :remote-method="(kw: string) => searchEntitiesForRelation(kw, 'target')"
+            :loading="neoRelationTargetLoading"
             style="width: 100%"
           >
             <el-option
-              v-for="e in neoRelationEntityOptions"
+              v-for="e in neoRelationTargetOptions"
               :key="e.elementId"
               :label="`${e.name}（${e.type || '未分类'}）`"
               :value="e.elementId"
@@ -617,8 +617,10 @@ const neoRelationRules: FormRules = {
   targetNodeId: [{ required: true, message: '请选择终点实体', trigger: 'change' }],
   relationType: [{ required: true, message: '请输入关系类型', trigger: 'blur' }]
 }
-const neoRelationEntityOptions = ref<NeoEntity[]>([])
-const neoRelationEntityLoading = ref(false)
+const neoRelationSourceOptions = ref<NeoEntity[]>([])
+const neoRelationSourceLoading = ref(false)
+const neoRelationTargetOptions = ref<NeoEntity[]>([])
+const neoRelationTargetLoading = ref(false)
 
 // ===== 新建模型对话框 =====
 const addDialog = ref(false)
@@ -1229,14 +1231,17 @@ async function deleteNeoRelation(row: NeoRelation) {
 
 function openAddNeoRelation() {
   neoRelationForm.value = { sourceNodeId: '', targetNodeId: '', relationType: '' }
-  neoRelationEntityOptions.value = []
+  neoRelationSourceOptions.value = []
+  neoRelationTargetOptions.value = []
   neoRelationDialog.value = true
-  searchEntitiesForRelation('')
+  searchEntitiesForRelation('', 'source')
+  searchEntitiesForRelation('', 'target')
 }
 
-async function searchEntitiesForRelation(keyword: string) {
+async function searchEntitiesForRelation(keyword: string, which: 'source' | 'target') {
   if (!selectedModel.value) return
-  neoRelationEntityLoading.value = true
+  if (which === 'source') neoRelationSourceLoading.value = true
+  else neoRelationTargetLoading.value = true
   try {
     const res = await entityNeo4jApi.list({
       modelId: selectedModel.value.id,
@@ -1244,9 +1249,12 @@ async function searchEntitiesForRelation(keyword: string) {
       pageNum: 1,
       pageSize: 50
     })
-    neoRelationEntityOptions.value = (res.data?.records || []) as NeoEntity[]
+    const records = (res.data?.records || []) as NeoEntity[]
+    if (which === 'source') neoRelationSourceOptions.value = records
+    else neoRelationTargetOptions.value = records
   } finally {
-    neoRelationEntityLoading.value = false
+    if (which === 'source') neoRelationSourceLoading.value = false
+    else neoRelationTargetLoading.value = false
   }
 }
 

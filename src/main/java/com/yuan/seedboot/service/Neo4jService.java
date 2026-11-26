@@ -687,7 +687,7 @@ public class Neo4jService {
 
     /** 关系系统字段，不允许通过属性接口修改/删除 */
     private static final Set<String> RELATION_SYSTEM_FIELDS = Set.of(
-            "type", "modelId", "createTime", "elementId", "relationType",
+            "type", "modelId", "createTime", "updateTime", "elementId", "relationType",
             "startNodeElementId", "endNodeElementId", "sourceName", "targetName");
 
     /**
