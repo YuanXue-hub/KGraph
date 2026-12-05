@@ -29,7 +29,7 @@
         </div>
         <div class="toolbar-right">
           <el-button :icon="Refresh" circle @click="loadList" />
-          <el-button type="primary" :icon="Plus" @click="openAdd">新增语料</el-button>
+          <el-button type="primary" @click="openAdd">新增语料</el-button>
         </div>
       </div>
 
@@ -252,7 +252,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules, type UploadInstance } from 'element-plus'
 import {
-  Plus, Edit, Delete, View, Search, Refresh, RefreshRight,
+  Edit, Delete, View, Search, Refresh, RefreshRight,
   Document, EditPen, Upload, UploadFilled, Tickets, Loading, WarningFilled
 } from '@element-plus/icons-vue'
 import { projectApi, corpusApi } from '@/api'

@@ -52,12 +52,11 @@
             <el-icon><Share /></el-icon>
             <span>图谱模型管理</span>
           </el-menu-item>
+          <el-menu-item index="/ontology">
+            <el-icon><Notebook /></el-icon>
+            <span>本体模型管理</span>
+          </el-menu-item>
         </el-sub-menu>
-
-        <el-menu-item index="/ontology">
-          <el-icon><Connection /></el-icon>
-          <span>本体管理</span>
-        </el-menu-item>
 
         <el-menu-item index="/corpus">
           <el-icon><Document /></el-icon>
@@ -106,7 +105,10 @@
             <Fold v-if="!isCollapse" />
             <Expand v-else />
           </el-icon>
-          <span class="header-greeting">{{ greeting }}</span>
+          <span class="header-greeting">
+            {{ greeting }}
+            <img class="greeting-icon" :src="greetingIcon" alt="" />
+          </span>
         </div>
         <div class="header-right">
           <el-dropdown @command="handleCommand">
@@ -144,6 +146,10 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox, ElMessage } from 'element-plus'
 import { useUserStore } from '@/stores/user'
 import KgLogo from '@/components/KgLogo.vue'
+import greetingMorning from '@/assets/icons/greeting-morning.svg'
+import greetingNoon from '@/assets/icons/greeting-noon.svg'
+import greetingAfternoon from '@/assets/icons/greeting-afternoon.svg'
+import greetingNight from '@/assets/icons/greeting-night.svg'
 
 const route = useRoute()
 const router = useRouter()
@@ -166,6 +172,16 @@ const greeting = computed(() => {
   else if (h >= 18 || h < 6) period = '晚上好'
   const name = userStore.userInfo?.userName || userStore.userInfo?.userAccount || ''
   return name ? `${period}，${name}` : period
+})
+
+// 问候语图标：随时间动态变化（早上日出 / 中午太阳 / 下午多云 / 晚上月亮）
+const greetingIcon = computed(() => {
+  void nowTick.value
+  const h = new Date().getHours()
+  if (h >= 18 || h < 6) return greetingNight
+  if (h >= 12 && h < 14) return greetingNoon
+  if (h >= 14 && h < 18) return greetingAfternoon
+  return greetingMorning
 })
 
 onMounted(() => {
@@ -421,10 +437,19 @@ async function handleCommand(command: string) {
 }
 
 .header-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 14px;
   font-weight: 500;
   color: var(--text-2);
   letter-spacing: 0.3px;
+}
+
+.greeting-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
 .header-right {

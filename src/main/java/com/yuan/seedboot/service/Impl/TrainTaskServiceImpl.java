@@ -63,8 +63,8 @@ public class TrainTaskServiceImpl extends ServiceImpl<TrainTaskMapper, TrainTask
         boolean saved = this.save(trainTask);
         ThrowUtils.throwIf(!saved, ErrorCode.OPERATION_ERROR, "创建训练任务失败");
 
-        // 创建完成后自动开始训练
-        return startTrain(trainTask.getId());
+        // 创建与训练分离：仅创建任务（未开始），训练由 /trainTask/start 触发
+        return trainTask;
     }
 
     @Override
@@ -93,6 +93,7 @@ public class TrainTaskServiceImpl extends ServiceImpl<TrainTaskMapper, TrainTask
             trainConfig.put("architecture", trainTask.getArchitecture());
             trainConfig.put("epochs", trainTask.getEpochs());
             trainConfig.put("version", trainTask.getVersion());
+            trainConfig.put("modelVersion", "train_" + trainTask.getId());
 
             JSONObject resp = pythonServiceClient.train(annotationData, trainConfig, null);
 

@@ -1,6 +1,6 @@
 # KGraph 优化方案（基于 Case Study 真实缺陷）
 
-> 输入：`docs/case_study/contract_dispute_001/`（7 份卷宗、176,596 tokens、698s 真实抽取结果）
+> 输入：`docs/02-数据与案例/case_study/contract_dispute_001/`（7 份卷宗、176,596 tokens、698s 真实抽取结果）
 > 原则：**不补边、不改因果、不改写原文字面值**；所有优化只做「确定性校验 + 显式映射 + 可审计标记」。
 > 全部数字可由 `python3 build_case_view.py` 重算，见 `metrics.json` / `quality_findings.json`。
 
@@ -479,8 +479,8 @@ test_rebuild_stage1_uses_evidence_text()    # 修 `_rebuild_stage1`
 ### 9.2 端到端回归（Case Study 作为金标准）
 
 ```bash
-python3 docs/case_study/contract_dispute_001/build_case_view.py
-python3 docs/case_study/contract_dispute_001/render_case_study.py
+python3 docs/02-数据与案例/case_study/contract_dispute_001/build_case_view.py
+python3 docs/02-数据与案例/case_study/contract_dispute_001/render_case_study.py
 # 新增 assert_metrics.py：断言值改写=0、货物 12/12、关键事实 10/10、证据 100%
 ```
 
@@ -519,7 +519,7 @@ quality:
 
 ```bash
 # 1) 重算 Case Study 指标（无需重新调用 LLM，直接读 raw/*.json）
-cd docs/case_study/contract_dispute_001
+cd docs/02-数据与案例/case_study/contract_dispute_001
 python3 build_case_view.py
 python3 render_case_study.py
 

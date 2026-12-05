@@ -5,9 +5,7 @@
       <div class="ontology-list-panel">
         <div class="panel-header">
           <span>本体列表</span>
-          <el-button type="primary" size="small" @click="showAddOntologyDialog">
-            <el-icon><Plus /></el-icon>新建
-          </el-button>
+          <el-button type="primary" size="small" @click="showAddOntologyDialog">新建</el-button>
         </div>
         <div class="ontology-list">
           <div
@@ -34,9 +32,7 @@
       <div class="ontology-detail-panel" v-if="currentOntologyId">
         <div class="panel-header">
           <span>{{ currentOntology?.name }} - 实体类型</span>
-          <el-button type="primary" size="small" @click="showAddEntityDialog">
-            <el-icon><Plus /></el-icon>新增实体类型
-          </el-button>
+          <el-button type="primary" size="small" @click="showAddEntityDialog">新增实体类型</el-button>
         </div>
         <el-table :data="entityTypes" size="small" stripe>
           <el-table-column prop="entityName" label="类型名称" width="120" />
@@ -56,9 +52,7 @@
 
         <div class="panel-header" style="margin-top: 20px">
           <span>关系类型</span>
-          <el-button type="primary" size="small" @click="showAddRelationDialog">
-            <el-icon><Plus /></el-icon>新增关系类型
-          </el-button>
+          <el-button type="primary" size="small" @click="showAddRelationDialog">新增关系类型</el-button>
         </div>
         <el-table :data="relationTypes" size="small" stripe>
           <el-table-column prop="relationName" label="谓词" width="110" />

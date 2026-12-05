@@ -118,6 +118,16 @@ class TrainConfig(BaseModel):
     validationSplit: float = 0.2
     gradClip: float = 5.0
     randomSeed: int = 42
+    # 模型版本目录名（train_<taskId>），须透传至训练器以便落盘与推理版本对齐
+    modelVersion: Optional[str] = None
+    # 兼容 Java 侧附带的数据集名与任务版本号
+    dataset: Optional[str] = None
+    version: Optional[str] = None
+    # BERT 系列预训练模型配置
+    bertModelName: Optional[str] = "hfl/rbt3"
+    maxSeqLen: Optional[int] = 128
+    warmupRatio: Optional[float] = 0.1
+    useCrf: Optional[bool] = False
 
 
 class TrainRequest(BaseModel):

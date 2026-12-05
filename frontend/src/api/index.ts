@@ -131,8 +131,8 @@ export const modelApi = {
   copy(data: { id: number | string; newModelName: string; newVersion?: number }) {
     return request({ url: '/model/copy', method: 'post', data })
   },
-  list(projectId?: number | string) {
-    return request({ url: '/model/list', method: 'get', params: { projectId, pageNum: 1, pageSize: 100 } })
+  list(projectId?: number | string, pageNum = 1, pageSize = 100) {
+    return request({ url: '/model/list', method: 'get', params: { projectId, pageNum, pageSize } })
   },
   detail(modelId: number | string) {
     return request({ url: '/model/detail', method: 'get', params: { modelId } })
@@ -546,6 +546,15 @@ export const extractionApi = {
   }) {
     return request({ url: '/extraction/structure', method: 'post', data })
   },
+  autoMap(data: {
+    columns: string[]
+    previewRows?: Record<string, string>[]
+    entityTypes?: string[]
+    relationTypes?: Array<{ relationName: string; sourceEntityName?: string; targetEntityName?: string }>
+    llmModelId?: number
+  }) {
+    return request({ url: '/extraction/structure/auto-map', method: 'post', data, timeout: 60000 })
+  },
   list(params: { projectId?: number | string; extractionType?: string; pageNum: number; pageSize: number; sortField?: string; sortOrder?: string }) {
     return request({ url: '/extraction/list', method: 'get', params })
   },
@@ -670,6 +679,9 @@ export const trainTaskApi = {
   },
   delete(id: number | string) {
     return request({ url: '/trainTask/delete', method: 'post', data: { id } })
+  },
+  start(id: number | string) {
+    return request({ url: '/trainTask/start', method: 'post', data: { id } })
   }
 }
 

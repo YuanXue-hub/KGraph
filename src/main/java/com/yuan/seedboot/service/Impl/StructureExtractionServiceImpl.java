@@ -33,7 +33,7 @@ import java.util.*;
 public class StructureExtractionServiceImpl implements StructureExtractionService {
 
     private static final String TEMP_DIR = System.getProperty("java.io.tmpdir") + "/kgraph_structure/";
-    private static final int PREVIEW_ROW_COUNT = 10;
+    private static final int PREVIEW_ROW_COUNT = 100;
 
     @Resource
     private Driver neo4jDriver;

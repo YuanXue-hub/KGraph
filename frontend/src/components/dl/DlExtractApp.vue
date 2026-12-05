@@ -75,17 +75,14 @@
 
             <el-form-item label="模型架构">
               <el-select v-model="dlConfig.modelArchitecture" style="width: 100%">
-                <el-option label="BiLSTM-CRF（双向 LSTM + CRF）" value="BiLSTM-CRF" />
                 <el-option label="BERT-CRF（BERT + CRF）" value="BERT-CRF" />
-                <el-option label="SPAN-BERT（SpanBERT 抽取）" value="SPAN-BERT" />
-                <el-option label="BERT-RE（BERT 关系抽取）" value="BERT-RE" />
               </el-select>
             </el-form-item>
 
             <el-row :gutter="8">
               <el-col :span="12">
-                <el-form-item label="嵌入维度">
-                  <el-select v-model="dlConfig.embeddingDim" style="width: 100%">
+                <el-form-item label="嵌入维度" :disabled="isBertArch">
+                  <el-select v-model="dlConfig.embeddingDim" :disabled="isBertArch" style="width: 100%">
                     <el-option label="32 维" :value="32" />
                     <el-option label="64 维" :value="64" />
                     <el-option label="128 维" :value="128" />
@@ -95,6 +92,16 @@
               <el-col :span="12">
                 <el-form-item label="上下文窗口">
                   <el-input-number v-model="dlConfig.windowSize" :min="1" :max="15" style="width: 100%" />
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="最大序列长度">
+                  <el-input-number v-model="dlConfig.maxSeqLen" :min="16" :max="512" style="width: 100%" />
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="推理批大小">
+                  <el-input-number v-model="dlConfig.inferBatchSize" :min="1" :max="64" style="width: 100%" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -337,7 +344,7 @@ async function loadTrainedModels() {
       .map(t => {
         const m = parseMetrics(t.metrics)
         return {
-          label: `${t.taskName} (v${t.version}, ${t.architecture}, F1=${m?.f1?.toFixed(4) || '-'})`,
+          label: `${t.taskName} (v${t.version}, ${t.architecture}${m?.bertModelName ? '@' + m.bertModelName.replace(/^.*\//, '') : ''}, F1=${m?.f1?.toFixed(4) || '-'})`,
           value: `train_${t.id}`,
           architecture: t.architecture,
           f1: m?.f1,
@@ -351,13 +358,15 @@ async function loadTrainedModels() {
 // 当选择 DL 模型版本时，自动同步模型架构（watch 定义在 dlConfig 之后，避免 TDZ）
 const dlConfig = reactive({
   entityTypes: [...ENTITY_TYPES],
-  confidenceThreshold: 0.5,
+  confidenceThreshold: 0.1,
   maxEntities: 50,
   enableRelation: '是',
-  relationThreshold: 0.3,
+  relationThreshold: 0.1,
   windowSize: 5,
+  maxSeqLen: 128,
+  inferBatchSize: 8,
   embeddingDim: 32,
-  modelArchitecture: 'BiLSTM-CRF',
+  modelArchitecture: 'BERT-CRF',
   modelVersion: '',
 })
 
@@ -367,6 +376,8 @@ watch(() => dlConfig.modelVersion, (val) => {
     dlConfig.modelArchitecture = found.architecture
   }
 })
+
+const isBertArch = computed(() => (dlConfig.modelArchitecture || '').startsWith('BERT'))
 
 const history = ref<any[]>([])
 const historyLoading = ref(false)

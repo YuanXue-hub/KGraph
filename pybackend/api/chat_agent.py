@@ -16,7 +16,7 @@ from typing import Any, Dict, Optional
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
-from langchain_openai import ChatOpenAI
+from langchain_deepseek import ChatDeepSeek
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import StateGraph, MessagesState, START, END
 from langgraph.prebuilt import ToolNode
@@ -382,6 +382,38 @@ def _extract_content(chunk: Any) -> str:
     return ""
 
 
+def _extract_reasoning_content(chunk: Any) -> str:
+    """从流式 chunk 中提取推理模型的思考增量（reasoning_content）。
+
+    DeepSeek R1 / V4 等推理模型把思考过程放在 reasoning_content 字段，
+    与 content（最终回答）分离。langchain-openai 通常将其放入 additional_kwargs。
+    """
+    # 1. 顶层 reasoning_content 属性（部分版本直接暴露）
+    rc = getattr(chunk, "reasoning_content", None)
+    if isinstance(rc, str) and rc:
+        return rc
+
+    # 2. additional_kwargs["reasoning_content"]（langchain-openai 惯例）
+    ak = getattr(chunk, "additional_kwargs", None)
+    if isinstance(ak, dict):
+        rc = ak.get("reasoning_content") or ak.get("reasoning")
+        if isinstance(rc, str) and rc:
+            return rc
+
+    # 3. dict 结构（手写节点返回 {"messages": [...]} / {"chunk": ...} 等）
+    if isinstance(chunk, dict):
+        rc = chunk.get("reasoning_content") or chunk.get("reasoning")
+        if isinstance(rc, str) and rc:
+            return rc
+        if "chunk" in chunk:
+            return _extract_reasoning_content(chunk["chunk"])
+        msgs = chunk.get("messages", [])
+        if msgs:
+            return _extract_reasoning_content(msgs[-1])
+
+    return ""
+
+
 def _resolve_llm(config: Dict[str, Any], llm_model_id: Optional[int]) -> Dict[str, Any]:
     """解析本次问答使用的 LLM 配置：优先 llm_model 表（按 id），否则回退 config 默认。"""
     if llm_model_id:
@@ -403,8 +435,11 @@ def _resolve_llm(config: Dict[str, Any], llm_model_id: Optional[int]) -> Dict[st
 async def _stream_agent_response(config: Dict[str, Any], model_id: int, message: str, session_id: Optional[str] = None, user_id: Optional[int] = None, llm_model_id: Optional[int] = None):
     model_cfg = _resolve_llm(config, llm_model_id)
 
-    llm = ChatOpenAI(
-        model=model_cfg.get("model_name", "deepseek-chat"),
+    # 用 ChatDeepSeek（而非 ChatOpenAI）：ChatOpenAI 只保留官方 OpenAI 规范字段，
+    # 会丢弃 DeepSeek 推理模型的 reasoning_content（思考过程）。ChatDeepSeek 会将其
+    # 保留到 additional_kwargs["reasoning_content"]，供流式阶段推送思考卡片。
+    llm = ChatDeepSeek(
+        model_name=model_cfg.get("model_name", "deepseek-chat"),
         api_key=model_cfg.get("api_key"),
         base_url=model_cfg.get("base_url"),
         temperature=float(model_cfg.get("temperature", 0.3)),
@@ -468,6 +503,7 @@ async def _stream_agent_response(config: Dict[str, Any], model_id: int, message:
         thinking_streamed_len = 0   # 流式阶段实际已推送的思考字数
         answer_streamed_len = 0     # 流式阶段实际已推送的回答字数
         think_state: Optional[str] = None
+        is_reasoner_stream = False  # 推理模型（R1/V4）：思考走 reasoning_content，回答走 content
         think_tag_open = "<think>"
         think_tag_close = "</think>"
         LARGE_DELTA_THRESHOLD = 40
@@ -546,6 +582,18 @@ async def _stream_agent_response(config: Dict[str, Any], model_id: int, message:
                 except Exception:
                     pass
                 delta_text = _extract_content(raw_chunk)
+                reasoning_delta = _extract_reasoning_content(raw_chunk)
+
+                # 推理模型（DeepSeek R1/V4）：思考过程走 reasoning_content 独立通道，
+                # 与 content（最终回答）分离，直接推送到 thinking 事件。
+                if reasoning_delta:
+                    is_reasoner_stream = True
+                    if len(reasoning_delta) > LARGE_DELTA_THRESHOLD:
+                        skipped_large_thinking = (skipped_large_thinking or "") + reasoning_delta
+                    else:
+                        thinking_streamed_len += len(reasoning_delta)
+                        yield _sse_event("thinking", {"content": reasoning_delta})
+
                 if not delta_text:
                     continue
 
@@ -560,7 +608,10 @@ async def _stream_agent_response(config: Dict[str, Any], model_id: int, message:
                 think_delta = ""
                 answer_delta = ""
 
-                if think_state is not None:
+                if is_reasoner_stream:
+                    # 推理模型：思考已由 reasoning_content 通道推送，content 恒为正式回答
+                    answer_delta = delta_text
+                elif think_state is not None:
                     # 出现过 <think> 标签：本事件内拆分思考部分与回答部分
                     text = delta_text
                     if think_tag_open in text:

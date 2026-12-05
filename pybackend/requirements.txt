@@ -8,5 +8,10 @@ python-docx==1.1.2
 langchain>=1.0
 langchain-openai>=1.0
 langchain-core>=1.0
+langchain-deepseek>=1.0
 redis>=5.0
 pymysql>=1.1.0
+python-dotenv>=1.0
+torch>=2.0
+numpy>=1.24
+transformers>=4.40

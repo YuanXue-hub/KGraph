@@ -5,6 +5,7 @@
     config-title="抽取配置"
     result-title="数据预览与结果"
     history-title="抽取历史记录"
+    :show-mapping="showMapping"
   >
     <!-- 抽取配置面板头部右侧：上传文件按钮 -->
     <template #config-extra>
@@ -16,7 +17,7 @@
         accept=".csv,.xlsx,.xls"
         :disabled="!modelId"
       >
-        <el-button :icon="Upload" :disabled="!modelId" :loading="uploading">
+        <el-button :disabled="!modelId" :loading="uploading">
           上传文件
         </el-button>
       </el-upload>
@@ -47,178 +48,233 @@
             <el-option v-for="m in models" :key="m.id" :label="m.modelName" :value="m.id" />
           </el-select>
         </el-form-item>
+
+        <el-form-item label="本体模型">
+          <el-select
+            v-model="ontologyId"
+            placeholder="选择本体模型（可选）"
+            filterable
+            clearable
+            style="width: 100%"
+            @change="onOntologyChange"
+          >
+            <el-option v-for="o in ontologies" :key="o.id" :label="o.name" :value="o.id" />
+          </el-select>
+        </el-form-item>
       </el-form>
 
-      <template v-if="fileInfo && modelSchema">
-        <el-divider content-position="left">字段映射配置</el-divider>
+      <div class="config-actions">
+        <el-button size="small" class="mapping-entry-btn" :disabled="!fileInfo" @click="showMapping = !showMapping">
+          字段映射<span v-if="mappingSummary" class="mapping-entry-count">{{ mappingSummary }}</span>
+        </el-button>
+      </div>
+    </template>
 
-        <!-- 实体映射 -->
-        <div class="mapping-section">
-          <div class="section-header">
-            <h4 class="ext-section-title">实体映射</h4>
-            <el-button :icon="Plus" @click="addEntityMapping">
-              添加实体映射
-            </el-button>
-          </div>
+    <!-- 中部映射面板头部右侧：智能映射按钮 -->
+    <template #mapping-extra>
+      <el-button type="primary" class="smart-map-btn" :icon="Connection" :loading="smartMapping" :disabled="!fileInfo" title="根据列名与所选类型自动生成映射建议" @click="handleSmartMap">
+        智能映射
+      </el-button>
+    </template>
 
-          <div v-for="(em, idx) in entityMappings" :key="'e' + idx" class="mapping-block">
-            <div class="mapping-block-header">
-              <span class="mapping-index">实体映射 {{ idx + 1 }}</span>
-              <el-button text type="danger" :icon="Delete" @click="entityMappings.splice(idx, 1)" />
+    <!-- 中部横排字段映射区（点击「字段映射」后展开） -->
+    <template #mapping>
+      <div v-if="fileInfo && modelSchema" class="mapping-layout">
+        <el-row :gutter="16" class="mapping-grid">
+          <el-col :span="12">
+            <!-- 实体映射 -->
+            <div class="mapping-section">
+              <div class="section-header">
+                <h4 class="ext-section-title">实体映射</h4>
+                <el-button :icon="Plus" @click="addEntityMapping">
+                  添加实体映射
+                </el-button>
+              </div>
+
+          <div v-for="(em, idx) in entityMappings" :key="'e' + idx" class="mapping-block entity-block">
+            <div class="mapping-block-header" :class="{ 'is-collapsed': isEntityCollapsed(idx) }" @click="toggleEntity(idx)">
+              <span class="mapping-index">
+                <el-icon class="collapse-arrow" :class="{ expanded: !isEntityCollapsed(idx) }"><Right /></el-icon>
+                <i class="mapping-dot"></i>
+                <template v-if="isEntityCollapsed(idx) && em.entityTypeName && em.nameColumn">
+                  <span class="summary-type">{{ em.entityTypeName }}</span>
+                  <span class="summary-link">←</span>
+                  <span class="summary-col">{{ em.nameColumn }}</span>
+                  <span v-if="em.propertyMappings && em.propertyMappings.length" class="summary-props">{{ em.propertyMappings.length }} 属性</span>
+                </template>
+                <template v-else>实体映射 {{ idx + 1 }}</template>
+              </span>
+              <el-button text type="danger" :icon="Delete" title="删除此映射" @click.stop="entityMappings.splice(idx, 1)" />
             </div>
-            <el-row :gutter="8">
-              <el-col :span="12">
-                <el-form-item label="实体类型" label-width="80px">
+
+            <div v-show="!isEntityCollapsed(idx)" class="mapping-block-body">
+              <el-row :gutter="8">
+                <el-col :span="12">
+                  <el-form-item label="名称列" label-width="80px">
+                    <el-select v-model="em.nameColumn" placeholder="选择名称列" filterable style="width: 100%">
+                      <el-option v-for="col in fileInfo.columns" :key="col" :label="col" :value="col" />
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                  <el-form-item label="实体类型" label-width="80px">
+                    <el-select
+                      v-model="em.entityTypeName"
+                      placeholder="选择或输入实体类型"
+                      filterable
+                      allow-create
+                      default-first-option
+                      style="width: 100%"
+                      @change="onEntityTypeChange(idx)"
+                    >
+                      <el-option
+                        v-for="et in entityTypeOptions"
+                        :key="et.id"
+                        :label="et.entityName"
+                        :value="et.entityName"
+                      />
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+
+              <div v-if="em.propertyMappings && em.propertyMappings.length" class="prop-mappings">
+                <div class="prop-mappings-title">属性映射</div>
+                <div v-for="(pm, pidx) in em.propertyMappings" :key="'ep' + pidx" class="prop-row">
+                  <el-select v-model="pm.sourceColumn" placeholder="源列" filterable style="width: 42%">
+                    <el-option v-for="col in fileInfo.columns" :key="col" :label="col" :value="col" />
+                  </el-select>
+                  <el-icon class="arrow-icon"><Right /></el-icon>
                   <el-select
-                    v-model="em.entityTypeName"
-                    placeholder="选择或输入实体类型"
+                    v-model="pm.targetProperty"
+                    placeholder="选择或输入目标属性"
                     filterable
                     allow-create
                     default-first-option
-                    style="width: 100%"
-                    @change="onEntityTypeChange(idx)"
+                    style="width: 42%"
                   >
                     <el-option
-                      v-for="et in modelSchema.entityTypes"
-                      :key="et.id"
-                      :label="et.entityName"
-                      :value="et.entityName"
+                      v-for="prop in getEntityProperties(em.entityTypeName)"
+                      :key="prop.propertyName"
+                      :label="prop.propertyName"
+                      :value="prop.propertyName"
                     />
                   </el-select>
-                </el-form-item>
-              </el-col>
-              <el-col :span="12">
-                <el-form-item label="名称列" label-width="80px">
-                  <el-select v-model="em.nameColumn" placeholder="选择名称列" filterable style="width: 100%">
-                    <el-option v-for="col in fileInfo.columns" :key="col" :label="col" :value="col" />
-                  </el-select>
-                </el-form-item>
-              </el-col>
-            </el-row>
+                  <el-button text type="danger" :icon="Delete" title="删除" @click="em.propertyMappings.splice(pidx, 1)" />
+                </div>
+              </div>
+              <el-button :icon="Plus" @click="addPropertyMapping(em, idx, 'entity')">
+                添加属性映射
+              </el-button>
+            </div>
+          </div>
+            </div>
+          </el-col>
 
-            <div v-if="em.propertyMappings && em.propertyMappings.length" class="prop-mappings">
-              <div v-for="(pm, pidx) in em.propertyMappings" :key="'ep' + pidx" class="prop-row">
-                <el-select v-model="pm.sourceColumn" placeholder="源列" filterable style="width: 42%">
-                  <el-option v-for="col in fileInfo.columns" :key="col" :label="col" :value="col" />
-                </el-select>
-                <el-icon class="arrow-icon"><Right /></el-icon>
+          <el-col :span="12">
+            <!-- 关系映射 -->
+            <div class="mapping-section">
+              <div class="section-header">
+                <h4 class="ext-section-title">关系映射</h4>
+                <el-button :icon="Plus" @click="addRelationMapping">
+                  添加关系映射
+                </el-button>
+              </div>
+
+          <div v-for="(rm, idx) in relationMappings" :key="'r' + idx" class="mapping-block relation-block">
+            <div class="mapping-block-header" :class="{ 'is-collapsed': isRelationCollapsed(idx) }" @click="toggleRelation(idx)">
+              <span class="mapping-index">
+                <el-icon class="collapse-arrow" :class="{ expanded: !isRelationCollapsed(idx) }"><Right /></el-icon>
+                <i class="mapping-dot"></i>
+                <template v-if="isRelationCollapsed(idx) && rm.relationTypeName && rm.headNameColumn && rm.tailNameColumn">
+                  <span class="summary-type">{{ rm.relationTypeName }}</span>
+                  <span class="summary-link">：</span>
+                  <span class="summary-col">{{ rm.headNameColumn }}</span>
+                  <span class="summary-link">→</span>
+                  <span class="summary-col">{{ rm.tailNameColumn }}</span>
+                </template>
+                <template v-else>关系映射 {{ idx + 1 }}</template>
+              </span>
+              <el-button text type="danger" :icon="Delete" title="删除此映射" @click.stop="relationMappings.splice(idx, 1)" />
+            </div>
+
+            <div v-show="!isRelationCollapsed(idx)" class="mapping-block-body">
+              <el-form-item label="关系类型" label-width="80px">
                 <el-select
-                  v-model="pm.targetProperty"
-                  placeholder="选择或输入目标属性"
+                  v-model="rm.relationTypeName"
+                  placeholder="选择或输入关系类型"
                   filterable
                   allow-create
                   default-first-option
-                  style="width: 42%"
+                  style="width: 100%"
+                  @change="onRelationTypeSelect(idx, $event)"
                 >
                   <el-option
-                    v-for="prop in getEntityProperties(em.entityTypeName)"
-                    :key="prop.propertyName"
-                    :label="prop.propertyName"
-                    :value="prop.propertyName"
+                    v-for="rt in relationTypeOptions"
+                    :key="rt.id"
+                    :label="`${rt.relationName} (${rt.sourceEntityName} → ${rt.targetEntityName})`"
+                    :value="rt.relationName"
                   />
                 </el-select>
-                <el-button text type="danger" :icon="Delete" @click="em.propertyMappings.splice(pidx, 1)" />
-              </div>
-            </div>
-            <el-button :icon="Plus" @click="addPropertyMapping(em)">
-              添加属性映射
-            </el-button>
-          </div>
-        </div>
+              </el-form-item>
+              <el-row :gutter="8">
+                <el-col :span="12">
+                  <el-form-item label="头实体列" label-width="80px">
+                    <el-select v-model="rm.headNameColumn" placeholder="头实体名称列" filterable style="width: 100%">
+                      <el-option v-for="col in fileInfo.columns" :key="col" :label="col" :value="col" />
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                  <el-form-item label="尾实体列" label-width="80px">
+                    <el-select v-model="rm.tailNameColumn" placeholder="尾实体名称列" filterable style="width: 100%">
+                      <el-option v-for="col in fileInfo.columns" :key="col" :label="col" :value="col" />
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+              </el-row>
 
-        <el-divider />
-
-        <!-- 关系映射 -->
-        <div class="mapping-section">
-          <div class="section-header">
-            <h4 class="ext-section-title">关系映射</h4>
-            <el-button :icon="Plus" @click="addRelationMapping">
-              添加关系映射
-            </el-button>
-          </div>
-
-          <div v-for="(rm, idx) in relationMappings" :key="'r' + idx" class="mapping-block">
-            <div class="mapping-block-header">
-              <span class="mapping-index">关系映射 {{ idx + 1 }}</span>
-              <el-button text type="danger" :icon="Delete" @click="relationMappings.splice(idx, 1)" />
-            </div>
-            <el-form-item label="关系类型" label-width="80px">
-              <el-select
-                v-model="rm.relationTypeName"
-                placeholder="选择或输入关系类型"
-                filterable
-                allow-create
-                default-first-option
-                style="width: 100%"
-                @change="onRelationTypeSelect(idx, $event)"
-              >
-                <el-option
-                  v-for="rt in modelSchema.relationTypes"
-                  :key="rt.id"
-                  :label="`${rt.relationName} (${rt.sourceEntityName} → ${rt.targetEntityName})`"
-                  :value="rt.relationName"
-                />
-              </el-select>
-            </el-form-item>
-            <el-row :gutter="8">
-              <el-col :span="12">
-                <el-form-item label="头实体列" label-width="80px">
-                  <el-select v-model="rm.headNameColumn" placeholder="头实体名称列" filterable style="width: 100%">
+              <div v-if="rm.propertyMappings && rm.propertyMappings.length" class="prop-mappings">
+                <div class="prop-mappings-title">属性映射</div>
+                <div v-for="(pm, pidx) in rm.propertyMappings" :key="'rp' + pidx" class="prop-row">
+                  <el-select v-model="pm.sourceColumn" placeholder="源列" filterable style="width: 42%">
                     <el-option v-for="col in fileInfo.columns" :key="col" :label="col" :value="col" />
                   </el-select>
-                </el-form-item>
-              </el-col>
-              <el-col :span="12">
-                <el-form-item label="尾实体列" label-width="80px">
-                  <el-select v-model="rm.tailNameColumn" placeholder="尾实体名称列" filterable style="width: 100%">
-                    <el-option v-for="col in fileInfo.columns" :key="col" :label="col" :value="col" />
+                  <el-icon class="arrow-icon"><Right /></el-icon>
+                  <el-select
+                    v-model="pm.targetProperty"
+                    placeholder="选择或输入目标属性"
+                    filterable
+                    allow-create
+                    default-first-option
+                    style="width: 42%"
+                  >
+                    <el-option
+                      v-for="prop in getRelationProperties(rm.relationTypeName)"
+                      :key="prop.propertyName"
+                      :label="prop.propertyName"
+                      :value="prop.propertyName"
+                    />
                   </el-select>
-                </el-form-item>
-              </el-col>
-            </el-row>
-
-            <div v-if="rm.propertyMappings && rm.propertyMappings.length" class="prop-mappings">
-              <div v-for="(pm, pidx) in rm.propertyMappings" :key="'rp' + pidx" class="prop-row">
-                <el-select v-model="pm.sourceColumn" placeholder="源列" filterable style="width: 42%">
-                  <el-option v-for="col in fileInfo.columns" :key="col" :label="col" :value="col" />
-                </el-select>
-                <el-icon class="arrow-icon"><Right /></el-icon>
-                <el-select
-                  v-model="pm.targetProperty"
-                  placeholder="选择或输入目标属性"
-                  filterable
-                  allow-create
-                  default-first-option
-                  style="width: 42%"
-                >
-                  <el-option
-                    v-for="prop in getRelationProperties(rm.relationTypeName)"
-                    :key="prop.propertyName"
-                    :label="prop.propertyName"
-                    :value="prop.propertyName"
-                  />
-                </el-select>
-                <el-button text type="danger" :icon="Delete" @click="rm.propertyMappings.splice(pidx, 1)" />
+                  <el-button text type="danger" :icon="Delete" title="删除" @click="rm.propertyMappings.splice(pidx, 1)" />
+                </div>
               </div>
+              <el-button :icon="Plus" @click="addPropertyMapping(rm, idx, 'relation')">
+                添加属性映射
+              </el-button>
             </div>
-            <el-button :icon="Plus" @click="addPropertyMapping(rm)">
-              添加属性映射
-            </el-button>
           </div>
+            </div>
+          </el-col>
+        </el-row>
+
+        <div class="mapping-footer">
+          <el-button type="primary" :loading="extracting" :disabled="!canExtract" @click="handleExtract">
+            完成
+          </el-button>
         </div>
-
-        <el-divider />
-
-        <el-button
-          type="primary"
-          :loading="extracting"
-          :disabled="!canExtract"
-          @click="handleExtract"
-          class="ext-btn-action"
-        >
-          开始抽取
-        </el-button>
-      </template>
+      </div>
+      <el-empty v-else description="上传文件后可配置字段映射" :image-size="80" />
     </template>
 
     <!-- 数据预览与结果头部右侧：抽取结束后显示统计标签 -->
@@ -236,8 +292,8 @@
 
       <div v-else class="ext-result">
         <div v-if="fileInfo" class="ext-preview-box">
-          <h4 class="ext-section-title">数据预览（前 {{ fileInfo.previewRows.length }} 行 / 共 {{ fileInfo.totalRows }} 行）</h4>
-          <el-table :data="fileInfo.previewRows" border size="small" max-height="260" style="width: 100%">
+          <h4 class="ext-section-title">数据预览（共 {{ fileInfo.totalRows }} 行<template v-if="fileInfo.previewRows.length < fileInfo.totalRows">，展示前 {{ fileInfo.previewRows.length }} 行</template>）</h4>
+          <el-table :data="pagedPreviewRows" border size="small" style="width: 100%">
             <el-table-column
               v-for="col in fileInfo.columns"
               :key="col"
@@ -247,6 +303,15 @@
               show-overflow-tooltip
             />
           </el-table>
+          <el-pagination
+            v-if="fileInfo.previewRows.length > previewPageSize"
+            v-model:current-page="previewPage"
+            class="ext-preview-pagination"
+            :page-size="previewPageSize"
+            :total="fileInfo.previewRows.length"
+            layout="prev, pager, next, jumper"
+            small
+          />
         </div>
 
         <div v-if="result" class="ext-result-box">
@@ -341,11 +406,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import type { UploadRequestOptions } from 'element-plus'
-import { Upload, Plus, Delete, Right, Refresh } from '@element-plus/icons-vue'
-import { projectApi, modelApi, extractionApi } from '@/api'
+import { Plus, Delete, Right, Refresh, Connection } from '@element-plus/icons-vue'
+import { projectApi, modelApi, ontologyApi, extractionApi } from '@/api'
 import { exportExtractionTask } from '@/utils/export'
 import ExtractionLayout from '@/components/ExtractionLayout.vue'
 
@@ -363,6 +428,13 @@ interface RelationType {
 interface ModelSchema {
   entityTypes: EntityType[]
   relationTypes: RelationType[]
+}
+interface OntologyEntityType { id: number | string; entityName: string }
+interface OntologyRelationType {
+  id: number | string
+  relationName: string
+  sourceEntityTypeId?: number | string
+  targetEntityTypeId?: number | string
 }
 interface FileInfo {
   fileKey: string
@@ -410,10 +482,25 @@ const models = ref<ModelInfo[]>([])
 const projectId = ref<number | string | undefined>()
 const modelId = ref<number | string | undefined>()
 const modelSchema = ref<ModelSchema | null>(null)
+const ontologies = ref<{ id: number | string; name: string }[]>([])
+const ontologyId = ref<number | string | undefined>()
+const ontologyEntityTypes = ref<OntologyEntityType[]>([])
+const ontologyRelationTypes = ref<OntologyRelationType[]>([])
 const uploading = ref(false)
 const fileInfo = ref<FileInfo | null>(null)
 const extracting = ref(false)
+const smartMapping = ref(false)
+const showMapping = ref(false)
+const collapsedEntities = reactive(new Set<number>())
+const collapsedRelations = reactive(new Set<number>())
 const result = ref<{ entities: number; relations: number; failed: number; costTime?: number } | null>(null)
+const previewPage = ref(1)
+const previewPageSize = 5
+const pagedPreviewRows = computed(() => {
+  const rows = fileInfo.value?.previewRows || []
+  const start = (previewPage.value - 1) * previewPageSize
+  return rows.slice(start, start + previewPageSize)
+})
 
 const entityMappings = ref<EntityMapping[]>([])
 const relationMappings = ref<RelationMapping[]>([])
@@ -431,12 +518,75 @@ const canExtract = computed(() => {
   return entityMappings.value.length > 0 || relationMappings.value.length > 0
 })
 
+const mappingSummary = computed(() => {
+  const e = entityMappings.value.filter(m => m.entityTypeName && m.nameColumn).length
+  const r = relationMappings.value.filter(m => m.relationTypeName && m.headNameColumn && m.tailNameColumn).length
+  const parts: string[] = []
+  if (e) parts.push(`${e} 实体`)
+  if (r) parts.push(`${r} 关系`)
+  return parts.join(' · ')
+})
+
+const useOntology = computed(() => !!ontologyId.value)
+
+const entityNameMap = computed<Record<string, string>>(() => {
+  const map: Record<string, string> = {}
+  for (const et of ontologyEntityTypes.value) {
+    map[String(et.id)] = et.entityName
+  }
+  return map
+})
+
+const entityTypeOptions = computed<EntityType[]>(() => {
+  if (useOntology.value) {
+    return ontologyEntityTypes.value.map(et => ({ id: et.id, entityName: et.entityName }))
+  }
+  return modelSchema.value?.entityTypes || []
+})
+
+const relationTypeOptions = computed<RelationType[]>(() => {
+  if (useOntology.value) {
+    const nameMap = entityNameMap.value
+    return ontologyRelationTypes.value.map(rt => ({
+      id: rt.id,
+      relationName: rt.relationName,
+      sourceEntityName: nameMap[String(rt.sourceEntityTypeId)] || '任意',
+      targetEntityName: nameMap[String(rt.targetEntityTypeId)] || '任意',
+    }))
+  }
+  return modelSchema.value?.relationTypes || []
+})
+
 const extractResultEntities = computed<ResultEntity[]>(() => extractResultData.value?.entities || [])
 const extractResultRelations = computed<ResultRelation[]>(() => extractResultData.value?.relations || [])
 
 async function loadProjects() {
   const res = await projectApi.list({ pageNum: 1, pageSize: 100 })
   projects.value = res.data?.records || res.data || []
+}
+
+async function loadOntologies() {
+  const res = await ontologyApi.list()
+  ontologies.value = res.data || []
+}
+
+async function onOntologyChange() {
+  ontologyEntityTypes.value = []
+  ontologyRelationTypes.value = []
+  // 类型来源切换后，旧的映射已失效
+  entityMappings.value = []
+  relationMappings.value = []
+  if (!ontologyId.value) return
+  try {
+    const [etRes, rtRes] = await Promise.all([
+      ontologyApi.entityTypes(ontologyId.value),
+      ontologyApi.relationTypes(ontologyId.value),
+    ])
+    ontologyEntityTypes.value = etRes.data || []
+    ontologyRelationTypes.value = rtRes.data || []
+  } catch {
+    ElMessage.warning('获取本体类型失败')
+  }
 }
 
 async function onProjectChange() {
@@ -477,6 +627,7 @@ async function handleUpload(options: UploadRequestOptions) {
   try {
     const res = await extractionApi.structureParse(file)
     fileInfo.value = res.data
+    previewPage.value = 1
     ElMessage.success(`文件解析成功，共 ${res.data.totalRows} 行`)
   } catch {
     ElMessage.error('文件上传解析失败')
@@ -494,13 +645,75 @@ function clearFile() {
 }
 
 function getEntityProperties(entityTypeName: string): EntityProperty[] {
+  if (useOntology.value) return [] // 本体实体类型无属性定义，属性名由用户自由输入
   const et = modelSchema.value?.entityTypes.find(e => e.entityName === entityTypeName)
   return et?.properties || []
 }
 
 function getRelationProperties(relationTypeName: string): EntityProperty[] {
+  if (useOntology.value) return [] // 本体关系类型无属性定义，属性名由用户自由输入
   const rt = modelSchema.value?.relationTypes.find(r => r.relationName === relationTypeName)
   return rt?.properties || []
+}
+
+async function handleSmartMap() {
+  if (!fileInfo.value) return
+  smartMapping.value = true
+  try {
+    const res = await extractionApi.autoMap({
+      columns: fileInfo.value.columns,
+      previewRows: fileInfo.value.previewRows,
+      entityTypes: entityTypeOptions.value.map(et => et.entityName),
+      relationTypes: relationTypeOptions.value.map(rt => ({
+        relationName: rt.relationName,
+        sourceEntityName: rt.sourceEntityName || '',
+        targetEntityName: rt.targetEntityName || '',
+      })),
+    })
+    const data = res.data || {}
+    entityMappings.value = (data.entityMappings || []).map((em: any) => ({
+      entityTypeName: em.entityTypeName,
+      nameColumn: em.nameColumn,
+      propertyMappings: em.propertyMappings || [],
+    }))
+    relationMappings.value = (data.relationMappings || []).map((rm: any) => {
+      const rt = relationTypeOptions.value.find(r => r.relationName === rm.relationTypeName)
+      return {
+        relationTypeName: rm.relationTypeName,
+        headNameColumn: rm.headNameColumn,
+        tailNameColumn: rm.tailNameColumn,
+        headEntityTypeName: rt?.sourceEntityName || '',
+        tailEntityTypeName: rt?.targetEntityName || '',
+        propertyMappings: [],
+      }
+    })
+    if (!entityMappings.value.length && !relationMappings.value.length) {
+      ElMessage.info('未识别出可用的映射，请手动配置')
+    } else {
+      collapsedEntities.clear()
+      collapsedRelations.clear()
+      entityMappings.value.forEach((_, i) => collapsedEntities.add(i))
+      relationMappings.value.forEach((_, i) => collapsedRelations.add(i))
+      ElMessage.success('智能映射完成，请确认后开始抽取')
+    }
+  } catch {
+    ElMessage.error('智能映射失败，请稍后重试')
+  } finally {
+    smartMapping.value = false
+  }
+}
+
+function isEntityCollapsed(idx: number) {
+  return collapsedEntities.has(idx)
+}
+function isRelationCollapsed(idx: number) {
+  return collapsedRelations.has(idx)
+}
+function toggleEntity(idx: number) {
+  collapsedEntities.has(idx) ? collapsedEntities.delete(idx) : collapsedEntities.add(idx)
+}
+function toggleRelation(idx: number) {
+  collapsedRelations.has(idx) ? collapsedRelations.delete(idx) : collapsedRelations.add(idx)
 }
 
 function addEntityMapping() {
@@ -509,6 +722,7 @@ function addEntityMapping() {
     nameColumn: '',
     propertyMappings: [],
   })
+  collapsedEntities.delete(entityMappings.value.length - 1)
 }
 
 function addRelationMapping() {
@@ -518,10 +732,13 @@ function addRelationMapping() {
     tailNameColumn: '',
     propertyMappings: [],
   })
+  collapsedRelations.delete(relationMappings.value.length - 1)
 }
 
-function addPropertyMapping(target: EntityMapping | RelationMapping) {
+function addPropertyMapping(target: EntityMapping | RelationMapping, idx: number, kind: 'entity' | 'relation') {
   target.propertyMappings.push({ sourceColumn: '', targetProperty: '' })
+  if (kind === 'entity') collapsedEntities.delete(idx)
+  else collapsedRelations.delete(idx)
 }
 
 function onEntityTypeChange(idx: number) {
@@ -529,10 +746,19 @@ function onEntityTypeChange(idx: number) {
 }
 
 function onRelationTypeSelect(idx: number, value: string) {
-  const rt = modelSchema.value?.relationTypes.find(r => r.relationName === value)
-  if (rt) {
-    relationMappings.value[idx].headEntityTypeName = rt.sourceEntityName
-    relationMappings.value[idx].tailEntityTypeName = rt.targetEntityName
+  if (useOntology.value) {
+    const nameMap = entityNameMap.value
+    const rt = ontologyRelationTypes.value.find(r => r.relationName === value)
+    if (rt) {
+      relationMappings.value[idx].headEntityTypeName = rt.sourceEntityTypeId != null ? (nameMap[String(rt.sourceEntityTypeId)] || '') : ''
+      relationMappings.value[idx].tailEntityTypeName = rt.targetEntityTypeId != null ? (nameMap[String(rt.targetEntityTypeId)] || '') : ''
+    }
+  } else {
+    const rt = modelSchema.value?.relationTypes.find(r => r.relationName === value)
+    if (rt) {
+      relationMappings.value[idx].headEntityTypeName = rt.sourceEntityName
+      relationMappings.value[idx].tailEntityTypeName = rt.targetEntityName
+    }
   }
   relationMappings.value[idx].propertyMappings = []
 }
@@ -569,6 +795,7 @@ async function handleExtract() {
     extractResultData.value = parseTaskResult(task)
     result.value = extractResultData.value.summary
     ElMessage.success('抽取完成')
+    showMapping.value = false
     fileInfo.value = null
     await loadHistory()
   } catch {
@@ -645,6 +872,7 @@ function formatTime(t?: string): string {
 
 onMounted(() => {
   loadProjects()
+  loadOntologies()
   loadHistory()
 })
 </script>
@@ -755,6 +983,29 @@ onMounted(() => {
   margin-bottom: 18px;
 }
 
+.ext-preview-pagination {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.smart-map-btn {
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+/* 禁用态与「KOS 开始抽取」按钮保持同一蓝紫渐变底色，仅去掉悬浮位移 */
+.smart-map-btn.is-disabled,
+.smart-map-btn.is-disabled:hover,
+.smart-map-btn.is-disabled:focus {
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-accent) 100%) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 2px 8px rgba(77, 107, 254, 0.25) !important;
+  transform: none !important;
+  cursor: not-allowed;
+}
+
 .ext-result-box {
   margin-top: 8px;
 }
@@ -777,12 +1028,29 @@ onMounted(() => {
 }
 
 .mapping-block {
-  padding: 16px;
+  position: relative;
+  overflow: hidden;
+  padding: 14px 16px 14px 20px;
   background: var(--bg-soft);
   border: 1px solid var(--border-2);
   border-radius: var(--r-md);
   margin-bottom: 12px;
   transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.mapping-block::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #1677ff, #4080ff);
+  opacity: 0.85;
+}
+
+.mapping-block.relation-block::before {
+  background: linear-gradient(180deg, #10b981, #34d399);
 }
 
 .mapping-block:hover {
@@ -795,12 +1063,73 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mapping-block-header.is-collapsed {
+  margin-bottom: 0;
 }
 
 .mapping-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 13px;
   font-weight: 600;
   color: var(--text-1);
+  min-width: 0;
+}
+
+.collapse-arrow {
+  font-size: 12px;
+  color: var(--text-4);
+  transition: transform var(--t-fast);
+  flex-shrink: 0;
+}
+
+.collapse-arrow.expanded {
+  transform: rotate(90deg);
+}
+
+.summary-type {
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.summary-col {
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+.summary-link {
+  font-weight: 400;
+  color: var(--text-4);
+}
+
+.summary-props {
+  margin-left: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-3);
+  background: var(--bg-card);
+  border: 1px solid var(--border-2);
+  border-radius: 999px;
+  padding: 0 8px;
+}
+
+.mapping-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1677ff;
+  flex-shrink: 0;
+}
+
+.relation-block .mapping-dot {
+  background: #10b981;
 }
 
 .prop-mappings {
@@ -809,6 +1138,24 @@ onMounted(() => {
   background: var(--bg-card);
   border: 1px dashed var(--border-1);
   border-radius: var(--r-sm);
+}
+
+.prop-mappings-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-3);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.prop-mappings-title::before {
+  content: '';
+  width: 3px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--border-1);
 }
 
 .prop-row {
@@ -834,5 +1181,35 @@ onMounted(() => {
 .ext-node-type {
   font-size: 12px;
   color: var(--text-3);
+}
+
+/* ============ 抽取配置：字段映射入口 ============ */
+.config-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  margin-left: 100px;
+}
+
+.mapping-entry-btn {
+  align-self: flex-start;
+  height: 28px !important;
+  padding: 0 12px !important;
+  font-size: 13px !important;
+}
+
+.mapping-entry-count {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+/* ============ 字段映射面板底部操作 ============ */
+.mapping-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
 }
 </style>

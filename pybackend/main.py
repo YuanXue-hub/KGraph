@@ -1,4 +1,3 @@
-import json
 import logging
 import os
 from contextlib import asynccontextmanager
@@ -20,13 +19,9 @@ from core.agent_tools import _Neo4jToolContext
 from core.graph_path import _GraphPathContext
 from core.graph_writer import GraphWriter
 from core.llm_client import LLMClient
+from utils.config_loader import load_config
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
-
-def load_config() -> dict:
-    with open(os.path.join(BASE_DIR, "config.json"), "r", encoding="utf-8") as f:
-        return json.load(f)
 
 
 @asynccontextmanager

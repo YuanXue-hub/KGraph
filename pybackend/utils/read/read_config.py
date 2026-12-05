@@ -1,5 +1,6 @@
 import json
 import os
+import sys
 
 
 class ReadConfig:
@@ -10,8 +11,10 @@ class ReadConfig:
         utils_dir = os.path.dirname(read_dir)
         project_dir = os.path.dirname(utils_dir)
         config_path = os.path.join(project_dir, "config.json")
-        with open(config_path, "r", encoding="utf-8") as f:
-            config_json = json.load(f)
+        if project_dir not in sys.path:
+            sys.path.insert(0, project_dir)
+        from utils.config_loader import load_config
+        config_json = load_config(config_path)
         return config_json.get(model_name, {})
 
     def read_prompt(self, prompt_name: str = None) -> str:

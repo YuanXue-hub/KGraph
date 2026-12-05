@@ -21,7 +21,7 @@
           <el-button :icon="Refresh" @click="loadList">刷新</el-button>
         </div>
         <div class="toolbar-right">
-          <el-button type="primary" :icon="Plus" @click="openAdd">新增模型</el-button>
+          <el-button type="primary" @click="openAdd">新增模型</el-button>
         </div>
       </div>
 
@@ -243,7 +243,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted, onBeforeUnmount, nextTick, type ComponentPublicInstance } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
-import { Plus, Refresh, Cpu, DataLine } from '@element-plus/icons-vue'
+import { Refresh, Cpu, DataLine } from '@element-plus/icons-vue'
 import * as echarts from 'echarts'
 import { llmModelApi, type LlmProvider, type LlmModelManageRow, type LlmUsageData } from '@/api'
 

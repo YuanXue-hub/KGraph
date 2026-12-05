@@ -98,6 +98,23 @@ public class ExtractionController {
         return ResultUtils.success(task);
     }
 
+    @PostMapping("/structure/auto-map")
+    @Operation(summary = "结构化抽取：LLM 智能字段映射建议（调 Python）")
+    public BaseResponse<Map<String, Object>> autoMap(@RequestBody Map<String, Object> request) {
+        ThrowUtils.throwIf(request == null, ErrorCode.PARAMS_ERROR);
+        JSONObject result = pythonServiceClient.autoMap(request);
+        // hutool 会把 JSON null 解析为 JSONNull 对象，Jackson 无法序列化；用 Jackson 重新解析还原
+        Map<String, Object> plain;
+        try {
+            plain = new com.fasterxml.jackson.databind.ObjectMapper()
+                    .readValue(result.toString(), Map.class);
+        } catch (Exception e) {
+            throw new com.yuan.seedboot.exception.BusinessException(ErrorCode.OPERATION_ERROR,
+                    "智能映射结果解析失败: " + e.getMessage());
+        }
+        return ResultUtils.success(plain);
+    }
+
     @PostMapping("/evaluate")
     @Operation(summary = "LLM 抽取质量评估（内在指标 + G-Eval 风格 LLM-as-Judge，调 Python），结果存入评估历史")
     public BaseResponse<Map<String, Object>> evaluate(@RequestBody Map<String, Object> request, HttpServletRequest httpRequest) {

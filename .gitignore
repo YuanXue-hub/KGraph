@@ -78,3 +78,8 @@ Thumbs.db
 
 # trae 临时分享目录
 .trae-html-share-packages/
+
+model_store/
+
+# trae 工具目录
+.trae/

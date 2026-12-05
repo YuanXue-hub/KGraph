@@ -284,6 +284,19 @@ public class PythonServiceClient {
     }
 
     /**
+     * 调用 Python 智能字段映射接口（LLM 根据列名 + 类型定义生成映射建议）
+     *
+     * @param payload 映射请求: {columns, previewRows, entityTypes, relationTypes, llmModelId}
+     * @return Python 响应 JSON: {entityMappings:[], relationMappings:[], tokenConsumed, duration}
+     */
+    public JSONObject autoMap(Map<String, Object> payload) {
+        if (payload == null || payload.isEmpty()) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "智能映射请求为空");
+        }
+        return doPost(pythonServiceUrl + "/api/structure/auto-map", payload, null, "AUTO_MAP");
+    }
+
+    /**
      * 通用 POST 请求封装
      */
     private JSONObject doPost(String url, Map<String, Object> payload, Long modelId, String type) {

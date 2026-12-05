@@ -41,6 +41,22 @@
       </el-col>
     </el-row>
 
+    <!-- 中部横排映射区：全宽 -->
+    <div class="ext-panel ext-panel--mapping" v-if="$slots.mapping && showMapping">
+      <div class="ext-panel-header">
+        <span class="ext-panel-title">
+          <span class="ext-bar" :style="{ background: `linear-gradient(180deg, ${themeColor}, var(--brand-accent))` }"></span>
+          {{ mappingTitle || '字段映射' }}
+        </span>
+        <div class="ext-panel-extra">
+          <slot name="mapping-extra" />
+        </div>
+      </div>
+      <div class="ext-panel-body">
+        <slot name="mapping" />
+      </div>
+    </div>
+
     <!-- 底部历史记录区：全宽 -->
     <div class="ext-panel ext-panel--history" v-if="$slots.history">
       <div class="ext-panel-header">
@@ -65,13 +81,15 @@ defineProps<{
   configTitle?: string
   resultTitle?: string
   historyTitle?: string
+  mappingTitle?: string
+  showMapping?: boolean
 }>()
 </script>
 
 <style scoped>
 .ext-layout {
   padding: 20px 24px 28px;
-  max-width: 1600px;
+  max-width: 1280px;
   margin: 0 auto;
 }
 
@@ -123,7 +141,7 @@ defineProps<{
 
 .ext-panel--config,
 .ext-panel--result {
-  min-height: 520px;
+  min-height: 420px;
 }
 
 .ext-panel-header {
@@ -163,6 +181,14 @@ defineProps<{
   padding: 20px;
   flex: 1;
   overflow: auto;
+}
+
+.ext-panel--mapping {
+  margin-bottom: 18px;
+}
+
+.ext-panel--mapping .ext-panel-body {
+  padding: 16px 20px;
 }
 
 .ext-panel--history {

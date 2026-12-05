@@ -19,7 +19,7 @@
         </div>
         <div class="toolbar-right">
           <el-button :icon="Refresh" circle @click="loadList" />
-          <el-button type="primary" :icon="Plus" @click="openAdd">新建项目</el-button>
+          <el-button type="primary" @click="openAdd">新建项目</el-button>
         </div>
       </div>
 
@@ -138,7 +138,7 @@
 import { onMounted, ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
-import { Plus, Edit, Delete, Search, Refresh, FolderOpened } from '@element-plus/icons-vue'
+import { Edit, Delete, Search, Refresh, FolderOpened } from '@element-plus/icons-vue'
 import { projectApi } from '@/api'
 
 interface Project {

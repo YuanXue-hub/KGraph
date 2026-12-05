@@ -61,7 +61,17 @@
             <el-tag size="small" type="info">占比</el-tag>
           </div>
           <div class="panel-body">
-            <div ref="pieChartRef" class="chart-box"></div>
+            <div class="pie-3d-wrap">
+              <ThreePieChart :data="pieData" :total="pieTotal" />
+              <div class="pie-legend">
+                <span v-for="d in pieData" :key="d.name" class="pie-legend-item">
+                  <i class="pie-legend-dot" :style="{ background: d.color }"></i>
+                  <span class="pie-legend-name">{{ d.name }}</span>
+                  <span class="pie-legend-value">{{ d.value }}</span>
+                </span>
+                <span v-if="!pieData.length" class="pie-legend-empty">暂无数据</span>
+              </div>
+            </div>
           </div>
         </div>
       </el-col>
@@ -99,18 +109,22 @@
           </div>
           <div class="panel-body">
             <el-table :data="recentTasks" size="small" :max-height="240">
-              <el-table-column prop="extractionType" label="类型" width="80" align="center">
+              <el-table-column prop="extractionType" label="类型" width="104" align="center">
                 <template #default="{ row }">
-                  <el-tag :type="taskTypeColor(row.extractionType)" size="small">{{ row.extractionType || 'LLM' }}</el-tag>
+                  <el-tooltip :content="taskTypeFullName(row.extractionType)" placement="top">
+                    <el-tag :type="taskTypeColor(row.extractionType)" size="small">{{ taskTypeText(row.extractionType) }}</el-tag>
+                  </el-tooltip>
                 </template>
               </el-table-column>
-              <el-table-column prop="duration" label="耗时(ms)" width="90" align="center" />
-              <el-table-column prop="status" label="状态" width="70" align="center">
+              <el-table-column prop="duration" label="耗时" width="88" align="center">
+                <template #default="{ row }">{{ formatDuration(row.duration) }}</template>
+              </el-table-column>
+              <el-table-column prop="status" label="状态" width="80" align="center">
                 <template #default="{ row }">
                   <el-tag :type="statusType(row.status)" size="small">{{ statusText(row.status) }}</el-tag>
                 </template>
               </el-table-column>
-              <el-table-column prop="createTime" label="时间" min-width="120">
+              <el-table-column prop="createTime" label="创建时间" min-width="140">
                 <template #default="{ row }">{{ formatTime(row.createTime) }}</template>
               </el-table-column>
             </el-table>
@@ -146,7 +160,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref, nextTick, defineComponent, h } from 'vue'
+import { onMounted, onBeforeUnmount, ref, computed, nextTick, defineComponent, h } from 'vue'
 import { useRouter } from 'vue-router'
 import * as echarts from 'echarts'
 import {
@@ -156,6 +170,7 @@ import {
 } from '@element-plus/icons-vue'
 import { projectApi, modelApi, corpusApi, exploreApi, extractionApi } from '@/api'
 import KgLogo from '@/components/KgLogo.vue'
+import ThreePieChart from '@/components/ThreePieChart.vue'
 
 // 自定义机器人图标组件
 const RobotIcon = defineComponent({
@@ -194,10 +209,29 @@ const extractMatrix = [
 const recentTasks = ref<any[]>([])
 const allTasks = ref<any[]>([])
 
+// 抽取方式分布数据（供 3D 饼图与图例使用）
+const pieData = computed(() => {
+  const typeMap: Record<string, number> = {}
+  allTasks.value.forEach(t => {
+    const tp = t.extractionType || 'LLM'
+    typeMap[tp] = (typeMap[tp] || 0) + 1
+  })
+  const colorMap: Record<string, string> = {
+    LLM: '#4d8dff', KOS: '#3dd06a', DL: '#9b6be6', STRUCTURE: '#ff9a45',
+  }
+  const nameMap: Record<string, string> = {
+    LLM: 'LLM 抽取', KOS: 'KOS 抽取', DL: 'DL 抽取', STRUCTURE: '结构化抽取',
+  }
+  return Object.entries(typeMap).map(([name, value]) => ({
+    name: nameMap[name] || name,
+    value,
+    color: colorMap[name] || '#86909c',
+  }))
+})
+const pieTotal = computed(() => pieData.value.reduce((s, d) => s + d.value, 0))
+
 const trendChartRef = ref<HTMLElement>()
-const pieChartRef = ref<HTMLElement>()
 let trendChart: echarts.ECharts | null = null
-let pieChart: echarts.ECharts | null = null
 
 function goTo(path: string) {
   router.push(path)
@@ -249,7 +283,6 @@ async function loadStats() {
     // 渲染图表
     await nextTick()
     renderTrendChart()
-    renderPieChart()
   } finally {
     loading.value = false
   }
@@ -310,49 +343,23 @@ function renderTrendChart() {
   })
 }
 
-function renderPieChart() {
-  if (!pieChartRef.value) return
-  pieChart = echarts.init(pieChartRef.value)
-  // 抽取方式分布
-  const typeMap: Record<string, number> = {}
-  allTasks.value.forEach(t => {
-    const tp = t.extractionType || 'LLM'
-    typeMap[tp] = (typeMap[tp] || 0) + 1
-  })
-  const colorMap: Record<string, string> = {
-    LLM: '#165dff', KOS: '#00b42c', DL: '#722ed1', STRUCTURE: '#ff7d00',
-  }
-  const data = Object.entries(typeMap).map(([name, value]) => ({
-    name, value, itemStyle: { color: colorMap[name] || '#86909c' },
-  }))
-  pieChart.setOption({
-    tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
-    legend: {
-      bottom: 10,
-      icon: 'circle',
-      itemWidth: 8,
-      itemHeight: 8,
-      textStyle: { color: '#4e5969', fontSize: 12 },
-    },
-    series: [{
-      type: 'pie',
-      radius: ['45%', '70%'],
-      center: ['50%', '42%'],
-      avoidLabelOverlap: false,
-      label: { show: false },
-      labelLine: { show: false },
-      data: data.length ? data : [{ name: '暂无数据', value: 1, itemStyle: { color: '#e5e6eb' } }],
-    }],
-  })
-}
-
 function handleResize() {
   trendChart?.resize()
-  pieChart?.resize()
 }
 
 function taskTypeColor(type: string): any {
   return { DL: 'danger', KOS: 'success', STRUCTURE: 'warning' }[type] || 'primary'
+}
+function taskTypeText(type?: string): string {
+  return { STRUCTURE: 'STRUCTURE', DL: 'DL', KOS: 'KOS', LLM: 'LLM' }[type || 'LLM'] || (type || 'LLM')
+}
+function taskTypeFullName(type?: string): string {
+  return { STRUCTURE: '结构化抽取', DL: '深度学习抽取', KOS: 'KOS 抽取', LLM: 'LLM 抽取' }[type || 'LLM'] || (type || 'LLM')
+}
+function formatDuration(ms?: number): string {
+  if (ms == null || isNaN(Number(ms))) return '-'
+  const v = Number(ms)
+  return v >= 1000 ? `${(v / 1000).toFixed(1)}s` : `${v}ms`
 }
 function statusType(status: number): any {
   return { 1: 'warning', 2: 'success', 3: 'danger' }[status] || 'info'
@@ -373,7 +380,6 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
   trendChart?.dispose()
-  pieChart?.dispose()
 })
 </script>
 
@@ -561,6 +567,49 @@ onBeforeUnmount(() => {
 .chart-box {
   width: 100%;
   height: 280px;
+}
+
+.pie-3d-wrap {
+  position: relative;
+  width: 100%;
+  height: 280px;
+}
+
+.pie-legend {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  justify-content: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pie-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #4e5969;
+}
+
+.pie-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.pie-legend-value {
+  color: #1d2129;
+  font-weight: 600;
+}
+
+.pie-legend-empty {
+  font-size: 12px;
+  color: #86909c;
 }
 
 /* 通用面板 */

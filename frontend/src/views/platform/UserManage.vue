@@ -53,7 +53,7 @@
             <el-button :icon="Refresh" @click="handleReset">重置</el-button>
           </div>
           <div class="toolbar-right">
-            <el-button type="primary" :icon="Plus" @click="openAdd">新增用户</el-button>
+            <el-button type="primary" @click="openAdd">新增用户</el-button>
           </div>
         </div>
 
@@ -178,7 +178,7 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
-import { Plus, Search, Refresh, Edit, Delete, User, UserFilled, Lock } from '@element-plus/icons-vue'
+import { Search, Refresh, Edit, Delete, User, UserFilled, Lock } from '@element-plus/icons-vue'
 import { userApi } from '@/api'
 import { useUserStore } from '@/stores/user'
 

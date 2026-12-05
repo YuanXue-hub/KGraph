@@ -10,8 +10,8 @@
 """
 from __future__ import annotations
 
-import json
 import os
+import sys
 from typing import Any, Dict, List, Optional
 
 import pymysql
@@ -21,8 +21,15 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-# 复用主服务的 config.json（模型 / MySQL 连接），只读不写
-CONFIG = json.load(open(os.path.join(BASE_DIR, "..", "config.json"), encoding="utf-8"))
+# 让本脚本可独立运行时也能 import pybackend/utils 下的公共模块
+_PYBACKEND_DIR = os.path.dirname(BASE_DIR)
+if _PYBACKEND_DIR not in sys.path:
+    sys.path.insert(0, _PYBACKEND_DIR)
+
+# 复用主服务的 config.json（模型 / MySQL 连接），只读不写；${ENV_VAR} 由 config_loader 解析
+from utils.config_loader import load_config as _load_config
+
+CONFIG = _load_config(os.path.join(_PYBACKEND_DIR, "config.json"))
 
 MYSQL_CFG = CONFIG["memory"]["mysql"]
 

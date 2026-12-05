@@ -66,7 +66,7 @@
               :loading="creating"
               @click="startTraining"
             >
-              {{ creating ? '训练中...' : (currentTask.status === 'pending' ? '启动训练' : '重新训练') }}
+              {{ creating ? '训练中...' : '开始训练' }}
             </el-button>
           </div>
         </div>
@@ -82,10 +82,7 @@
           <el-col :span="6">
             <el-form-item label="模型架构">
               <el-select v-model="currentTask.config.architecture" style="width: 100%">
-                <el-option label="BiLSTM-CRF" value="BiLSTM-CRF" />
                 <el-option label="BERT-CRF" value="BERT-CRF" />
-                <el-option label="SPAN-BERT" value="SPAN-BERT" />
-                <el-option label="BERT-RE" value="BERT-RE" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -107,7 +104,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="6">
-            <el-form-item label="嵌入维度">
+            <el-form-item v-if="!isBertArch" label="嵌入维度">
               <el-select v-model="currentTask.config.embeddingDim" style="width: 100%">
                 <el-option label="32 维" :value="32" />
                 <el-option label="64 维" :value="64" />
@@ -117,8 +114,18 @@
             </el-form-item>
           </el-col>
           <el-col :span="6">
-            <el-form-item label="隐藏层维度">
+            <el-form-item v-if="!isBertArch" label="隐藏层维度">
               <el-input-number v-model="currentTask.config.hiddenDim" :min="16" :max="1024" style="width: 100%" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="6">
+            <el-form-item v-if="isBertArch" label="预训练模型">
+              <el-input v-model="currentTask.config.bertModelName" style="width: 100%" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="6">
+            <el-form-item v-if="isBertArch" label="最大序列长度">
+              <el-input-number v-model="currentTask.config.maxSeqLen" :min="16" :max="512" style="width: 100%" />
             </el-form-item>
           </el-col>
           <el-col :span="6">
@@ -284,7 +291,7 @@
     <el-dialog v-model="createDialogVisible" title="新建训练任务" width="520px">
       <el-form :model="newTask" label-width="100px">
         <el-form-item label="任务名称">
-          <el-input v-model="newTask.taskName" placeholder="如：BiLSTM-CRF 人物关系训练" />
+          <el-input v-model="newTask.taskName" placeholder="如：BERT-CRF 人物关系训练" />
         </el-form-item>
         <el-form-item label="标注任务">
           <div class="dataset-pick">
@@ -296,10 +303,7 @@
         </el-form-item>
         <el-form-item label="模型架构">
           <el-select v-model="newTask.architecture" style="width: 100%">
-            <el-option label="BiLSTM-CRF（双向 LSTM + CRF）" value="BiLSTM-CRF" />
             <el-option label="BERT-CRF（BERT + CRF）" value="BERT-CRF" />
-            <el-option label="SPAN-BERT（SpanBERT 抽取）" value="SPAN-BERT" />
-            <el-option label="BERT-RE（BERT 关系抽取）" value="BERT-RE" />
           </el-select>
         </el-form-item>
         <el-form-item label="Epoch 轮数">
@@ -334,6 +338,8 @@ interface TrainConfig {
   validationSplit: number
   gradClip: number
   randomSeed: number
+  bertModelName: string
+  maxSeqLen: number
 }
 interface TrainMetrics {
   loss: number
@@ -415,6 +421,7 @@ const annotationOptions = computed(() => annotationTasks.value.map(t => {
 const trainTasks = ref<TrainTask[]>([])
 const currentTaskId = ref<number>()
 const currentTask = computed(() => trainTasks.value.find(t => t.id === currentTaskId.value))
+const isBertArch = computed(() => (currentTask.value?.architecture || '').startsWith('BERT'))
 const trainLogs = ref<LogLine[]>([])
 const lossChartRef = ref<HTMLElement>()
 const prfChartRef = ref<HTMLElement>()
@@ -424,7 +431,7 @@ let lossChart: echarts.ECharts | null = null
 let prfChart: echarts.ECharts | null = null
 
 function statusText(s: string): string {
-  return { pending: '待训练', training: '训练中', done: '已完成', failed: '失败' }[s] || s
+  return { pending: '未开始', training: '训练中', done: '已完成', failed: '失败' }[s] || s
 }
 function statusTagType(s: string): string {
   return { pending: 'info', training: 'warning', done: 'success', failed: 'danger' }[s] || 'info'
@@ -455,7 +462,7 @@ const creating = ref(false)
 const newTask = reactive({
   taskName: '',
   annotationTaskId: undefined as (number | string) | undefined,
-  architecture: 'BiLSTM-CRF',
+  architecture: 'BERT-CRF',
   epochs: 20,
 })
 
@@ -463,7 +470,7 @@ function openCreateDialog() {
   loadAnnotationDatasets()
   newTask.taskName = ''
   newTask.annotationTaskId = annotationOptions.value[0]?.id
-  newTask.architecture = 'BiLSTM-CRF'
+  newTask.architecture = 'BERT-CRF'
   newTask.epochs = 20
   createDialogVisible.value = true
 }
@@ -513,7 +520,7 @@ function parseTrainTask(raw: any): TrainTask {
 function defaultConfig(raw: any): TrainConfig {
   return {
     dataset: raw.dataset || '-',
-    architecture: raw.architecture || 'BiLSTM-CRF',
+    architecture: raw.architecture || 'BERT-CRF',
     learningRate: 0.001,
     epochs: raw.epochs || 20,
     batchSize: 32,
@@ -524,6 +531,8 @@ function defaultConfig(raw: any): TrainConfig {
     validationSplit: 0.2,
     gradClip: 5.0,
     randomSeed: 42,
+    bertModelName: 'hfl/rbt3',
+    maxSeqLen: 128,
   }
 }
 
@@ -587,24 +596,19 @@ async function startTraining() {
   if (!currentTask.value) return
   const task = currentTask.value
   if (!task.annotationTaskId) {
-    ElMessage.warning('当前任务缺少关联标注任务，无法重新训练')
+    ElMessage.warning('当前任务缺少关联标注任务，无法开始训练')
     return
   }
   creating.value = true
   try {
-    const res = await trainTaskApi.add({
-      taskName: task.taskName + '_重训',
-      projectId: task.projectId as number,
-      annotationTaskId: task.annotationTaskId,
-      dataset: task.config.dataset,
-      architecture: task.config.architecture,
-      epochs: task.config.epochs,
-    })
+    const res = await trainTaskApi.start(task.id)
     const saved = parseTrainTask(res.data)
-    trainTasks.value.unshift(saved)
+    const idx = trainTasks.value.findIndex(x => x.id === saved.id)
+    if (idx >= 0) trainTasks.value[idx] = saved
+    else trainTasks.value.unshift(saved)
     currentTaskId.value = saved.id
     buildLogsFromHistory(saved)
-    ElMessage.success(`重新训练完成！模型已保存为 v${saved.version}`)
+    ElMessage.success(`训练完成！模型已保存为 v${saved.version}`)
     nextTick(() => { renderChart(); lossChart?.resize(); prfChart?.resize() })
     setTimeout(() => { renderChart(); lossChart?.resize(); prfChart?.resize() }, 200)
     setTimeout(() => { renderChart(); lossChart?.resize(); prfChart?.resize() }, 500)

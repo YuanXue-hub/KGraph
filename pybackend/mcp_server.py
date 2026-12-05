@@ -34,12 +34,13 @@ _THIS_DIR = Path(__file__).resolve().parent
 if str(_THIS_DIR) not in sys.path:
     sys.path.insert(0, str(_THIS_DIR))
 
-# 复用主服务的 config.json（LLM 模型连接），只读不写
+# 复用主服务的 config.json（LLM 模型连接），只读不写；${ENV_VAR} 由 config_loader 解析
 _CONFIG_PATH = _THIS_DIR / "config.json"
 if not _CONFIG_PATH.exists():
     raise FileNotFoundError(f"config.json 不存在: {_CONFIG_PATH}")
-with open(_CONFIG_PATH, encoding="utf-8") as _f:
-    CONFIG: Dict[str, Any] = json.load(_f)
+from utils.config_loader import load_config as _load_config
+
+CONFIG: Dict[str, Any] = _load_config(str(_CONFIG_PATH))
 
 # MCP Server（SDK 2.x 要求用 MCPServer，旧版 FastMCP 已被重命名）
 from mcp.server.mcpserver import MCPServer

@@ -31,12 +31,22 @@ public class TrainTaskController {
     private UserService userService;
 
     @PostMapping("/add")
-    @Operation(summary = "创建并自动开始训练（同步调用 Python，返回完整训练结果）")
+    @Operation(summary = "创建训练任务（仅创建，状态为未开始，不自动训练）")
     public BaseResponse<TrainTask> addTrainTask(@RequestBody TrainTaskAddRequest request,
                                                 HttpServletRequest httpRequest) {
         ThrowUtils.throwIf(request == null, ErrorCode.PARAMS_ERROR);
         User loginUser = userService.getLoginUser(httpRequest);
         TrainTask trainTask = trainTaskService.createTrainTask(request, loginUser);
+        return ResultUtils.success(trainTask);
+    }
+
+    @PostMapping("/start")
+    @Operation(summary = "开始训练（同步调用 Python，返回完整训练结果）")
+    public BaseResponse<TrainTask> startTrain(@RequestBody DeleteRequest request,
+                                              HttpServletRequest httpRequest) {
+        ThrowUtils.throwIf(request == null || request.getId() <= 0, ErrorCode.PARAMS_ERROR);
+        userService.getLoginUser(httpRequest);
+        TrainTask trainTask = trainTaskService.startTrain(request.getId());
         return ResultUtils.success(trainTask);
     }
 

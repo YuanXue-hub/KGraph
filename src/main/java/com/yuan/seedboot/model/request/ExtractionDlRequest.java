@@ -77,6 +77,21 @@ public class ExtractionDlRequest implements Serializable {
          * 模型架构：BiLSTM-CRF / CNN-Softmax / MLP-CRF
          */
         private String modelArchitecture = "BiLSTM-CRF";
+
+        /**
+         * 模型版本：对应训练任务 train_<taskId>，空则返回空 + 提示
+         */
+        private String modelVersion;
+
+        /**
+         * BERT 最大序列长度（默认 128）
+         */
+        private Integer maxSeqLen = 128;
+
+        /**
+         * 推理批大小（默认 8）
+         */
+        private Integer inferBatchSize = 8;
     }
 
     private static final long serialVersionUID = 1L;

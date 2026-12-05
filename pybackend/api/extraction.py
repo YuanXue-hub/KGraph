@@ -12,6 +12,7 @@ LLM / KOS / DL / 结构化是四种完全独立的抽取方法，本模块只负
 """
 from __future__ import annotations
 
+import json
 import time
 from typing import Any, Dict, Optional
 
@@ -27,6 +28,7 @@ from core.extraction_service import (
     EntityStageResult,
     extract_entities,
     extract_relations,
+    _llm_call_with_retry,
 )
 from core.extraction_validator import (
     QualityReport,
@@ -371,4 +373,144 @@ def extract_relations_api(req: RelationExtractRequest, request: Request) -> Dict
         "tokenConsumed": tok2,
         "duration": int((time.time() - t0) * 1000),
         "writeCount": {},
+    }
+
+
+# ============================================================================
+# 结构化抽取：LLM 智能字段映射（根据列名 + 类型定义生成映射建议）
+# ============================================================================
+@router.post("/api/structure/auto-map")
+def auto_map(payload: Dict[str, Any], request: Request) -> Dict[str, Any]:
+    """LLM 智能映射：根据文件列名与预定义类型，自动生成实体/关系映射建议。
+
+    入参（JSON body）：
+      columns:        文件列名列表
+      previewRows:    前若干行示例数据（可选，帮助 LLM 理解语义）
+      entityTypes:    实体类型名列表
+      relationTypes:  [{relationName, sourceEntityName, targetEntityName}] 列表
+      llmModelId:     可选，动态指定 LLM
+    返回：
+      entityMappings / relationMappings（结构与前端字段映射一致）
+    """
+    columns = [str(c) for c in (payload.get("columns") or [])]
+    preview_rows = payload.get("previewRows") or []
+    entity_types = [str(e) for e in (payload.get("entityTypes") or [])]
+    relation_types = payload.get("relationTypes") or []
+    llm_model_id = payload.get("llmModelId")
+
+    if not columns:
+        raise HTTPException(status_code=400, detail="列名为空")
+    if not entity_types and not relation_types:
+        raise HTTPException(status_code=400, detail="本体/图谱类型为空，请先选择本体模型或图谱模型")
+
+    llm_client = _pick_llm_client(request, llm_model_id)
+
+    system = (
+        "你是结构化数据字段映射专家。你的任务是根据文件列名（及其示例数据）与预定义的本体类型，"
+        "生成字段映射建议。严格只输出 JSON，不要任何解释。"
+    )
+
+    cols_desc = ", ".join(columns)
+    preview_desc = ""
+    if preview_rows:
+        try:
+            preview_desc = json.dumps(preview_rows[:3], ensure_ascii=False)
+        except Exception:
+            preview_desc = ""
+    ent_desc = ", ".join(entity_types) if entity_types else "（无实体类型）"
+    rel_desc = "（无关系类型）"
+    if relation_types:
+        rel_desc = "\n".join(
+            '- {}（{} → {}）'.format(
+                r.get("relationName"),
+                r.get("sourceEntityName") or "任意",
+                r.get("targetEntityName") or "任意",
+            )
+            for r in relation_types
+            if isinstance(r, dict)
+        )
+
+    user = (
+        "文件列名：{cols}\n\n"
+        "示例数据（前几行）：\n{preview}\n\n"
+        "可用实体类型：{entities}\n\n"
+        "可用关系类型：\n{relations}\n\n"
+        "请据此生成字段映射，严格输出如下 JSON（不要 markdown 代码块）：\n"
+        '{{"entityMappings": [{{"entityTypeName": "实体类型名", "nameColumn": "作为实体名称的列名", '
+        '"propertyMappings": [{{"sourceColumn": "源列名", "targetProperty": "目标属性名"}}]}}], '
+        '"relationMappings": [{{"relationTypeName": "关系类型名", "headNameColumn": "头实体列名", '
+        '"tailNameColumn": "尾实体列名"}}]}}\n\n'
+        "要求：\n"
+        "1. nameColumn / headNameColumn / tailNameColumn / sourceColumn 必须取自文件列名。\n"
+        "2. entityTypeName / relationTypeName 必须取自上面给出的类型清单，不要杜撰。\n"
+        "3. 只映射列名语义明确匹配的字段；无法判断的列不要强行映射。\n"
+        "4. 关系映射的 headNameColumn/tailNameColumn 应分别对应关系类型的头/尾实体。\n"
+        "5. propertyMappings 可选；若实体类型没有明确的属性列，可省略。\n"
+    ).format(
+        cols=cols_desc,
+        preview=preview_desc or "（无）",
+        entities=ent_desc,
+        relations=rel_desc,
+    )
+
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": user},
+    ]
+
+    t0 = time.time()
+    try:
+        data, tokens = _llm_call_with_retry(llm_client, messages)
+    except ValueError as e:
+        raise HTTPException(status_code=502, detail=str(e))
+
+    entity_mappings = data.get("entityMappings") or []
+    relation_mappings = data.get("relationMappings") or []
+    rel_name_set = {r.get("relationName") for r in relation_types if isinstance(r, dict)}
+
+    def _clean_em(em: Any) -> Dict[str, Any] | None:
+        if not isinstance(em, dict):
+            return None
+        name_col = em.get("nameColumn")
+        type_name = em.get("entityTypeName")
+        if not name_col or not type_name:
+            return None
+        if name_col not in columns:
+            return None
+        if entity_types and type_name not in entity_types:
+            return None
+        props = []
+        for pm in (em.get("propertyMappings") or []):
+            if not isinstance(pm, dict):
+                continue
+            sc, tp = pm.get("sourceColumn"), pm.get("targetProperty")
+            if sc and tp and sc in columns:
+                props.append({"sourceColumn": sc, "targetProperty": tp})
+        out: Dict[str, Any] = {"entityTypeName": type_name, "nameColumn": name_col}
+        if props:
+            out["propertyMappings"] = props
+        return out
+
+    def _clean_rm(rm: Any) -> Dict[str, Any] | None:
+        if not isinstance(rm, dict):
+            return None
+        rt_name = rm.get("relationTypeName")
+        head_col = rm.get("headNameColumn")
+        tail_col = rm.get("tailNameColumn")
+        if not rt_name or not head_col or not tail_col:
+            return None
+        if head_col not in columns or tail_col not in columns:
+            return None
+        if rel_name_set and rt_name not in rel_name_set:
+            return None
+        return {"relationTypeName": rt_name, "headNameColumn": head_col, "tailNameColumn": tail_col}
+
+    cleaned_em = [m for m in (_clean_em(em) for em in entity_mappings) if m]
+    cleaned_rm = [m for m in (_clean_rm(rm) for rm in relation_mappings) if m]
+
+    return {
+        "entityMappings": cleaned_em,
+        "relationMappings": cleaned_rm,
+        "tokenConsumed": tokens,
+        "duration": int((time.time() - t0) * 1000),
     }

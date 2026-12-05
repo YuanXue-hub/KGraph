@@ -1,28 +1,21 @@
 <template>
   <div class="model-page">
-    <!-- 顶部：项目选择 + 操作页签 -->
-    <div class="model-topbar">
+    <!-- 顶部：项目筛选 + 新建模型 -->
+    <div class="model-topbar" v-show="activeView === 'list'">
       <div class="topbar-left">
         <el-select
           v-model="currentProjectId"
-          placeholder="选择项目"
+          placeholder="按项目筛选"
           filterable
+          clearable
           style="width: 220px"
-          @change="loadModels"
+          @change="handleProjectChange"
         >
           <el-option v-for="p in projects" :key="p.id" :label="p.projectName" :value="p.id" />
         </el-select>
       </div>
-      <div class="topbar-tabs">
-        <div
-          v-for="tab in tabs"
-          :key="tab.name"
-          class="tab-btn"
-          :class="{ active: !tab.action && activeView === tab.name }"
-          @click="onTabClick(tab)"
-        >
-          <span>{{ tab.label }}</span>
-        </div>
+      <div class="topbar-right">
+        <el-button type="primary" @click="openAddModel">新建模型</el-button>
       </div>
     </div>
 
@@ -34,11 +27,26 @@
           :data="models"
           style="width: 100%"
           highlight-current-row
+          :header-cell-style="{ background: 'transparent' }"
           @current-change="onModelRowChange"
         >
           <el-table-column type="index" label="" width="56" align="center" />
-          <el-table-column prop="modelName" label="本体名称" min-width="160" />
-          <el-table-column prop="modelDescription" label="模型描述" min-width="200" show-overflow-tooltip />
+          <el-table-column prop="modelName" label="图谱名称" min-width="220">
+            <template #default="{ row }">
+              <div class="cell-model" @click="selectModelForManage(row)">
+                <div class="model-icon">
+                  <el-icon><Share /></el-icon>
+                </div>
+                <div class="model-info">
+                  <span class="model-name">{{ row.modelName }}</span>
+                  <span class="model-desc">{{ row.modelDescription || '暂无描述' }}</span>
+                </div>
+              </div>
+            </template>
+          </el-table-column>
+          <el-table-column label="所属项目" min-width="140" show-overflow-tooltip>
+            <template #default="{ row }">{{ projectNameMap[String(row.projectId)] || '—' }}</template>
+          </el-table-column>
           <el-table-column label="版本号" width="90" align="center">
             <template #default="{ row }">v{{ row.version ?? 1 }}</template>
           </el-table-column>
@@ -68,6 +76,17 @@
           </el-table-column>
         </el-table>
         <el-empty v-if="!modelLoading && models.length === 0" description="暂无模型，请点击「新建模型」创建" />
+        <div class="list-pagination" v-if="modelTotal > 0">
+          <el-pagination
+            v-model:current-page="modelPage"
+            v-model:page-size="modelPageSize"
+            :page-sizes="[10, 20, 50]"
+            :total="modelTotal"
+            layout="total, sizes, prev, pager, next, jumper"
+            @size-change="handleModelSizeChange"
+            @current-change="loadModels"
+          />
+        </div>
       </div>
 
       <!-- 实体管理 -->
@@ -79,13 +98,17 @@
           <div class="view-back-bar">
             <el-button size="small" :icon="Back" @click="backToList">返回模型列表</el-button>
             <span class="view-back-title">实体管理 — {{ selectedModel.modelName }}</span>
+            <div class="view-switch">
+              <el-button size="small" :type="activeView === 'object' ? 'primary' : 'default'" @click="switchManageView('object')">实体管理</el-button>
+              <el-button size="small" :type="activeView === 'relation' ? 'primary' : 'default'" @click="switchManageView('relation')">关系管理</el-button>
+            </div>
           </div>
           <div class="object-layout">
             <!-- 左侧：实体列表（Neo4j） -->
             <div class="entity-panel">
               <div class="panel-header">
                 <span class="panel-title">实体列表</span>
-                <el-button type="primary" size="small" :icon="Plus" @click="openAddNeoEntity">新增实体</el-button>
+                <el-button type="primary" size="small" @click="openAddNeoEntity">新增实体</el-button>
               </div>
               <div class="panel-search">
                 <el-input
@@ -148,7 +171,6 @@
                 <el-button
                   type="primary"
                   size="small"
-                  :icon="Plus"
                   :disabled="!selectedNeoEntity"
                   @click="openAddNeoProp"
                 >新增属性</el-button>
@@ -195,13 +217,17 @@
           <div class="view-back-bar">
             <el-button size="small" :icon="Back" @click="backToList">返回模型列表</el-button>
             <span class="view-back-title">关系管理 — {{ selectedModel.modelName }}</span>
+            <div class="view-switch">
+              <el-button size="small" :type="activeView === 'object' ? 'primary' : 'default'" @click="switchManageView('object')">实体管理</el-button>
+              <el-button size="small" :type="activeView === 'relation' ? 'primary' : 'default'" @click="switchManageView('relation')">关系管理</el-button>
+            </div>
           </div>
           <div class="object-layout">
             <!-- 左侧：关系列表（Neo4j） -->
             <div class="entity-panel">
               <div class="panel-header">
                 <span class="panel-title">关系列表</span>
-                <el-button type="primary" size="small" :icon="Plus" @click="openAddNeoRelation">新增关系</el-button>
+                <el-button type="primary" size="small" @click="openAddNeoRelation">新增关系</el-button>
               </div>
               <div class="panel-search">
                 <el-input
@@ -265,7 +291,6 @@
                 <el-button
                   type="primary"
                   size="small"
-                  :icon="Plus"
                   :disabled="!selectedNeoRelation"
                   @click="openAddNeoRelationProp"
                 >新增属性</el-button>
@@ -519,12 +544,13 @@
 import { onMounted, ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
-import { Plus, Edit, Delete, Right, Back, Search } from '@element-plus/icons-vue'
+import { Edit, Delete, Right, Back, Search } from '@element-plus/icons-vue'
 import { projectApi, modelApi, relationTypeApi, relationPropertyApi, entityNeo4jApi, relationNeo4jApi } from '@/api'
 
 interface Project { id: number | string; projectName: string }
 interface ModelInfo {
   id: number | string
+  projectId?: number | string
   modelName: string
   modelDescription: string
   version?: number
@@ -541,18 +567,19 @@ interface Property { id: number | string; propertyName: string; propertyType: st
 
 const route = useRoute()
 const projects = ref<Project[]>([])
+const projectNameMap = computed(() => {
+  const map: Record<string, string> = {}
+  projects.value.forEach((p) => (map[String(p.id)] = p.projectName))
+  return map
+})
 const currentProjectId = ref<number | string | undefined>(undefined)
 const models = ref<ModelInfo[]>([])
 const modelLoading = ref(false)
+const modelPage = ref(1)
+const modelPageSize = ref(10)
+const modelTotal = ref(0)
 const selectedModel = ref<ModelInfo | null>(null)
 const activeView = ref<'list' | 'object' | 'relation'>('list')
-
-const tabs = [
-  { name: 'add' as const, label: '新建模型', action: true },
-  { name: 'copy' as const, label: '复制模型', action: true },
-  { name: 'object' as const, label: '实体管理', action: false },
-  { name: 'relation' as const, label: '关系管理', action: false },
-]
 
 // ===== 实体类型（schema，供关系管理使用） =====
 const entityTypes = ref<EntityType[]>([])
@@ -714,23 +741,29 @@ async function loadProjects() {
   const q = route.query.projectId
   if (q) {
     currentProjectId.value = q as string
-  } else if (projects.value.length > 0) {
-    currentProjectId.value = projects.value[0].id
   }
-  if (currentProjectId.value) {
-    loadModels()
-  }
+  loadModels()
 }
 
 async function loadModels() {
-  if (!currentProjectId.value) return
   modelLoading.value = true
   try {
-    const res = await modelApi.list(currentProjectId.value)
+    const res = await modelApi.list(currentProjectId.value, modelPage.value, modelPageSize.value)
     models.value = res.data?.records || res.data || []
+    modelTotal.value = Number(res.data?.total) || models.value.length
   } finally {
     modelLoading.value = false
   }
+}
+
+function handleProjectChange() {
+  modelPage.value = 1
+  loadModels()
+}
+
+function handleModelSizeChange() {
+  modelPage.value = 1
+  loadModels()
 }
 
 async function loadModelDetail() {
@@ -804,50 +837,22 @@ function getNeoValueType(val: any): string {
   return typeof val
 }
 
-// ===== Tab 切换 =====
-function onTabClick(tab: { name: string; action: boolean }) {
-  // 新建模型、复制模型 为动作型页签，点击打开弹窗
-  if (tab.name === 'add') {
-    openAddModel()
-    return
-  }
-  if (tab.name === 'copy') {
-    if (!selectedModel.value) {
-      // 未选中模型时尝试用列表第一行
-      if (models.value.length === 0) {
-        ElMessage.warning('暂无模型可复制，请先新建模型')
-        return
-      }
-      openCopyDialog(models.value[0])
-    } else {
-      openCopyDialog(selectedModel.value)
-    }
-    return
-  }
-  // 视图型页签
-  if (tab.name === 'object') {
-    if (!selectedModel.value) {
-      ElMessage.warning('请先在模型列表中选择一个模型')
-      return
-    }
-    activeView.value = 'object'
-    loadNeoEntities(1)
-  } else if (tab.name === 'relation') {
-    if (!selectedModel.value) {
-      ElMessage.warning('请先在模型列表中选择一个模型')
-      return
-    }
-    activeView.value = 'relation'
-    loadNeoRelations(1)
-  }
-}
-
 function selectModelForManage(row: ModelInfo) {
   selectedModel.value = row
   activeView.value = 'object'
   // 加载关系管理所需的 schema + Neo4j 实体列表
   loadModelDetail()
   loadNeoEntities(1)
+}
+
+function switchManageView(view: 'object' | 'relation') {
+  if (activeView.value === view) return
+  activeView.value = view
+  if (view === 'object') {
+    loadNeoEntities(1)
+  } else {
+    loadNeoRelations(1)
+  }
 }
 
 function backToList() {
@@ -863,6 +868,10 @@ function onModelRowChange(row: ModelInfo | null) {
 
 // ===== 新建模型 =====
 function openAddModel() {
+  if (!currentProjectId.value) {
+    ElMessage.warning('请先在顶部选择项目，再新建模型')
+    return
+  }
   addForm.value = { modelName: '', version: 1, modelDescription: '' }
   addDialog.value = true
 }
@@ -880,6 +889,7 @@ async function submitAdd() {
     })
     ElMessage.success('创建成功')
     addDialog.value = false
+    modelPage.value = 1
     loadModels()
   } finally {
     addSubmitting.value = false
@@ -905,6 +915,7 @@ async function submitCopy() {
     })
     ElMessage.success('复制成功')
     copyDialog.value = false
+    modelPage.value = 1
     loadModels()
   } finally {
     copySubmitting.value = false
@@ -919,6 +930,9 @@ async function handleDelete(row: ModelInfo) {
     ElMessage.success('删除成功')
     if (selectedModel.value?.id === row.id) {
       selectedModel.value = null
+    }
+    if (models.value.length === 1 && modelPage.value > 1) {
+      modelPage.value -= 1
     }
     loadModels()
   } catch {}
@@ -1364,36 +1378,9 @@ onMounted(() => {
   background: linear-gradient(90deg, transparent, var(--border-1) 15%, var(--border-1) 85%, transparent);
 }
 
-.topbar-tabs {
-  display: flex;
-  gap: 4px;
-  background: var(--border-2);
-  padding: 3px;
-  border-radius: 10px;
-}
-
-.tab-btn {
+.topbar-right {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 16px;
-  border-radius: 7px;
-  cursor: pointer;
-  font-size: 13px;
-  color: var(--text-2);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  font-weight: 500;
-}
-
-.tab-btn:hover {
-  color: var(--brand-primary);
-}
-
-.tab-btn.active {
-  background: #fff;
-  color: var(--brand-primary);
-  font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 21, 41, 0.08);
 }
 
 /* 内容区 */
@@ -1407,22 +1394,141 @@ onMounted(() => {
   width: 100%;
 }
 
+.list-pagination {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 0 0;
+}
+
+.cell-model {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.model-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e8f3ff 0%, #eef0ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #165dff;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.cell-model:hover .model-icon {
+  background: linear-gradient(135deg, #165dff 0%, #6366f1 100%);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.model-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.model-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-1);
+  line-height: 1.4;
+  transition: color 0.2s;
+}
+
+.cell-model:hover .model-name {
+  color: #165dff;
+}
+
+.model-desc {
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.4;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* 返回栏 */
 .view-back-bar {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 14px;
-  padding: 12px 16px;
-  background: linear-gradient(135deg, #e8f3ff 0%, #eef0ff 100%);
-  border-radius: var(--r-md);
-  border: 1px solid #dbe9ff;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #f6faff 0%, #eef3ff 100%);
+  border-radius: 12px;
+  border: 1px solid #e2ebff;
+  box-shadow: 0 2px 8px rgba(22, 93, 255, 0.06);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.view-back-bar:hover {
+  border-color: #cbdcff;
+  box-shadow: 0 6px 18px rgba(22, 93, 255, 0.12);
+}
+
+.view-back-bar > :deep(.el-button) {
+  border-radius: 8px;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.view-back-bar > :deep(.el-button:hover) {
+  transform: translateX(-2px);
 }
 
 .view-back-title {
+  position: relative;
+  padding-left: 12px;
   font-size: 14px;
   font-weight: 600;
   color: var(--brand-primary);
+}
+
+.view-back-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #165dff 0%, #6366f1 100%);
+}
+
+.view-switch {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  background: #fff;
+  border: 1px solid #e2ebff;
+  border-radius: 10px;
+  box-shadow: inset 0 1px 2px rgba(22, 93, 255, 0.04);
+}
+
+.view-switch :deep(.el-button) {
+  margin-left: 0;
+  border: none;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.view-switch :deep(.el-button + .el-button) {
+  margin-left: 0;
+}
+
+.view-switch :deep(.el-button:active) {
+  transform: scale(0.96);
 }
 
 /* 对象及属性管理 — 精致双面板 */
