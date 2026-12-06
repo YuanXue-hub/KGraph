@@ -44,7 +44,7 @@
           </el-table-column>
           <el-table-column label="操作" width="120">
             <template #default="{ row }">
-              <el-button link type="primary" size="small" @click="editEntity(row)">编辑</el-button>
+              <el-button size="small" @click="editEntity(row)">编辑</el-button>
               <el-button link type="danger" size="small" @click="deleteEntity(row)">删除</el-button>
             </template>
           </el-table-column>
@@ -64,7 +64,7 @@
           </el-table-column>
           <el-table-column label="操作" width="120">
             <template #default="{ row }">
-              <el-button link type="primary" size="small" @click="editRelation(row)">编辑</el-button>
+              <el-button size="small" @click="editRelation(row)">编辑</el-button>
               <el-button link type="danger" size="small" @click="deleteRelation(row)">删除</el-button>
             </template>
           </el-table-column>

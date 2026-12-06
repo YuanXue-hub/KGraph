@@ -61,8 +61,8 @@
             <el-tag size="small" type="info">占比</el-tag>
           </div>
           <div class="panel-body">
-            <div class="pie-3d-wrap">
-              <ThreePieChart :data="pieData" :total="pieTotal" />
+            <div class="pie-wrap">
+              <div ref="pieChartRef" class="pie-chart"></div>
               <div class="pie-legend">
                 <span v-for="d in pieData" :key="d.name" class="pie-legend-item">
                   <i class="pie-legend-dot" :style="{ background: d.color }"></i>
@@ -109,7 +109,7 @@
           </div>
           <div class="panel-body">
             <el-table :data="recentTasks" size="small" :max-height="240">
-              <el-table-column prop="extractionType" label="类型" width="104" align="center">
+              <el-table-column prop="extractionType" label="类型" width="124" align="center">
                 <template #default="{ row }">
                   <el-tooltip :content="taskTypeFullName(row.extractionType)" placement="top">
                     <el-tag :type="taskTypeColor(row.extractionType)" size="small">{{ taskTypeText(row.extractionType) }}</el-tag>
@@ -170,7 +170,6 @@ import {
 } from '@element-plus/icons-vue'
 import { projectApi, modelApi, corpusApi, exploreApi, extractionApi } from '@/api'
 import KgLogo from '@/components/KgLogo.vue'
-import ThreePieChart from '@/components/ThreePieChart.vue'
 
 // 自定义机器人图标组件
 const RobotIcon = defineComponent({
@@ -232,6 +231,8 @@ const pieTotal = computed(() => pieData.value.reduce((s, d) => s + d.value, 0))
 
 const trendChartRef = ref<HTMLElement>()
 let trendChart: echarts.ECharts | null = null
+const pieChartRef = ref<HTMLElement>()
+let pieChart: echarts.ECharts | null = null
 
 function goTo(path: string) {
   router.push(path)
@@ -283,6 +284,7 @@ async function loadStats() {
     // 渲染图表
     await nextTick()
     renderTrendChart()
+    renderPieChart()
   } finally {
     loading.value = false
   }
@@ -343,8 +345,42 @@ function renderTrendChart() {
   })
 }
 
+function renderPieChart() {
+  if (!pieChartRef.value) return
+  pieChart = echarts.init(pieChartRef.value)
+  pieChart.setOption({
+    tooltip: {
+      trigger: 'item',
+      formatter: '{b}: {c} 个 ({d}%)',
+    },
+    title: {
+      text: String(pieTotal.value),
+      subtext: '抽取任务',
+      left: 'center',
+      top: 'middle',
+      textStyle: { fontSize: 26, fontWeight: 700, color: '#1d2129' },
+      subtextStyle: { fontSize: 12, color: '#86909c' },
+    },
+    series: [{
+      type: 'pie',
+      radius: ['55%', '78%'],
+      center: ['50%', '50%'],
+      avoidLabelOverlap: true,
+      itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 },
+      label: { show: false },
+      emphasis: {
+        scale: true,
+        scaleSize: 6,
+        itemStyle: { shadowBlur: 14, shadowColor: 'rgba(0,0,0,0.12)' },
+      },
+      data: pieData.value.map(d => ({ name: d.name, value: d.value, itemStyle: { color: d.color } })),
+    }],
+  })
+}
+
 function handleResize() {
   trendChart?.resize()
+  pieChart?.resize()
 }
 
 function taskTypeColor(type: string): any {
@@ -380,6 +416,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
   trendChart?.dispose()
+  pieChart?.dispose()
 })
 </script>
 
@@ -569,10 +606,15 @@ onBeforeUnmount(() => {
   height: 280px;
 }
 
-.pie-3d-wrap {
+.pie-wrap {
   position: relative;
   width: 100%;
   height: 280px;
+}
+
+.pie-chart {
+  width: 100%;
+  height: 100%;
 }
 
 .pie-legend {

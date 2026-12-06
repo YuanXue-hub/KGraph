@@ -331,6 +331,11 @@
     <!-- 新建模型对话框 -->
     <el-dialog v-model="addDialog" title="新建模型" width="480px">
       <el-form ref="addFormRef" :model="addForm" :rules="addRules" label-width="90px">
+        <el-form-item label="所属项目" prop="projectId">
+          <el-select v-model="addForm.projectId" placeholder="请选择所属项目" filterable clearable style="width: 100%">
+            <el-option v-for="p in projects" :key="p.id" :label="p.projectName" :value="p.id" />
+          </el-select>
+        </el-form-item>
         <el-form-item label="模型名称" prop="modelName">
           <el-input v-model="addForm.modelName" placeholder="请输入模型名称" />
         </el-form-item>
@@ -653,8 +658,9 @@ const neoRelationTargetLoading = ref(false)
 const addDialog = ref(false)
 const addSubmitting = ref(false)
 const addFormRef = ref<FormInstance>()
-const addForm = ref({ modelName: '', version: 1, modelDescription: '' })
+const addForm = ref({ projectId: undefined as number | string | undefined, modelName: '', version: 1, modelDescription: '' })
 const addRules: FormRules = {
+  projectId: [{ required: true, message: '请选择所属项目', trigger: 'change' }],
   modelName: [{ required: true, message: '请输入模型名称', trigger: 'blur' }],
   version: [{ required: true, message: '请输入模型版本', trigger: 'blur' }]
 }
@@ -868,11 +874,8 @@ function onModelRowChange(row: ModelInfo | null) {
 
 // ===== 新建模型 =====
 function openAddModel() {
-  if (!currentProjectId.value) {
-    ElMessage.warning('请先在顶部选择项目，再新建模型')
-    return
-  }
-  addForm.value = { modelName: '', version: 1, modelDescription: '' }
+  // 默认预选顶部当前筛选的项目，用户也可在弹窗内重新选择
+  addForm.value = { projectId: currentProjectId.value, modelName: '', version: 1, modelDescription: '' }
   addDialog.value = true
 }
 
@@ -882,7 +885,7 @@ async function submitAdd() {
   addSubmitting.value = true
   try {
     await modelApi.add({
-      projectId: currentProjectId.value!,
+      projectId: addForm.value.projectId as number | string,
       modelName: addForm.value.modelName,
       version: addForm.value.version,
       modelDescription: addForm.value.modelDescription
