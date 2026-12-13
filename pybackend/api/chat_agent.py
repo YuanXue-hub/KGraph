@@ -12,6 +12,7 @@ import logging
 import time
 import random
 import traceback
+import uuid
 from typing import Any, Dict, Optional
 
 from fastapi import APIRouter, HTTPException, Request
@@ -48,6 +49,25 @@ TITLE_WAIT_MAX_MS = 10000  # done 之后最多等多少毫秒补发 title 事件
 
 router = APIRouter()
 memory_manager = MemoryManager()
+
+
+async def _invoke_agent_tool(name: str, args: Dict[str, Any], config: Any) -> str:
+    """执行单个普通工具，并把异常转成文本回灌给模型。
+
+    工具节点内不能直接抛出工具异常：否则一次参数不合法就会让整轮问答失败，
+    模型也失去了根据错误信息自我纠正的机会。
+    """
+    tool = _TOOLS_BY_NAME.get(name)
+    if tool is None:
+        return f"未知工具：{name}"
+    try:
+        content = await tool.ainvoke(args, config=config)
+        if hasattr(content, "content"):
+            content = content.content
+        return content if isinstance(content, str) else json.dumps(content, ensure_ascii=False)
+    except Exception as e:
+        logger.warning("工具 %s 执行失败: %s", name, e)
+        return f"工具调用失败：{type(e).__name__}: {e}"
 
 SYSTEM_PROMPT = """你是一个知识图谱智能问答助手，可以查询知识图谱中的实体、关系和属性信息。
 
@@ -510,15 +530,7 @@ def _build_agent(model_cfg: Dict[str, Any], model_id: int):
                 except ValueError as e:
                     content = f"错误：{e}"
             else:
-                tool = _TOOLS_BY_NAME.get(name)
-                if tool is None:
-                    content = f"未知工具：{name}"
-                else:
-                    content = await tool.ainvoke(args, config=config)
-                    if hasattr(content, "content"):
-                        content = content.content
-                    if not isinstance(content, str):
-                        content = json.dumps(content, ensure_ascii=False)
+                content = await _invoke_agent_tool(name, args, config)
             tool_messages.append(
                 ToolMessage(content=str(content), tool_call_id=tc.get("id"), name=name,
                             additional_kwargs={"input": args})
@@ -542,21 +554,39 @@ def _build_agent(model_cfg: Dict[str, Any], model_id: int):
         decisions = list(decisions or [])
         confirmed = []
         rejected = []
-        for cand, ok in zip(candidates, decisions):
+        failed = []
+        unhandled = []
+        for idx, cand in enumerate(candidates):
             head, predicate, tail = cand.get("head"), cand.get("predicate"), cand.get("tail")
-            if ok:
-                try:
-                    create_derived_relation(state.get("model_id"), head, predicate, tail, cand.get("rule_id"))
-                except Exception as e:
-                    logger.warning("写 :DERIVED 边失败（%s --[%s]--> %s）: %s", head, predicate, tail, e)
-                confirmed.append(f"{head} --[{predicate}]--> {tail}")
+            label = f"{head} --[{predicate}]--> {tail}"
+            # 决策缺失（数组偏短）→ 明确标记为未处理，不能与拒绝混为一谈
+            ok = bool(decisions[idx]) if idx < len(decisions) else None
+            if ok is None:
+                unhandled.append(label)
+                continue
+            if not ok:
+                rejected.append(label)
+                continue
+            try:
+                written = create_derived_relation(
+                    state.get("model_id"), head, predicate, tail, cand.get("rule_id")
+                )
+            except Exception as e:
+                logger.warning("写 :DERIVED 边失败（%s --[%s]--> %s）: %s", head, predicate, tail, e)
+                written = False
+            if written:
+                confirmed.append(label)
             else:
-                rejected.append(f"{head} --[{predicate}]--> {tail}")
+                failed.append(label)
         parts = []
         if confirmed:
             parts.append("已确认写入图谱：" + "；".join(confirmed))
+        if failed:
+            parts.append("未写入（图谱中未找到对应实体）：" + "；".join(failed))
         if rejected:
             parts.append("已拒绝：" + "；".join(rejected))
+        if unhandled:
+            parts.append("未处理（未收到决策）：" + "；".join(unhandled))
         summary = "【推导关系确认结果】" + ("；".join(parts) if parts else "无变更")
         # 以 HumanMessage 注入确认结果，供模型生成最终回答时说明
         return {"messages": [HumanMessage(content=summary)], "pending_derivations": []}
@@ -1005,6 +1035,11 @@ async def delete_chat_session(session_id: str, userId: int):
     仅允许删除自己的会话（按 userId 过滤）。
     """
     affected = memory_manager.delete_memory(session_id, userId)
+    # 同步清理 LangGraph 检查点：否则中断态与历史消息会一直驻留进程内存
+    try:
+        _checkpointer.delete_thread(str(session_id))
+    except Exception as e:
+        logger.warning("清理会话检查点失败 sid=%s: %s", session_id, e)
     return {"message": f"会话 {session_id} 已删除", "affected": affected}
 
 
@@ -1152,8 +1187,13 @@ async def chat_agent_stream(req: ChatAgentRequest, request: Request):
     if not config:
         raise HTTPException(status_code=500, detail="配置未加载")
 
+    # 会话标识缺失时为本次请求生成独立标识，避免多个请求共用同一个检查点线程
+    session_id = req.sessionId
+    if not session_id or not str(session_id).strip():
+        session_id = f"anon-{uuid.uuid4().hex}"
+
     return StreamingResponse(
-        _stream_agent_response(config, req.modelId, req.message, req.sessionId, req.userId, req.llmModelId),
+        _stream_agent_response(config, req.modelId, req.message, session_id, req.userId, req.llmModelId),
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",

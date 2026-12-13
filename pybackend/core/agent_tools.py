@@ -42,13 +42,14 @@ def create_derived_relation(model_id: int, head: str, predicate: str, tail: str,
 
     now = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
     with _Neo4jToolContext.driver.session() as session:
-        session.run(
+        record = session.run(
             """
             MATCH (a:Entity {modelId: $modelId}) WHERE a.name = $head OR a.canonicalName = $head
             MATCH (b:Entity {modelId: $modelId}) WHERE b.name = $tail OR b.canonicalName = $tail
             MERGE (a)-[r:DERIVED {type: $predicate, modelId: $modelId}]->(b)
             ON CREATE SET r.createTime = $now, r.derivedFromRule = $ruleId
             SET r.updateTime = $now
+            RETURN count(r) AS matched
             """,
             modelId=model_id,
             head=head,
@@ -56,8 +57,9 @@ def create_derived_relation(model_id: int, head: str, predicate: str, tail: str,
             predicate=predicate,
             ruleId=rule_id,
             now=now,
-        )
-    return True
+        ).single()
+    # 两端实体未匹配到时不返回任何行 → 视为未写入，避免上层误报成功
+    return bool(record and record.get("matched"))
 
 
 # ==================== 工具定义 ====================

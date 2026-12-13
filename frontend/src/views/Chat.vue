@@ -887,6 +887,9 @@ async function sendMessage(text?: string) {
   sending.value = true
   startTypewriter()
 
+  // 新一轮提问：放弃尚未提交的确认（本次输入会覆盖后端中断态，卡片已无法恢复）
+  messages.value.forEach(m => { if (m.awaitingConfirm) m.awaitingConfirm = false })
+
   // 用户消息
   addMessage('user', msg)
   // 首条消息：把「待定新会话」正式插入左侧列表（DeepSeek 式），标题先用首条消息截断
@@ -1014,6 +1017,9 @@ async function sendMessage(text?: string) {
             aiMsg.derivationDecisions = aiMsg.derivations.map(() => null)
             aiMsg.awaitingConfirm = true
             interrupted = true
+            // 进入等待确认状态：解除发送锁，避免输入框与会话切换被永久禁用
+            aiMsg.streaming = false
+            sending.value = false
             scrollToBottom(false)
             break
           }
@@ -1058,6 +1064,7 @@ async function sendMessage(text?: string) {
 // 用户对推导关系候选做出确认/拒绝后，恢复被 interrupt 暂停的流式回答
 async function resumeStream(aiMsg: Message, decisions: boolean[]) {
   aiMsg.awaitingConfirm = false
+  sending.value = true
   let finished = false
   const finish = () => {
     if (finished) return
@@ -1122,6 +1129,16 @@ async function resumeStream(aiMsg: Message, decisions: boolean[]) {
             aiMsg.contentBuffer += errMsg
             break
           }
+          case 'interrupt': {
+            // 恢复阶段模型再次触发规则推理 → 重新进入等待确认，卡片需再次出现
+            aiMsg.derivations = Array.isArray(event.candidates) ? event.candidates : []
+            aiMsg.derivationDecisions = aiMsg.derivations.map(() => null)
+            aiMsg.awaitingConfirm = true
+            aiMsg.streaming = false
+            sending.value = false
+            scrollToBottom(false)
+            break
+          }
           case 'title': {
             const newTitle = String(event.title || '').trim()
             const titleSid = String(event.sessionId || '')
@@ -1148,6 +1165,10 @@ async function resumeStream(aiMsg: Message, decisions: boolean[]) {
     const err = `网络错误：${e?.message || String(e)}`
     aiMsg.content += err
     aiMsg.contentBuffer += err
+    // 提交失败：恢复等待确认状态并保留已选结果，允许用户重试
+    if (aiMsg.derivations.length > 0) {
+      aiMsg.awaitingConfirm = true
+    }
   } finally {
     finish()
   }
