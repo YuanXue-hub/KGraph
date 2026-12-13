@@ -86,7 +86,7 @@ const routes: RouteRecordRaw[] = [
         path: '/rule',
         name: 'RuleManage',
         component: () => import('@/views/RuleManage.vue'),
-        meta: { title: '规则管理' }
+        meta: { title: '规则推理' }
       },
       {
         path: '/platform/user',

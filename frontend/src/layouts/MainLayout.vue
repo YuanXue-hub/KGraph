@@ -86,6 +86,11 @@
           </el-menu-item>
         </el-sub-menu>
 
+        <el-menu-item index="/rule">
+          <el-icon class="rule-reason-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6.5 6.5 0 0 1 6.5 6.5c0 2.9-1.7 4.4-1.7 6.5H7.2C7.2 13.9 5.5 12.4 5.5 9.5A6.5 6.5 0 0 1 12 3z" /><path d="M9.5 19h5" /><path d="M10.3 21.5h3.4" /></svg></el-icon>
+          <span>规则推理</span>
+        </el-menu-item>
+
         <el-menu-item index="/explore">
           <el-icon><DataAnalysis /></el-icon>
           <span>图谱探索</span>
@@ -94,11 +99,6 @@
         <el-menu-item index="/chat">
           <el-icon><ChatDotRound /></el-icon>
           <span>智能问答</span>
-        </el-menu-item>
-
-        <el-menu-item index="/rule">
-          <el-icon><SetUp /></el-icon>
-          <span>规则管理</span>
         </el-menu-item>
       </el-menu>
     </el-aside>

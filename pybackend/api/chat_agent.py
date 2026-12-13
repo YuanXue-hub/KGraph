@@ -527,8 +527,10 @@ def _build_agent(model_cfg: Dict[str, Any], model_id: int):
                     )
                     content = result.to_text()
                     derivations.extend(result.derivations)
-                except ValueError as e:
-                    content = f"错误：{e}"
+                except Exception as e:
+                    # 兜底所有异常（含 Neo4j 运行时异常），转成工具消息回灌模型，避免整轮问答失败
+                    logger.exception("规则推理执行失败: %s", e)
+                    content = f"规则推理失败：{e}"
             else:
                 content = await _invoke_agent_tool(name, args, config)
             tool_messages.append(
