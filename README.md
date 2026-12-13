@@ -10,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License" /></a>
 </p>
 
-KGraph 覆盖从语料接入、知识抽取、图谱构建、可视化探索到智能问答的完整链路，支持结构化、KOS、深度学习、LLM 四种抽取方式，集成 Neo4j 图数据库与 AntV G6 可视化。
+KGraph 覆盖从语料接入、知识抽取、图谱构建、可视化探索到智能问答的完整链路，支持结构化、KOS、深度学习、LLM 四种抽取方式，集成 Neo4j 图数据库与 AntV G6 可视化。内置规则推理引擎，规则条件编译为图查询匹配事实，推导出的新关系经人在回路确认后写回图谱。
 
 ## 系统截图
 
@@ -35,7 +35,7 @@ KGraph 覆盖从语料接入、知识抽取、图谱构建、可视化探索到�
 ![质量评估](assets/%E8%B4%A8%E9%87%8F%E8%AF%84%E4%BC%B0.png)
 
 ### 智能问答
-LangGraph Agent + 9 个图谱工具，全链路 SSE 流式推送（思考过程、工具调用、回答逐字输出）。
+LangGraph Agent + 12 个图谱工具，全链路 SSE 流式推送（思考过程、工具调用、回答逐字输出）；规则推理命中推导动作时会中断对话，等待用户确认后再写入图谱。
 ![智能问答](assets/%E6%99%BA%E8%83%BD%E9%97%AE%E7%AD%94.png)
 
 ### 模型管理与调用监控
@@ -50,9 +50,19 @@ LangGraph Agent + 9 个图谱工具，全链路 SSE 流式推送（思考过程�
 - 图谱探索：G6 交互式可视化，拖拽、缩放、邻居展开、属性详情
 - 模型训练：训练任务管理、曲线监控、效果评估
 - 数据标注：BIO 标签体系
-- 智能问答：LangGraph Agent 编排，9 个图谱工具，SSE 全链路流式，会话持久化，模型动态切换
+- 智能问答：LangGraph Agent 编排，12 个图谱工具（含规则查询与规则推理），SSE 全链路流式，会话持久化，模型动态切换
+- 规则推理：规则 = 条件（实体类型 / 属性 / 关系 / 时序，AND 组合）+ 动作（建议文案或推导关系）；条件编译为参数化 Cypher 在图谱中匹配，推导结论以 interrupt 中断对话、经用户确认后写入 `:DERIVED` 关系
 - 质量评估：内在指标 + LLM-as-Judge，SSE 流式出分
 - MCP Server：知识抽取与评估能力封装为 MCP Tool，支持 stdio、SSE、streamable-http 三种传输层，供 Trae、Claude Desktop 等客户端调用
+
+## 规则推理
+
+规则由「条件 + 动作」组成：条件限定实体类型、属性、关系与时序（AND 组合），运行时编译为参数化 Cypher 到图谱中匹配；动作分两类，`recommend` 直接产出建议文案，`derive_relation` 生成待确认的新关系。
+
+推导结论不会自动落库：Agent 在工具执行后中断对话、下发候选，用户确认后由确认节点写入 `:DERIVED` 关系（带 `derivedFromRule` 溯源），拒绝则不写。
+
+- 详细设计见 [规则推理引擎技术方案.md](规则推理引擎技术方案.md)
+- 验证记录见 [规则推理引擎测试报告.md](规则推理引擎测试报告.md)
 
 ## 技术栈
 
@@ -151,7 +161,7 @@ KGraph/
 ├── src/main/java/.../seedboot/  # Spring Boot 主服务
 ├── pybackend/                # FastAPI 微服务（抽取、评估、Agent）
 │   ├── api/                  # 路由
-│   ├── core/                 # 核心算法（agent_tools、graph_writer、evaluation_core 等）
+│   ├── core/                 # 核心算法（agent_tools、rule_engine、graph_writer、evaluation_core 等）
 │   ├── splitter/             # 文本切分策略
 │   ├── main.py               # FastAPI 入口
 │   └── mcp_server.py         # MCP Server
@@ -183,6 +193,7 @@ KGraph/
 ```bash
 # Java 单元测试（纯函数，不需要 MySQL / Neo4j / Redis）
 ./mvnw -Dtest=ResultUtilsTest test
+./mvnw -Dtest=RuleValidationTest test      # 规则动作变量引用校验
 
 # Python 单元测试（不需要 LLM / Neo4j）
 cd pybackend
