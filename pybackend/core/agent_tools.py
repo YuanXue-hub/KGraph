@@ -814,6 +814,9 @@ def query_temporal(
     return "\n".join(lines)
 
 
+# 规则推理工具（放在文件末尾 import，避免与 rule_engine 的 import 形成循环）
+from core.rule_tools import list_rules, reason_with_rules
+
 # 全部工具列表
 ALL_TOOLS = [
     search_entities,
@@ -826,4 +829,6 @@ ALL_TOOLS = [
     get_causal_chain,
     get_entity_neighborhood,
     query_temporal,
+    list_rules,
+    reason_with_rules,
 ]

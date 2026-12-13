@@ -1,0 +1,353 @@
+"""规则推理引擎 —— JSON 结构化 DSL + 朴素前向链 + Cypher 编译。
+
+将规则条件（entity_type / property / relation / temporal）编译为 Cypher 片段，
+交给 Neo4j 做图模式匹配；所有参数走参数化查询，变量名与比较操作符均来自白名单，
+杜绝 Cypher 注入。
+
+P0 阶段规则集先硬编码（西太平洋军事态势战法规则），P1 起改为从 MySQL 加载。
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional
+
+_VAR_RE = re.compile(r"^\?[A-Za-z_][A-Za-z0-9_]*$")
+_PLACEHOLDER_RE = re.compile(r"\?[A-Za-z_]\w*")
+
+# 属性比较操作符 → Cypher 比较符（白名单）
+_OP_CYPHER = {
+    "==": "=",
+    "=": "=",
+    "!=": "<>",
+    ">": ">",
+    ">=": ">=",
+    "<": "<",
+    "<=": "<=",
+}
+
+
+# ==================== 数据模型 ====================
+
+
+@dataclass
+class RuleCondition:
+    kind: str
+    var: str = ""
+    params: Dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class RuleAction:
+    kind: str
+    content: str = ""
+    confidence: float = 1.0
+
+
+@dataclass
+class Rule:
+    id: str
+    name: str
+    priority: int = 0
+    description: str = ""
+    conditions: List[RuleCondition] = field(default_factory=list)
+    actions: List[RuleAction] = field(default_factory=list)
+
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "Rule":
+        conditions = [
+            RuleCondition(
+                kind=c["kind"],
+                var=c.get("var", ""),
+                params={k: v for k, v in c.items() if k not in ("kind", "var")},
+            )
+            for c in d.get("conditions", [])
+        ]
+        actions = [
+            RuleAction(
+                kind=a["kind"],
+                content=a.get("content", ""),
+                confidence=float(a.get("confidence", 1.0)),
+            )
+            for a in d.get("actions", [])
+        ]
+        return cls(
+            id=str(d.get("id", "")),
+            name=d.get("name", ""),
+            priority=int(d.get("priority", 0)),
+            description=d.get("description", ""),
+            conditions=conditions,
+            actions=actions,
+        )
+
+    def describe(self) -> str:
+        """规则的人类可读摘要，供 list_rules 展示。"""
+        conds = []
+        for c in self.conditions:
+            p = c.params
+            if c.kind == "entity_type":
+                conds.append(f"{c.var} 是「{p.get('type', '')}」")
+            elif c.kind == "property":
+                conds.append(f"{c.var}.{p.get('attr', '')} {p.get('op', '=')} {p.get('value', '')}")
+            elif c.kind == "relation":
+                conds.append(f"{p.get('head', '')} -[{p.get('predicate', '')}]-> {p.get('tail', '')}")
+            elif c.kind == "temporal":
+                conds.append(f"时间约束 {p}")
+        acts = [a.content for a in self.actions if a.kind == "recommend"]
+        return f"[优先级{self.priority}] {self.name}（{self.description}）| 条件：{' 且 '.join(conds)} | 动作：{'；'.join(acts)}"
+
+
+@dataclass
+class Conclusion:
+    rule_id: str
+    rule_name: str
+    content: str
+    facts: List[str] = field(default_factory=list)
+    kind: str = "recommend"
+
+
+@dataclass
+class ReasonResult:
+    conclusions: List[Conclusion] = field(default_factory=list)
+
+    def to_text(self) -> str:
+        if not self.conclusions:
+            return "未命中任何规则，无法给出基于规则的推演结论。"
+        lines = [f"规则推演共命中 {len(self.conclusions)} 条结论："]
+        for i, c in enumerate(self.conclusions, 1):
+            lines.append(f"\n【结论 {i}】命中规则「{c.rule_name}」")
+            lines.append(f"  建议：{c.content}")
+            if c.facts:
+                lines.append("  依据事实：")
+                for f in c.facts:
+                    lines.append(f"    · {f}")
+        return "\n".join(lines)
+
+
+# ==================== 硬编码 P0 规则集（西太平洋军事态势） ====================
+
+_P0_RULES: List[Dict[str, Any]] = [
+    {
+        "id": "rule_threat_intercept",
+        "name": "外部威胁目标拦截",
+        "priority": 10,
+        "description": "敌方作战平台威胁我方作战平台时，执行前出拦截反制",
+        "conditions": [
+            {"kind": "entity_type", "var": "?t", "type": "作战平台"},
+            {"kind": "property", "var": "?t", "attr": "side", "op": "!=", "value": "中国"},
+            {"kind": "relation", "head": "?t", "predicate": "威胁", "tail": "?asset", "direction": "out"},
+            {"kind": "property", "var": "?asset", "attr": "side", "op": "=", "value": "中国"},
+        ],
+        "actions": [
+            {"kind": "recommend", "content": "对「?t」执行前出拦截/反制，保护我方资产「?asset」"},
+        ],
+    },
+    {
+        "id": "rule_anti_carrier",
+        "name": "反航母打击",
+        "priority": 9,
+        "description": "我方反舰武器可打击敌方航母时，实施反舰打击",
+        "conditions": [
+            {"kind": "entity_type", "var": "?w", "type": "武器"},
+            {"kind": "property", "var": "?w", "attr": "weaponType", "op": "contains", "value": "反舰"},
+            {"kind": "relation", "head": "?w", "predicate": "打击", "tail": "?ship", "direction": "out"},
+            {"kind": "entity_type", "var": "?ship", "type": "作战平台"},
+            {"kind": "property", "var": "?ship", "attr": "platformType", "op": "=", "value": "航空母舰"},
+        ],
+        "actions": [
+            {"kind": "recommend", "content": "使用「?w」对「?ship」实施反舰打击"},
+        ],
+    },
+    {
+        "id": "rule_stealth_alert",
+        "name": "隐身战机部署预警",
+        "priority": 8,
+        "description": "敌方隐身战斗机部署于某基地时，进行持续跟踪监视",
+        "conditions": [
+            {"kind": "entity_type", "var": "?f", "type": "作战平台"},
+            {"kind": "property", "var": "?f", "attr": "platformType", "op": "contains", "value": "隐身"},
+            {"kind": "property", "var": "?f", "attr": "side", "op": "=", "value": "美国"},
+            {"kind": "relation", "head": "?f", "predicate": "部署于", "tail": "?base", "direction": "out"},
+            {"kind": "entity_type", "var": "?base", "type": "军事基地"},
+        ],
+        "actions": [
+            {"kind": "recommend", "content": "对部署于「?base」的「?f」进行持续跟踪监视"},
+        ],
+    },
+]
+
+
+# ==================== 引擎 ====================
+
+
+class RuleEngine:
+    """朴素前向链引擎：加载规则 → 条件编译 Cypher → 匹配 → 实例化 → 输出结论。"""
+
+    @staticmethod
+    def load_rules(model_id: Optional[int] = None) -> List[Rule]:
+        """加载规则集。P0 阶段硬编码，忽略 model_id；P1 起改为从 MySQL 按 model_id 过滤。"""
+        return [Rule.from_dict(d) for d in _P0_RULES]
+
+    @staticmethod
+    def _cvar(var: str) -> str:
+        """校验变量名并去掉前缀 '?'，得到 Cypher 变量标识符。"""
+        if not _VAR_RE.match(var or ""):
+            raise ValueError(f"非法变量名: {var!r}")
+        return var[1:]
+
+    def build_query(self, rule: Rule, model_id: int) -> tuple[str, Dict[str, Any]]:
+        """整条规则 → (完整 Cypher, 参数 dict)。所有用户输入均走参数化查询。"""
+        matches: List[str] = []
+        wheres: List[str] = []
+        params: Dict[str, Any] = {"mid": model_id}
+        introduced: set[str] = set()
+        typed: set[str] = set()
+        entity_vars: List[str] = []
+        rel_vars: List[str] = []
+
+        def ensure_entity(v: str) -> None:
+            if v not in introduced:
+                matches.append(f"({v}:Entity {{modelId: $mid}})")
+                introduced.add(v)
+                entity_vars.append(v)
+
+        idx = 0
+        for cond in rule.conditions:
+            kind = cond.kind
+            p = cond.params
+            if kind == "entity_type":
+                v = self._cvar(cond.var)
+                if v in typed:
+                    raise ValueError(f"变量 {cond.var} 被重复声明 entity_type")
+                tkey = f"type_{idx}"
+                params[tkey] = p.get("type", "")
+                if v in introduced:
+                    # 变量已由 relation 先引入（无类型约束），补充类型约束到 WHERE
+                    wheres.append(f"{v}.type = ${tkey}")
+                else:
+                    matches.append(f"({v}:Entity {{modelId: $mid, type: ${tkey}}})")
+                    introduced.add(v)
+                    entity_vars.append(v)
+                typed.add(v)
+            elif kind == "property":
+                v = self._cvar(cond.var)
+                ensure_entity(v)
+                op = p.get("op", "==")
+                akey, vkey = f"attr_{idx}", f"value_{idx}"
+                params[akey] = p.get("attr", "")
+                params[vkey] = p.get("value", "")
+                if op == "contains":
+                    wheres.append(f"toString({v}[${akey}]) CONTAINS ${vkey}")
+                elif op in _OP_CYPHER:
+                    wheres.append(f"{v}[${akey}] {_OP_CYPHER[op]} ${vkey}")
+                else:
+                    raise ValueError(f"不支持的属性比较操作符: {op!r}")
+            elif kind == "relation":
+                head = self._cvar(p.get("head", ""))
+                tail = self._cvar(p.get("tail", ""))
+                ensure_entity(head)
+                ensure_entity(tail)
+                rvar = f"r{len(rel_vars)}"
+                rel_vars.append(rvar)
+                hops = p.get("hops")
+                if hops:
+                    hmax = int(hops)
+                    if hmax < 1:
+                        raise ValueError("hops 必须 >= 1")
+                    pat = f"[{rvar}:RELATION*1..{hmax}]" if hmax > 1 else f"[{rvar}:RELATION]"
+                else:
+                    pat = f"[{rvar}:RELATION]"
+                if p.get("direction") == "in":
+                    matches.append(f"({head})<-{pat}-({tail})")
+                else:
+                    matches.append(f"({head})-{pat}->({tail})")
+                pkey = f"pred_{idx}"
+                wheres.append(f"coalesce({rvar}.predicate, {rvar}.type) = ${pkey}")
+                params[pkey] = p.get("predicate", "")
+            elif kind == "temporal":
+                if not rel_vars:
+                    raise ValueError("temporal 条件必须位于至少一个 relation 条件之后")
+                rvar = rel_vars[-1]
+                if p.get("as_of"):
+                    k = f"asof_{idx}"
+                    params[k] = p["as_of"]
+                    wheres.append(f"({rvar}.vt_from = '' OR {rvar}.vt_from <= ${k})")
+                    wheres.append(f"({rvar}.vt_to = '' OR {rvar}.vt_to >= ${k})")
+                if p.get("from_time"):
+                    k = f"from_{idx}"
+                    params[k] = p["from_time"]
+                    wheres.append(f"({rvar}.vt_to = '' OR {rvar}.vt_to >= ${k})")
+                if p.get("to_time"):
+                    k = f"to_{idx}"
+                    params[k] = p["to_time"]
+                    wheres.append(f"({rvar}.vt_from = '' OR {rvar}.vt_from <= ${k})")
+            else:
+                raise ValueError(f"不支持的条件类型: {kind!r}")
+            idx += 1
+
+        returns = []
+        for v in entity_vars:
+            returns.append(f"coalesce({v}.name, {v}.canonicalName) AS {v}")
+            returns.append(f"{v}.type AS {v}__type")
+        for rvar in rel_vars:
+            returns.append(f"coalesce({rvar}.predicate, {rvar}.type) AS {rvar}")
+
+        cypher = "MATCH " + "\nMATCH ".join(matches)
+        if wheres:
+            cypher += "\nWHERE " + "\n  AND ".join(wheres)
+        cypher += "\nRETURN " + ", ".join(returns)
+        return cypher, params
+
+    def match(self, rule: Rule, model_id: int) -> List[Dict[str, Any]]:
+        """执行规则查询，返回所有满足条件的事实绑定组合。"""
+        from core.agent_tools import _query  # 延迟导入，避免与 agent_tools → rule_tools 的循环依赖
+
+        cypher, params = self.build_query(rule, model_id)
+        return _query(cypher, **params)
+
+    def _substitute(self, content: str, binding: Dict[str, Any]) -> str:
+        """将文案中的 ?var 占位符替换为绑定到的实体名。"""
+        return _PLACEHOLDER_RE.sub(
+            lambda m: str(binding.get(m.group(0)[1:], m.group(0))),
+            content,
+        )
+
+    def _build_facts(self, rule: Rule, binding: Dict[str, Any]) -> List[str]:
+        """从规则条件 + 事实绑定构造可解释的依据事实。"""
+        facts: List[str] = []
+        for cond in rule.conditions:
+            if cond.kind == "entity_type":
+                v = self._cvar(cond.var)
+                name = binding.get(v)
+                if name is not None:
+                    facts.append(f"{cond.var} = {name}（类型：{binding.get(f'{v}__type')}）")
+        for cond in rule.conditions:
+            if cond.kind == "relation":
+                h = self._cvar(cond.params.get("head", ""))
+                t = self._cvar(cond.params.get("tail", ""))
+                hname, tname = binding.get(h), binding.get(t)
+                if hname is not None and tname is not None:
+                    facts.append(f"{hname} --[{cond.params.get('predicate', '')}]--> {tname}")
+        return facts
+
+    def reason(self, model_id: int, goal: str = "", max_rules: int = 5) -> ReasonResult:
+        """前向链入口：按优先级降序匹配规则，输出可解释结论。"""
+        rules = sorted(self.load_rules(model_id), key=lambda r: -r.priority)
+        result = ReasonResult()
+        for rule in rules[:max_rules]:
+            bindings = self.match(rule, model_id)
+            for binding in bindings:
+                facts = self._build_facts(rule, binding)
+                for action in rule.actions:
+                    if action.kind == "recommend":
+                        result.conclusions.append(
+                            Conclusion(
+                                rule_id=rule.id,
+                                rule_name=rule.name,
+                                content=self._substitute(action.content, binding),
+                                facts=facts,
+                                kind="recommend",
+                            )
+                        )
+        return result
