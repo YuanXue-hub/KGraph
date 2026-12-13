@@ -1,3 +1,5 @@
+import json
+
 import pymysql
 from typing import List, Dict, Optional
 from utils.read.read_config import ReadConfig
@@ -308,3 +310,75 @@ class MysqlClient:
             )
             self.connection.commit()
             return affected
+
+    def get_rules(self, model_id: int) -> List[Dict]:
+        """查询指定模型下启用的推理规则（含条件与动作），供规则引擎加载。
+
+        返回结构与 rule_engine.Rule.from_dict 的输入一致：
+        [{id, name, description, priority, conditions:[...], actions:[...]}]
+        """
+        self._ensure_connection()
+        with self.connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT id, name, description, priority FROM rule "
+                "WHERE modelId = %s AND enabled = 1 AND isDeleted = 0 "
+                "ORDER BY priority DESC, id ASC",
+                (model_id,),
+            )
+            rules = cursor.fetchall() or []
+        if not rules:
+            return []
+
+        # 批量查条件与动作，避免逐条 rule 复用同一游标
+        ids = [r["id"] for r in rules]
+        placeholders = ",".join(["%s"] * len(ids))
+        with self.connection.cursor() as cursor:
+            cursor.execute(
+                f"SELECT ruleId, kind, varName, params FROM rule_condition "
+                f"WHERE ruleId IN ({placeholders}) AND isDeleted = 0 "
+                f"ORDER BY ruleId ASC, sortOrder ASC, id ASC",
+                tuple(ids),
+            )
+            cond_rows = cursor.fetchall() or []
+        with self.connection.cursor() as cursor:
+            cursor.execute(
+                f"SELECT ruleId, kind, content, confidence FROM rule_action "
+                f"WHERE ruleId IN ({placeholders}) AND isDeleted = 0 "
+                f"ORDER BY ruleId ASC, id ASC",
+                tuple(ids),
+            )
+            act_rows = cursor.fetchall() or []
+
+        cond_map: Dict[int, list] = {}
+        for c in cond_rows:
+            params = c["params"]
+            if isinstance(params, str):
+                try:
+                    params = json.loads(params)
+                except Exception:
+                    params = {}
+            cond = {"kind": c["kind"], "var": c["varName"] or ""}
+            if isinstance(params, dict):
+                cond.update(params)
+            cond_map.setdefault(c["ruleId"], []).append(cond)
+
+        act_map: Dict[int, list] = {}
+        for a in act_rows:
+            act_map.setdefault(a["ruleId"], []).append({
+                "kind": a["kind"],
+                "content": a["content"] or "",
+                "confidence": float(a["confidence"] or 1.0),
+            })
+
+        result = []
+        for r in rules:
+            rid = r["id"]
+            result.append({
+                "id": str(rid),
+                "name": r["name"],
+                "priority": int(r["priority"] or 0),
+                "description": r["description"] or "",
+                "conditions": cond_map.get(rid, []),
+                "actions": act_map.get(rid, []),
+            })
+        return result

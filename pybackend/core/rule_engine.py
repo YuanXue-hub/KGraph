@@ -9,9 +9,12 @@ P0 阶段规则集先硬编码（西太平洋军事态势战法规则），P1 �
 
 from __future__ import annotations
 
+import logging
 import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
+
+logger = logging.getLogger(__name__)
 
 _VAR_RE = re.compile(r"^\?[A-Za-z_][A-Za-z0-9_]*$")
 _PLACEHOLDER_RE = re.compile(r"\?[A-Za-z_]\w*")
@@ -26,6 +29,9 @@ _OP_CYPHER = {
     "<": "<",
     "<=": "<=",
 }
+
+# goal 召回分词：按非「中文字 / 字母 / 数字 / 下划线」切分
+_GOAL_SPLIT_RE = re.compile(r"[^\w\u4e00-\u9fff]+")
 
 
 # ==================== 数据模型 ====================
@@ -110,11 +116,17 @@ class Conclusion:
 @dataclass
 class ReasonResult:
     conclusions: List[Conclusion] = field(default_factory=list)
+    evaluated_rules: int = 0      # 实际评估的规则数
+    query_count: int = 0          # 图查询次数
+    matched_bindings: int = 0     # 命中事实绑定组数
+    elapsed_ms: int = 0           # 推理耗时（毫秒）
 
     def to_text(self) -> str:
+        diag = (f"评估规则 {self.evaluated_rules} 条 / 图查询 {self.query_count} 次"
+                f" / 命中绑定 {self.matched_bindings} 组 / 耗时 {self.elapsed_ms}ms")
         if not self.conclusions:
-            return "未命中任何规则，无法给出基于规则的推演结论。"
-        lines = [f"规则推演共命中 {len(self.conclusions)} 条结论："]
+            return f"未命中任何规则（{diag}），无法给出基于规则的推演结论。"
+        lines = [f"规则推演共命中 {len(self.conclusions)} 条结论（{diag}）："]
         for i, c in enumerate(self.conclusions, 1):
             lines.append(f"\n【结论 {i}】命中规则「{c.rule_name}」")
             lines.append(f"  建议：{c.content}")
@@ -186,8 +198,15 @@ class RuleEngine:
 
     @staticmethod
     def load_rules(model_id: Optional[int] = None) -> List[Rule]:
-        """加载规则集。P0 阶段硬编码，忽略 model_id；P1 起改为从 MySQL 按 model_id 过滤。"""
-        return [Rule.from_dict(d) for d in _P0_RULES]
+        """加载规则集。P1 起优先从 MySQL 按 model_id 读取启用规则；查库异常时回退硬编码兜底。"""
+        try:
+            from utils.db.mysql_client import MysqlClient
+
+            rows = MysqlClient().get_rules(model_id)
+            return [Rule.from_dict(d) for d in rows]
+        except Exception as e:
+            logger.warning("规则查库失败，回退硬编码兜底（model_id=%s）: %s", model_id, e)
+            return [Rule.from_dict(d) for d in _P0_RULES]
 
     @staticmethod
     def _cvar(var: str) -> str:
@@ -240,7 +259,13 @@ class RuleEngine:
                 if op == "contains":
                     wheres.append(f"toString({v}[${akey}]) CONTAINS ${vkey}")
                 elif op in _OP_CYPHER:
-                    wheres.append(f"{v}[${akey}] {_OP_CYPHER[op]} ${vkey}")
+                    cypher_op = _OP_CYPHER[op]
+                    expr = f"{v}[${akey}] {cypher_op} ${vkey}"
+                    # 三值逻辑修正：属性缺失（NULL）时，!= 应视为“不相等”成立，
+                    # 否则 `NULL <> '中国'` 结果为 null，会意外把无该属性的实体排除掉
+                    if op == "!=":
+                        expr = f"({v}[${akey}] IS NULL OR {expr})"
+                    wheres.append(expr)
                 else:
                     raise ValueError(f"不支持的属性比较操作符: {op!r}")
             elif kind == "relation":
@@ -332,11 +357,30 @@ class RuleEngine:
         return facts
 
     def reason(self, model_id: int, goal: str = "", max_rules: int = 5) -> ReasonResult:
-        """前向链入口：按优先级降序匹配规则，输出可解释结论。"""
-        rules = sorted(self.load_rules(model_id), key=lambda r: -r.priority)
+        """前向链入口：按 goal 相关性 + 优先级排序，匹配规则，输出可解释结论。"""
+        import time
+
+        start = time.time()
+        max_rules = 5 if max_rules is None else max(1, min(20, int(max_rules)))
+
+        rules = self.load_rules(model_id)
+        if goal and goal.strip():
+            # B1：goal 召回 —— 与 goal 相关的规则排前（相关性优先，其次优先级）
+            rules = sorted(rules, key=lambda r: (-self._goal_score(r, goal), -r.priority))
+        else:
+            rules = sorted(rules, key=lambda r: -r.priority)
+
         result = ReasonResult()
+        query_count = 0
+        matched_bindings = 0
         for rule in rules[:max_rules]:
+            if not rule.conditions:
+                # 无条件规则无法构建图查询（空 MATCH 会导致 Cypher 语法错误），跳过
+                logger.warning("规则「%s」无条件，跳过匹配", rule.name)
+                continue
+            query_count += 1
             bindings = self.match(rule, model_id)
+            matched_bindings += len(bindings)
             for binding in bindings:
                 facts = self._build_facts(rule, binding)
                 for action in rule.actions:
@@ -350,4 +394,34 @@ class RuleEngine:
                                 kind="recommend",
                             )
                         )
+
+        result.evaluated_rules = min(len(rules), max_rules)
+        result.query_count = query_count
+        result.matched_bindings = matched_bindings
+        result.elapsed_ms = int((time.time() - start) * 1000)
         return result
+
+    @staticmethod
+    def _goal_score(rule: Rule, goal: str) -> int:
+        """规则与 goal 的相关性：goal 关键词命中规则名/描述/条件值时累计得分。"""
+        if not goal:
+            return 0
+        text = f"{rule.name} {rule.description or ''}"
+        for c in rule.conditions:
+            for val in c.params.values():
+                if isinstance(val, str):
+                    text += f" {val}"
+        score = 0
+        for kw in _GOAL_SPLIT_RE.split(goal):
+            if not kw:
+                continue
+            # 中文词 >= 2 字参与匹配；纯 ASCII 词（英文/数字）>= 3 字符才参与，
+            # 避免 "F-35" 被切成 "F"/"35" 后短词误匹配
+            if kw.isascii():
+                if len(kw) < 3:
+                    continue
+            elif len(kw) < 2:
+                continue
+            if kw in text:
+                score += 1
+        return score
