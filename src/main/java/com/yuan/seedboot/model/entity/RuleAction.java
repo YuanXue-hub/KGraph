@@ -27,6 +27,15 @@ public class RuleAction {
     @TableField("confidence")
     private Double confidence;
 
+    @TableField("head")
+    private String head;
+
+    @TableField("predicate")
+    private String predicate;
+
+    @TableField("tail")
+    private String tail;
+
     @TableField("createTime")
     private Date createTime;
 

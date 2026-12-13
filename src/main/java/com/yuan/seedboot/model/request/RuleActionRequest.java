@@ -16,5 +16,14 @@ public class RuleActionRequest implements Serializable {
     /** 置信度 */
     private Double confidence;
 
+    /** derive_relation：关系头实体占位符 */
+    private String head;
+
+    /** derive_relation：关系谓词 */
+    private String predicate;
+
+    /** derive_relation：关系尾实体占位符 */
+    private String tail;
+
     private static final long serialVersionUID = 1L;
 }

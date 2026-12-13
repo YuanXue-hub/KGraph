@@ -160,6 +160,9 @@ public class RuleServiceImpl extends ServiceImpl<RuleMapper, Rule> implements Ru
             ra.setKind(a.getKind());
             ra.setContent(a.getContent());
             ra.setConfidence(ObjUtil.defaultIfNull(a.getConfidence(), 1.0));
+            ra.setHead(a.getHead());
+            ra.setPredicate(a.getPredicate());
+            ra.setTail(a.getTail());
             ruleActionMapper.insert(ra);
         }
     }

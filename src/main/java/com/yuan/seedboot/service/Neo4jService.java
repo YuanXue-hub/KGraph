@@ -732,6 +732,45 @@ public class Neo4jService {
     }
 
     /**
+     * 新增推导关系（:DERIVED 边，带 derivedFromRule 标记）。
+     * 供规则推理结论审核通过后写回图谱使用。
+     *
+     * @param modelId      模型 id
+     * @param sourceName   起点实体 name
+     * @param relationType 关系谓词（存入 type 属性）
+     * @param targetName   终点实体 name
+     * @param ruleId       来源规则 id
+     * @return 新建/更新关系 Map，起点或终点不存在时返回 null
+     */
+    public Map<String, Object> createDerivedRelation(Long modelId, String sourceName, String relationType,
+                                                     String targetName, Long ruleId) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("modelId", modelId);
+        params.put("sourceName", sourceName);
+        params.put("targetName", targetName);
+        params.put("relationType", relationType);
+        params.put("ruleId", ruleId);
+        params.put("now", LocalDateTime.now()
+                .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")));
+
+        List<Map<String, Object>> result = executeQuery(
+                "MATCH (a:Entity {name: $sourceName, modelId: $modelId}) "
+                        + "MATCH (b:Entity {name: $targetName, modelId: $modelId}) "
+                        + "MERGE (a)-[r:DERIVED {type: $relationType, modelId: $modelId}]->(b) "
+                        + "ON CREATE SET r.createTime = $now, r.derivedFromRule = $ruleId "
+                        + "SET r.updateTime = $now "
+                        + "RETURN r, a.name as sourceName, b.name as targetName",
+                params,
+                record -> {
+                    Map<String, Object> row = relationshipToMap(record.get("r").asRelationship());
+                    row.put("sourceName", record.get("sourceName").isNull() ? "" : record.get("sourceName").asString());
+                    row.put("targetName", record.get("targetName").isNull() ? "" : record.get("targetName").asString());
+                    return row;
+                });
+        return result.isEmpty() ? null : result.get(0);
+    }
+
+    /**
      * 过滤掉关系 Map 中的系统字段
      */
     private Map<String, Object> filterRelationSystemFields(Map<String, Object> properties) {

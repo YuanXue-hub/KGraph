@@ -342,7 +342,7 @@ class MysqlClient:
             cond_rows = cursor.fetchall() or []
         with self.connection.cursor() as cursor:
             cursor.execute(
-                f"SELECT ruleId, kind, content, confidence FROM rule_action "
+                f"SELECT ruleId, kind, content, confidence, head, predicate, tail FROM rule_action "
                 f"WHERE ruleId IN ({placeholders}) AND isDeleted = 0 "
                 f"ORDER BY ruleId ASC, id ASC",
                 tuple(ids),
@@ -368,6 +368,9 @@ class MysqlClient:
                 "kind": a["kind"],
                 "content": a["content"] or "",
                 "confidence": float(a["confidence"] or 1.0),
+                "head": a["head"] or "",
+                "predicate": a["predicate"] or "",
+                "tail": a["tail"] or "",
             })
 
         result = []
@@ -382,3 +385,17 @@ class MysqlClient:
                 "actions": act_map.get(rid, []),
             })
         return result
+
+    def save_reasoning_conclusion(self, model_id: int, rule_id: Optional[int],
+                                  conclusion_type: str, content: str,
+                                  facts_json: str) -> int:
+        """写入一条推理结论（pending，待人工审核），返回结论 id。"""
+        self._ensure_connection()
+        with self.connection.cursor() as cursor:
+            cursor.execute(
+                "INSERT INTO reasoning_conclusion "
+                "(modelId, ruleId, conclusionType, content, factsJson, status) "
+                "VALUES (%s, %s, %s, %s, %s, 'pending')",
+                (model_id, rule_id, conclusion_type, content, facts_json),
+            )
+            return int(cursor.lastrowid)
