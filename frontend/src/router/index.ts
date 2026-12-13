@@ -83,6 +83,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '智能问答' }
       },
       {
+        path: '/rule',
+        name: 'RuleManage',
+        component: () => import('@/views/RuleManage.vue'),
+        meta: { title: '规则管理' }
+      },
+      {
         path: '/platform/user',
         name: 'UserManage',
         component: () => import('@/views/platform/UserManage.vue'),

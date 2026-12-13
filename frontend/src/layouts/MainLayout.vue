@@ -95,6 +95,11 @@
           <el-icon><ChatDotRound /></el-icon>
           <span>智能问答</span>
         </el-menu-item>
+
+        <el-menu-item index="/rule">
+          <el-icon><SetUp /></el-icon>
+          <span>规则管理</span>
+        </el-menu-item>
       </el-menu>
     </el-aside>
 

@@ -63,6 +63,38 @@ public class ChatServiceImpl implements ChatService {
     }
 
     @Override
+    public Flux<ServerSentEvent<String>> chatAgentResume(Map<String, Object> body, Long userId) {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("sessionId", body.get("sessionId"));
+        payload.put("modelId", body.get("modelId"));
+        payload.put("decisions", body.get("decisions"));
+        if (body.get("llmModelId") != null) {
+            payload.put("llmModelId", body.get("llmModelId"));
+        }
+        if (userId != null) {
+            payload.put("userId", userId);
+        }
+
+        String targetUrl = pythonServiceUrl + "/api/chat/agent/resume";
+        log.info("Chat Agent resume SSE proxy: url={}, sessionId={}, userId={}",
+                targetUrl, payload.get("sessionId"), userId);
+
+        ParameterizedTypeReference<ServerSentEvent<String>> sseType =
+                new ParameterizedTypeReference<>() {};
+
+        return webClient.post()
+                .uri(targetUrl)
+                .contentType(MediaType.APPLICATION_JSON)
+                .accept(MediaType.TEXT_EVENT_STREAM)
+                .bodyValue(payload)
+                .retrieve()
+                .bodyToFlux(sseType)
+                .timeout(Duration.ofSeconds(60))
+                .doOnError(e -> log.error("Chat Agent resume SSE proxy error", e))
+                .doOnComplete(() -> log.info("Chat Agent resume SSE proxy stream completed"));
+    }
+
+    @Override
     @SuppressWarnings("unchecked")
     public java.util.List<Map<String, Object>> listLlmModels() {
         String targetUrl = pythonServiceUrl + "/api/chat/llm-models";

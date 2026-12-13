@@ -35,6 +35,31 @@ def _query(cypher: str, **params) -> List[Dict[str, Any]]:
         return [dict(record) for record in result]
 
 
+def create_derived_relation(model_id: int, head: str, predicate: str, tail: str,
+                            rule_id: Any = None) -> bool:
+    """确认推导关系后写入 :DERIVED 边（MERGE 幂等，带 derivedFromRule 标记）。"""
+    from datetime import datetime
+
+    now = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    with _Neo4jToolContext.driver.session() as session:
+        session.run(
+            """
+            MATCH (a:Entity {modelId: $modelId}) WHERE a.name = $head OR a.canonicalName = $head
+            MATCH (b:Entity {modelId: $modelId}) WHERE b.name = $tail OR b.canonicalName = $tail
+            MERGE (a)-[r:DERIVED {type: $predicate, modelId: $modelId}]->(b)
+            ON CREATE SET r.createTime = $now, r.derivedFromRule = $ruleId
+            SET r.updateTime = $now
+            """,
+            modelId=model_id,
+            head=head,
+            tail=tail,
+            predicate=predicate,
+            ruleId=rule_id,
+            now=now,
+        )
+    return True
+
+
 # ==================== 工具定义 ====================
 
 

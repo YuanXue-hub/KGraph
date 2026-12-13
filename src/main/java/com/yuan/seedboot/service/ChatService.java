@@ -11,6 +11,11 @@ public interface ChatService {
      */
     Flux<ServerSentEvent<String>> chatAgentStream(String message, Long modelId, String sessionId, Long userId, Long llmModelId);
 
+    /**
+     * 恢复被 interrupt 暂停的对话流（人在回路：用户对推导关系做出确认/拒绝后继续）
+     */
+    Flux<ServerSentEvent<String>> chatAgentResume(Map<String, Object> body, Long userId);
+
     java.util.List<Map<String, Object>> listLlmModels();
 
     /**

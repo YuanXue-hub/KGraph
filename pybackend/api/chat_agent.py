@@ -17,18 +17,31 @@ from typing import Any, Dict, Optional
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from langchain_deepseek import ChatDeepSeek
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
+from langchain_core.runnables.config import RunnableConfig, var_child_runnable_config
 from langgraph.graph import StateGraph, MessagesState, START, END
-from langgraph.prebuilt import ToolNode
+from langgraph.checkpoint.memory import MemorySaver
+from langgraph.types import interrupt, Command
 
-from core.agent_tools import ALL_TOOLS
+from core.agent_tools import ALL_TOOLS, create_derived_relation
 from core.llm_client import LLMClient
 from core.memory_manager import MemoryManager
+from core.rule_tools import run_reason
 from models.schemas import ChatAgentRequest
 from utils.read.read_config import ReadConfig
 from utils.db.mysql_client import MysqlClient
 
 logger = logging.getLogger(__name__)
+
+# 自定义 State：在 MessagesState 基础上增加推导关系候选 + 模型 ID（供确认节点写边时使用）
+class AgentState(MessagesState):
+    model_id: int
+    pending_derivations: list
+
+# 模块级单例 checkpointer：同一会话（thread_id=sessionId）跨请求共享 checkpoint，
+# 使 interrupt / Command(resume=...) 在「首次流 + resume 流」两次请求间恢复执行。
+_checkpointer = MemorySaver()
+_TOOLS_BY_NAME = {t.name: t for t in ALL_TOOLS}
 TITLE_MAX_CHARS = 20   # AI 生成标题严格上限（中文字符数）
 TITLE_RETRY_MAX = 2    # 超长时最多重试次数（不含首次）
 TITLE_WAIT_MAX_MS = 10000  # done 之后最多等多少毫秒补发 title 事件（不阻塞用户，标题晚到晚推）
@@ -436,9 +449,11 @@ def _resolve_llm(config: Dict[str, Any], llm_model_id: Optional[int]) -> Dict[st
     return config.get("model", {})
 
 
-async def _stream_agent_response(config: Dict[str, Any], model_id: int, message: str, session_id: Optional[str] = None, user_id: Optional[int] = None, llm_model_id: Optional[int] = None):
-    model_cfg = _resolve_llm(config, llm_model_id)
+def _build_agent(model_cfg: Dict[str, Any], model_id: int):
+    """构建手写 LangGraph：model → tools → approval → model（含推导关系中断确认）。
 
+    节点名 "model"、图名 "LangGraph" 刻意保持，以兼容 astream_events 的事件分发。
+    """
     # 用 ChatDeepSeek（而非 ChatOpenAI）：ChatOpenAI 只保留官方 OpenAI 规范字段，
     # 会丢弃 DeepSeek 推理模型的 reasoning_content（思考过程）。ChatDeepSeek 会将其
     # 保留到 additional_kwargs["reasoning_content"]，供流式阶段推送思考卡片。
@@ -451,12 +466,9 @@ async def _stream_agent_response(config: Dict[str, Any], model_id: int, message:
         stream_usage=True,
     )
     chat_model_name = model_cfg.get("model_name", "deepseek-chat")
-
-    # ── 手写 LangGraph：model 节点 + tools 节点（替代 create_agent） ──
-    # 节点名 "model"、图名 "LangGraph" 刻意保持，以兼容下方 astream_events 的事件分发。
     llm_with_tools = llm.bind_tools(ALL_TOOLS)
 
-    async def call_model(state: dict):
+    async def call_model(state: AgentState):
         """模型节点：流式调用 LLM（async generator），逐 token yield 以支持打字机式输出。
 
         逐个 yield 原始 chunk 触发 on_chat_model_stream（逐 token）；最后 yield 手动 merge
@@ -469,20 +481,101 @@ async def _stream_agent_response(config: Dict[str, Any], model_id: int, message:
         if full is not None:
             yield {"messages": [full]}
 
-    def should_continue(state: dict):
+    def should_continue(state: AgentState):
         """条件边：模型产出 tool_calls → 进工具节点；否则结束。"""
         last = state["messages"][-1]
         if getattr(last, "tool_calls", None):
             return "tools"
         return END
 
-    graph = StateGraph(MessagesState)
+    async def tools_node(state: AgentState, config: RunnableConfig):
+        """自定义工具节点：执行工具，并提取 reason_with_rules 的推导关系候选。"""
+        last = state["messages"][-1]
+        tool_calls = getattr(last, "tool_calls", None) or []
+        tool_messages = []
+        derivations = []
+        for tc in tool_calls:
+            name = tc.get("name", "")
+            args = dict(tc.get("args") or {})
+            if "model_id" not in args:
+                args["model_id"] = model_id
+            if name == "reason_with_rules":
+                try:
+                    # run_reason 含 Neo4j 同步查询，放到线程执行，避免阻塞事件循环
+                    result = await asyncio.to_thread(
+                        run_reason, args.get("model_id"), args.get("goal", ""), args.get("max_rules", 5)
+                    )
+                    content = result.to_text()
+                    derivations.extend(result.derivations)
+                except ValueError as e:
+                    content = f"错误：{e}"
+            else:
+                tool = _TOOLS_BY_NAME.get(name)
+                if tool is None:
+                    content = f"未知工具：{name}"
+                else:
+                    content = await tool.ainvoke(args, config=config)
+                    if hasattr(content, "content"):
+                        content = content.content
+                    if not isinstance(content, str):
+                        content = json.dumps(content, ensure_ascii=False)
+            tool_messages.append(
+                ToolMessage(content=str(content), tool_call_id=tc.get("id"), name=name,
+                            additional_kwargs={"input": args})
+            )
+        return {"messages": tool_messages, "pending_derivations": derivations}
+
+    def approval_node(state: AgentState, config):
+        """确认节点：存在推导候选时 interrupt 暂停，用户决策后写 :DERIVED 边。"""
+        candidates = list(state.get("pending_derivations") or [])
+        if not candidates:
+            return {"pending_derivations": []}
+        # interrupt() 依赖 langchain 的 Runnable 配置上下文；节点 trace=False 时不会自动注入，
+        # 这里手动设置 var_child_runnable_config，使 get_config() 能取到 checkpoint 配置。
+        token = var_child_runnable_config.set(config)
+        try:
+            decisions = interrupt({"candidates": candidates})
+        finally:
+            var_child_runnable_config.reset(token)
+        if isinstance(decisions, dict):
+            decisions = decisions.get("approved") or decisions.get("decisions") or []
+        decisions = list(decisions or [])
+        confirmed = []
+        rejected = []
+        for cand, ok in zip(candidates, decisions):
+            head, predicate, tail = cand.get("head"), cand.get("predicate"), cand.get("tail")
+            if ok:
+                try:
+                    create_derived_relation(state.get("model_id"), head, predicate, tail, cand.get("rule_id"))
+                except Exception as e:
+                    logger.warning("写 :DERIVED 边失败（%s --[%s]--> %s）: %s", head, predicate, tail, e)
+                confirmed.append(f"{head} --[{predicate}]--> {tail}")
+            else:
+                rejected.append(f"{head} --[{predicate}]--> {tail}")
+        parts = []
+        if confirmed:
+            parts.append("已确认写入图谱：" + "；".join(confirmed))
+        if rejected:
+            parts.append("已拒绝：" + "；".join(rejected))
+        summary = "【推导关系确认结果】" + ("；".join(parts) if parts else "无变更")
+        # 以 HumanMessage 注入确认结果，供模型生成最终回答时说明
+        return {"messages": [HumanMessage(content=summary)], "pending_derivations": []}
+
+    graph = StateGraph(AgentState)
     graph.add_node("model", call_model)
-    graph.add_node("tools", ToolNode(ALL_TOOLS))
+    graph.add_node("tools", tools_node)
+    graph.add_node("approval", approval_node)
     graph.add_edge(START, "model")
     graph.add_conditional_edges("model", should_continue, {"tools": "tools", END: END})
-    graph.add_edge("tools", "model")
-    agent = graph.compile()
+    graph.add_edge("tools", "approval")
+    graph.add_edge("approval", "model")
+    agent = graph.compile(checkpointer=_checkpointer)
+    return agent, chat_model_name
+
+
+async def _stream_agent_response(config: Dict[str, Any], model_id: int, message: str, session_id: Optional[str] = None, user_id: Optional[int] = None, llm_model_id: Optional[int] = None):
+    model_cfg = _resolve_llm(config, llm_model_id)
+    agent, chat_model_name = _build_agent(model_cfg, model_id)
 
     user_message = f"[modelId={model_id}] {message}"
 
@@ -499,34 +592,61 @@ async def _stream_agent_response(config: Dict[str, Any], model_id: int, message:
     # 拼接：历史记忆 + 当前用户消息
     agent_messages = [SystemMessage(content=SYSTEM_PROMPT)] + history_messages + [HumanMessage(content=user_message)]
 
-    try:
-        tool_calls_made = False
-        tool_executed = False  # 关键：是否已经有至少一个工具执行完成（on_tool_end 已触发）→ 进入正式回答阶段
-        saw_chat_model_stream = False  # 是否已触发过 on_chat_model_stream（逐 token），用于去重 on_chain_stream
-        running_tools: Dict[str, str] = {}  # run_id → tool_name
-        thinking_streamed_len = 0   # 流式阶段实际已推送的思考字数
-        answer_streamed_len = 0     # 流式阶段实际已推送的回答字数
-        think_state: Optional[str] = None
-        is_reasoner_stream = False  # 推理模型（R1/V4）：思考走 reasoning_content，回答走 content
-        think_tag_open = "<think>"
-        think_tag_close = "</think>"
-        LARGE_DELTA_THRESHOLD = 40
-        skipped_large_thinking: Optional[str] = None  # 超过阈值被暂存的思考内容（多段累积）
-        skipped_large_answer: Optional[str] = None    # 超过阈值被暂存的回答内容（多段累积）
-        # 累积完整 AI 回答文本，用于对话结束后保存到记忆
-        full_answer_parts: list = []
-        # LLM 用量统计
-        chat_total_tokens = 0
-        chat_start_time = time.time()
+    graph_config = {"recursion_limit": 50, "configurable": {"thread_id": str(session_id or "")}}
+    input_payload = {"messages": agent_messages, "model_id": model_id, "pending_derivations": []}
+    async for ev in _run_agent_stream(
+        agent, input_payload, graph_config,
+        model_id=model_id, session_id=session_id, user_id=user_id,
+        message=message, chat_model_name=chat_model_name, is_resume=False,
+    ):
+        yield ev
 
-        async for event in agent.astream_events(
-            {"messages": agent_messages},
-            config={"recursion_limit": 50},
-            version="v2",
-        ):
+
+async def _run_agent_stream(agent, input_payload, graph_config: Dict[str, Any], *, model_id: int, session_id: Optional[str], user_id: Optional[int], message: str, chat_model_name: str, is_resume: bool = False):
+    """运行 Agent 流式事件循环，产出 SSE 事件。
+
+    首次运行 input_payload 为 {"messages": [...], "model_id":..., "pending_derivations":[]}；
+    resume 运行为 Command(resume=decisions)。命中 interrupt 时产出 interrupt 事件并结束本轮
+    （不发送 done），等待前端调用 resume 接口继续。
+    """
+    interrupted = False
+    chat_failed = False
+    tool_calls_made = is_resume
+    tool_executed = is_resume  # 关键：是否已经有至少一个工具执行完成（on_tool_end 已触发）→ 进入正式回答阶段
+    saw_chat_model_stream = False  # 是否已触发过 on_chat_model_stream（逐 token），用于去重 on_chain_stream
+    running_tools: Dict[str, str] = {}  # run_id → tool_name
+    thinking_streamed_len = 0   # 流式阶段实际已推送的思考字数
+    answer_streamed_len = 0     # 流式阶段实际已推送的回答字数
+    think_state: Optional[str] = None
+    is_reasoner_stream = False  # 推理模型（R1/V4）：思考走 reasoning_content，回答走 content
+    think_tag_open = "<think>"
+    think_tag_close = "</think>"
+    LARGE_DELTA_THRESHOLD = 40
+    skipped_large_thinking: Optional[str] = None  # 超过阈值被暂存的思考内容（多段累积）
+    skipped_large_answer: Optional[str] = None    # 超过阈值被暂存的回答内容（多段累积）
+    # 累积完整 AI 回答文本，用于对话结束后保存到记忆
+    full_answer_parts: list = []
+    # LLM 用量统计
+    chat_total_tokens = 0
+    chat_start_time = time.time()
+
+    try:
+        async for event in agent.astream_events(input_payload, graph_config, version="v2"):
             kind = event.get("event")
             name = event.get("name", "")
             data = event.get("data", {})
+
+            # ── 推导关系确认中断 ──
+            if kind == "on_chain_stream" and name == "LangGraph":
+                chunk = data.get("chunk")
+                if isinstance(chunk, dict) and "__interrupt__" in chunk:
+                    interrupts = chunk.get("__interrupt__") or ()
+                    inter = interrupts[0] if interrupts else None
+                    value = getattr(inter, "value", None) if inter else None
+                    candidates = (value or {}).get("candidates", []) if isinstance(value, dict) else []
+                    yield _sse_event("interrupt", {"candidates": candidates})
+                    interrupted = True
+                    break
 
             # ── 工具调用开始 ──
             if kind == "on_tool_start":
@@ -567,6 +687,34 @@ async def _stream_agent_response(config: Dict[str, Any], model_id: int, message:
                     "output": cleaned_output,
                     "status": "done",
                 })
+
+            # ── 自定义 tools 节点完成：reason_with_rules 不经过 tool.ainvoke（走 run_reason），
+            #    不会触发 on_tool_start/on_tool_end，这里从返回的 ToolMessage 补发其调用卡片；
+            #    其余工具已由 on_tool_start/on_tool_end 推送，跳过避免重复 ──
+            elif kind == "on_chain_end" and name == "tools":
+                output = data.get("output") or {}
+                if isinstance(output, dict):
+                    for tm in output.get("messages", []):
+                        tname = getattr(tm, "name", "") or ""
+                        if tname != "reason_with_rules":
+                            continue
+                        tcontent = getattr(tm, "content", "") or ""
+                        if not isinstance(tcontent, str):
+                            tcontent = json.dumps(tcontent, ensure_ascii=False)
+                        tinput = (getattr(tm, "additional_kwargs", None) or {}).get("input", {})
+                        if not isinstance(tinput, str):
+                            tinput = json.dumps(tinput, ensure_ascii=False)
+                        tool_executed = True
+                        yield _sse_event("tool_call", {
+                            "tool": tname,
+                            "input": tinput,
+                            "status": "running",
+                        })
+                        yield _sse_event("tool_call", {
+                            "tool": tname,
+                            "output": tcontent,
+                            "status": "done",
+                        })
 
             # ── LLM 流式输出：ChatModel token 级 与 Chain 级 ──
             # 注意：实测（deepseek-chat / v4-flash）模型节点整段回答作为单个事件到达，
@@ -731,6 +879,9 @@ async def _stream_agent_response(config: Dict[str, Any], model_id: int, message:
         yield _sse_event("error", {"message": str(e)})
         traceback.print_exc()
     finally:
+        # 命中 interrupt：本轮暂停，等待 resume，不记录日志/不保存记忆/不发 done
+        if interrupted:
+            return
         # ── 记录 LLM 调用日志（供用量统计）：1 轮问答 1 条（token 跨工具轮次累计） ──
         try:
             chat_duration_ms = int((time.time() - chat_start_time) * 1000)
@@ -1003,6 +1154,53 @@ async def chat_agent_stream(req: ChatAgentRequest, request: Request):
 
     return StreamingResponse(
         _stream_agent_response(config, req.modelId, req.message, req.sessionId, req.userId, req.llmModelId),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
+
+
+@router.post("/api/chat/agent/resume")
+async def chat_agent_resume(body: Dict[str, Any], request: Request):
+    """恢复被 interrupt 暂停的对话流（SSE）。
+
+    前端在收到 interrupt 事件、用户对推导关系候选做出确认/拒绝后调用本接口。
+    请求体：
+      - sessionId:   会话 ID（即首次流的 thread_id）
+      - modelId:     图谱模型 ID
+      - llmModelId:  可选，LLM 模型 ID（需与首次流一致）
+      - userId:      用户 ID
+      - decisions:   与 interrupt candidates 同序的布尔数组（true=确认写边，false=拒绝）
+    """
+    session_id = body.get("sessionId")
+    if not session_id:
+        raise HTTPException(status_code=400, detail="缺少 sessionId")
+    model_id = int(body.get("modelId") or 0)
+    llm_model_id = body.get("llmModelId")
+    user_id = body.get("userId")
+    decisions = body.get("decisions") or []
+
+    config: Dict[str, Any] = request.app.state.config
+    if not config:
+        raise HTTPException(status_code=500, detail="配置未加载")
+
+    model_cfg = _resolve_llm(config, llm_model_id)
+    agent, chat_model_name = _build_agent(model_cfg, model_id)
+    graph_config = {"recursion_limit": 50, "configurable": {"thread_id": str(session_id)}}
+
+    async def _resume_stream():
+        async for ev in _run_agent_stream(
+            agent, Command(resume=decisions), graph_config,
+            model_id=model_id, session_id=session_id, user_id=user_id,
+            message="", chat_model_name=chat_model_name, is_resume=True,
+        ):
+            yield ev
+
+    return StreamingResponse(
+        _resume_stream(),
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",

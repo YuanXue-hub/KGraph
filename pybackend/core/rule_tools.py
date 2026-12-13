@@ -2,9 +2,21 @@
 
 from langchain_core.tools import tool
 
-from core.rule_engine import RuleEngine
+from core.rule_engine import ReasonResult, RuleEngine
 
 _engine = RuleEngine()
+
+
+def run_reason(model_id: int, goal: str, max_rules: int = 5) -> ReasonResult:
+    """执行演绎推理并返回结构化结果（含推导关系候选）。
+
+    供 reason_with_rules 工具与对话流的自定义工具节点复用：工具仅取 to_text()，
+    而工具节点还需要拿到 derivations 候选明细用于中断确认。
+    """
+    if not goal or not goal.strip():
+        raise ValueError("goal 不能为空。")
+    max_rules = max(1, min(10, int(max_rules)))
+    return _engine.reason(model_id, goal=goal, max_rules=max_rules)
 
 
 @tool
@@ -42,8 +54,7 @@ def reason_with_rules(model_id: int, goal: str, max_rules: int = 5) -> str:
 
     返回每条结论对应「命中规则 + 建议 + 依据事实」，可解释可追溯。
     """
-    if not goal or not goal.strip():
-        return "错误：goal 不能为空。"
-    max_rules = max(1, min(10, int(max_rules)))
-    result = _engine.reason(model_id, goal=goal, max_rules=max_rules)
-    return result.to_text()
+    try:
+        return run_reason(model_id, goal, max_rules).to_text()
+    except ValueError as e:
+        return f"错误：{e}"

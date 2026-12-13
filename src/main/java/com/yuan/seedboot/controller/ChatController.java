@@ -94,6 +94,22 @@ public class ChatController {
     }
 
     /**
+     * 恢复被 interrupt 暂停的对话流（人在回路：用户对推导关系确认/拒绝后继续）
+     */
+    @PostMapping(value = "/agent/resume", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<ServerSentEvent<String>> agentResume(@RequestBody Map<String, Object> body, HttpServletRequest httpRequest) {
+        User loginUser = userService.getLoginUser(httpRequest);
+        Object sessionIdObj = body.get("sessionId");
+        String sessionId = sessionIdObj != null ? String.valueOf(sessionIdObj) : null;
+        if (sessionId == null || sessionId.isBlank()) {
+            throw new IllegalArgumentException("缺少 sessionId");
+        }
+        log.info("Chat Agent resume: sessionId={}, modelId={}, decisions={}, userId={}",
+                sessionId, body.get("modelId"), body.get("decisions"), loginUser.getId());
+        return chatService.chatAgentResume(body, loginUser.getId());
+    }
+
+    /**
      * 可用 LLM 模型清单（供前端问答/抽取/评估选择，用户隔离：仅自己的）
      */
     @GetMapping("/llm-models")

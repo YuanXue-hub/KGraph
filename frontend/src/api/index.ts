@@ -798,4 +798,55 @@ export interface LlmUsageData {
   byModel: LlmUsageByModel[]
 }
 
+/* ============ 规则推理引擎 ============ */
+export interface RuleConditionItem {
+  kind: string
+  varName: string
+  params: string
+  sortOrder?: number
+}
+
+export interface RuleActionItem {
+  kind: string
+  content?: string
+  confidence?: number
+  head?: string
+  predicate?: string
+  tail?: string
+}
+
+export const ruleApi = {
+  list(modelId: number | string) {
+    return request({ url: '/rule/list', method: 'get', params: { modelId } })
+  },
+  detail(id: number | string) {
+    return request({ url: '/rule/detail', method: 'get', params: { id } })
+  },
+  add(data: {
+    modelId: number | string
+    name: string
+    description?: string
+    priority?: number
+    enabled?: number
+    conditions?: RuleConditionItem[]
+    actions?: RuleActionItem[]
+  }) {
+    return request({ url: '/rule/add', method: 'post', data })
+  },
+  update(data: {
+    id: number | string
+    name?: string
+    description?: string
+    priority?: number
+    enabled?: number
+    conditions?: RuleConditionItem[]
+    actions?: RuleActionItem[]
+  }) {
+    return request({ url: '/rule/update', method: 'post', data })
+  },
+  delete(id: number | string) {
+    return request({ url: '/rule/delete', method: 'post', data: { id } })
+  }
+}
+
 export type { ApiResponse }

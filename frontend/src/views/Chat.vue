@@ -234,6 +234,85 @@
 
       <!-- 底部输入区（DeepSeek风格） -->
       <footer class="chat-footer">
+        <!-- 推导关系确认卡片：浮在输入框上方，等待用户逐条决策 -->
+        <div v-if="pendingConfirmMsg" class="confirm-panel" :class="{ collapsed: confirmCollapsed }">
+          <template v-if="!confirmCollapsed">
+            <div class="cp-head">
+              <span class="cp-eyebrow">写入确认</span>
+              <button type="button" class="cp-close" title="收起" @click.stop="confirmCollapsed = true">✕</button>
+            </div>
+            <div class="cp-title">这 {{ pendingConfirmMsg.derivations.length }} 条推导关系要写入图谱吗？</div>
+            <p class="cp-subtitle">确认的会写入图谱，拒绝的会被忽略，之后可以继续追问。</p>
+
+            <div class="cp-list">
+              <div
+                v-for="(d, di) in pendingConfirmMsg.derivations"
+                :key="'cp-' + di"
+                class="cp-item"
+                :class="{
+                  'is-confirm': pendingConfirmMsg.derivationDecisions[di] === true,
+                  'is-reject': pendingConfirmMsg.derivationDecisions[di] === false
+                }"
+              >
+                <span class="cp-index">{{ di + 1 }}</span>
+                <div class="cp-body">
+                  <div class="cp-triple">
+                    <span class="cp-node">{{ d.head }}</span>
+                    <span class="cp-pred">{{ d.predicate }}</span>
+                    <span class="cp-arrow">→</span>
+                    <span class="cp-node">{{ d.tail }}</span>
+                  </div>
+                  <div class="cp-hint">
+                    <span>{{ ruleSourceLabel(d) }}</span>
+                    <span v-if="d.confidence != null" class="cp-dot">·</span>
+                    <span v-if="d.confidence != null">置信度 {{ confidenceLabel(d) }}</span>
+                    <template v-if="d.facts && d.facts.length">
+                      <span class="cp-dot">·</span>
+                      <span class="cp-facts">{{ d.facts.join('；') }}</span>
+                    </template>
+                  </div>
+                </div>
+                <div class="cp-decide">
+                  <button
+                    type="button"
+                    class="cp-pill cp-pill-yes"
+                    :class="{ active: pendingConfirmMsg.derivationDecisions[di] === true }"
+                    @click.stop="setDerivationDecision(pendingConfirmMsg, di, true)"
+                  >写入</button>
+                  <button
+                    type="button"
+                    class="cp-pill cp-pill-no"
+                    :class="{ active: pendingConfirmMsg.derivationDecisions[di] === false }"
+                    @click.stop="setDerivationDecision(pendingConfirmMsg, di, false)"
+                  >忽略</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cp-foot">
+              <span class="cp-meta">
+                已选 {{ decisionCount(pendingConfirmMsg, true) }}
+                <span class="cp-meta-dim">/ 共 {{ pendingConfirmMsg.derivations.length }}</span>
+              </span>
+              <div class="cp-actions">
+                <button type="button" class="cp-btn cp-btn-ghost" @click.stop="decideAll(pendingConfirmMsg, false)">全部忽略</button>
+                <button
+                  type="button"
+                  class="cp-btn cp-btn-primary"
+                  :disabled="!allDerivationsDecided(pendingConfirmMsg)"
+                  @click.stop="submitDerivations(pendingConfirmMsg)"
+                >确认</button>
+              </div>
+            </div>
+          </template>
+
+          <button v-else type="button" class="cp-collapsed-bar" @click.stop="confirmCollapsed = false">
+            <span class="cp-collapsed-dot"></span>
+            {{ pendingConfirmMsg.derivations.length }} 条推导关系待确认
+            <span class="cp-collapsed-action">展开</span>
+          </button>
+        </div>
+
         <div class="footer-inner">
           <div class="input-shell" :class="{ focused: inputFocused, sending: sending }">
             <el-input
@@ -324,6 +403,16 @@ interface ToolCall {
   durationMs: number
 }
 
+interface DerivationCandidate {
+  head: string
+  predicate: string
+  tail: string
+  confidence: number
+  rule_id: string
+  rule_name: string
+  facts: string[]
+}
+
 interface Message {
   id: string
   role: 'user' | 'ai'
@@ -346,6 +435,12 @@ interface Message {
   answerDone: boolean
   thinkSeconds: number
   thinkStartAt: number
+
+  /** 推导关系确认候选（interrupt 事件下发） */
+  derivations: DerivationCandidate[]
+  awaitingConfirm: boolean
+  /** 每个候选的决策：true=确认写边，false=拒绝，null=未决定 */
+  derivationDecisions: (boolean | null)[]
 }
 
 // ========== 快速问题 ==========
@@ -532,14 +627,17 @@ function createEmptyMessage(role: 'user' | 'ai', content = ''): Message {
     answerDone: !content,
     thinkSeconds: 0,
     thinkStartAt: 0,
+    derivations: [],
+    awaitingConfirm: false,
+    derivationDecisions: [],
   }
 }
 
 function addMessage(role: 'user' | 'ai', content = ''): Message {
-  const msg = createEmptyMessage(role, content)
-  messages.value.push(msg)
+  messages.value.push(createEmptyMessage(role, content))
   scrollToBottom()
-  return msg
+  // 返回数组中的响应式对象（不能返回 push 进去的原始对象，否则后续修改不会触发视图更新）
+  return messages.value[messages.value.length - 1]
 }
 
 function scrollToBottom(smooth = true) {
@@ -754,6 +852,29 @@ async function deleteSession(index: number) {
 }
 
 // ========== 业务：发送消息 + SSE 流式解析 ==========
+// 收尾一条 AI 消息：停止 streaming、flush 缓冲、恢复输入框（幂等由调用方保证）
+function settleAiMessage(aiMsg: Message) {
+  aiMsg.streaming = false
+  const safeTimeout = window.setTimeout(() => {
+    flushTypewriterFor(aiMsg)
+    sending.value = false
+    scrollToBottom()
+  }, 1500)
+  const startedAt = Date.now()
+  const flushWait = window.setInterval(() => {
+    const noBuffer = !aiMsg.contentBuffer && !aiMsg.thinkingBuffer
+    if (noBuffer) {
+      clearTimeout(safeTimeout)
+      clearInterval(flushWait)
+      flushTypewriterFor(aiMsg)
+      sending.value = false
+      scrollToBottom()
+    } else if (Date.now() - startedAt > 1200) {
+      // 已等 1.2s 还有残余缓冲 → 强制flush等safeTimeout兜底
+    }
+  }, 60)
+}
+
 async function sendMessage(text?: string) {
   const msg = (text ?? inputText.value).trim()
   if (!msg) return
@@ -788,29 +909,11 @@ async function sendMessage(text?: string) {
 
   // 本轮收尾（done 事件到达立即执行；流异常关闭时由 finally 兜底，幂等只执行一次）
   let roundFinished = false
+  let interrupted = false
   const finishRound = () => {
     if (roundFinished) return
     roundFinished = true
-    aiMsg.streaming = false
-    // 立即启动 thinkDone/answerDone 倒计时 + 最多 1.5s 强制收尾
-    const safeTimeout = window.setTimeout(() => {
-      flushTypewriterFor(aiMsg)
-      sending.value = false
-      scrollToBottom()
-    }, 1500)
-    const startedAt = Date.now()
-    const flushWait = window.setInterval(() => {
-      const noBuffer = !aiMsg.contentBuffer && !aiMsg.thinkingBuffer
-      if (noBuffer) {
-        clearTimeout(safeTimeout)
-        clearInterval(flushWait)
-        flushTypewriterFor(aiMsg)
-        sending.value = false
-        scrollToBottom()
-      } else if (Date.now() - startedAt > 1200) {
-        // 已等 1.2s 还有残余缓冲 → 强制flush等safeTimeout兜底
-      }
-    }, 60)
+    settleAiMessage(aiMsg)
   }
 
   try {
@@ -905,6 +1008,15 @@ async function sendMessage(text?: string) {
             aiMsg.contentBuffer += errMsg
             break
           }
+          case 'interrupt': {
+            // 规则推理产出推导关系候选 → 暂停等待用户确认（不结束本轮）
+            aiMsg.derivations = Array.isArray(event.candidates) ? event.candidates : []
+            aiMsg.derivationDecisions = aiMsg.derivations.map(() => null)
+            aiMsg.awaitingConfirm = true
+            interrupted = true
+            scrollToBottom(false)
+            break
+          }
           case 'title': {
             // 首轮完成后后端补发的 AI 会话标题（在 done 之后到达）。按 sessionId 精准匹配——
             // 用户此时可能已切换/新建了别的会话，不能盲目更新"当前会话"的标题
@@ -936,9 +1048,159 @@ async function sendMessage(text?: string) {
     aiMsg.content += err
     aiMsg.contentBuffer += err
   } finally {
+    // 命中 interrupt 时流已结束但本轮未完成，等待用户确认后由 resumeStream 收尾
+    if (interrupted) return
     // 兜底：未收到 done（网络异常/连接断开）也要收尾；正常路径下 done 已处理过，幂等跳过
     finishRound()
   }
+}
+
+// 用户对推导关系候选做出确认/拒绝后，恢复被 interrupt 暂停的流式回答
+async function resumeStream(aiMsg: Message, decisions: boolean[]) {
+  aiMsg.awaitingConfirm = false
+  let finished = false
+  const finish = () => {
+    if (finished) return
+    finished = true
+    settleAiMessage(aiMsg)
+  }
+
+  try {
+    const response = await fetch('/api/v1/chat/agent/resume', {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'text/event-stream',
+      },
+      body: JSON.stringify({
+        sessionId: sessionId.value,
+        modelId: selectedModelId.value,
+        llmModelId: selectedLlmModelId.value,
+        userId: 0,
+        decisions,
+      }),
+    })
+
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+
+    const reader = response.body?.getReader()
+    if (!reader) throw new Error('浏览器不支持流式读取')
+
+    const decoder = new TextDecoder()
+    let buffer = ''
+
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+
+      buffer += decoder.decode(value, { stream: true })
+      const lines = buffer.split('\n')
+      buffer = lines.pop() || ''
+
+      for (const rawLine of lines) {
+        const line = rawLine.trimEnd()
+        if (!line || !line.startsWith('data:')) continue
+        const payload = line.slice(5).trimStart()
+        if (!payload || payload === '[DONE]') continue
+        let event: any
+        try { event = JSON.parse(payload) } catch { continue }
+
+        switch (event.type) {
+          case 'answer': {
+            const delta = event.content || ''
+            if (delta) {
+              aiMsg.content += delta
+              aiMsg.contentBuffer += delta
+            }
+            scrollToBottom(false)
+            break
+          }
+          case 'error': {
+            const errMsg = `\n\n⚠️ 请求出错：${event.message || '未知错误'}`
+            aiMsg.content += errMsg
+            aiMsg.contentBuffer += errMsg
+            break
+          }
+          case 'title': {
+            const newTitle = String(event.title || '').trim()
+            const titleSid = String(event.sessionId || '')
+            if (newTitle) {
+              const target = sessions.value.find(s => s.sessionId === titleSid)
+                ?? (currentSessionIndex.value >= 0 ? sessions.value[currentSessionIndex.value] : undefined)
+              if (target) target.title = newTitle
+            }
+            break
+          }
+          case 'done': {
+            buffer = ''
+            lines.length = 0
+            finish()
+            scrollToBottom(false)
+            break
+          }
+          default:
+            break
+        }
+      }
+    }
+  } catch (e: any) {
+    const err = `网络错误：${e?.message || String(e)}`
+    aiMsg.content += err
+    aiMsg.contentBuffer += err
+  } finally {
+    finish()
+  }
+}
+
+function setDerivationDecision(aiMsg: Message, index: number, decision: boolean) {
+  aiMsg.derivationDecisions[index] = decision
+}
+
+function allDerivationsDecided(aiMsg: Message): boolean {
+  return aiMsg.derivations.length > 0 && aiMsg.derivationDecisions.every(d => d !== null)
+}
+
+function decisionCount(aiMsg: Message, val: boolean): number {
+  return aiMsg.derivationDecisions.filter(d => d === val).length
+}
+
+function pendingCount(aiMsg: Message): number {
+  return aiMsg.derivationDecisions.filter(d => d === null).length
+}
+
+function confidenceLabel(d: DerivationCandidate): string {
+  return d.confidence != null ? Math.round(d.confidence * 100) + '%' : ''
+}
+
+function ruleSourceLabel(d: DerivationCandidate): string {
+  return d.rule_name || (d.rule_id != null ? '规则 #' + d.rule_id : '规则推理')
+}
+
+function submitDerivations(aiMsg: Message) {
+  if (aiMsg.derivationDecisions.some(d => d === null)) {
+    ElMessage.warning('请先对每条推导关系做出确认或拒绝')
+    return
+  }
+  resumeStream(aiMsg, aiMsg.derivationDecisions as boolean[])
+}
+
+// 当前等待确认的消息：从末尾向前找处于等待确认状态的 AI 消息
+const pendingConfirmMsg = computed(() => {
+  for (let i = messages.value.length - 1; i >= 0; i--) {
+    const m = messages.value[i]
+    if (m.role === 'ai' && m.awaitingConfirm && m.derivations.length > 0) return m
+  }
+  return undefined
+})
+
+const confirmCollapsed = ref(false)
+watch(pendingConfirmMsg, (val) => {
+  if (val) confirmCollapsed.value = false
+})
+
+function decideAll(aiMsg: Message, decision: boolean) {
+  aiMsg.derivationDecisions = aiMsg.derivations.map(() => decision)
 }
 
 // ========== 生命周期 ==========
@@ -1536,6 +1798,8 @@ watch(
 
 /* ============ 底部输入区 ============ */
 .chat-footer {
+  position: relative;
+  z-index: 5;
   flex-shrink: 0;
   border-top: 1px solid #f0f1f3;
   background: #ffffff;
@@ -1644,6 +1908,213 @@ watch(
   color: #c4c9d1;
   font-size: 12px;
   margin: 0;
+}
+
+/* ============ 推导关系确认面板（浮于输入框上方） ============ */
+.confirm-panel {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+  width: min(800px, calc(100% - 56px));
+  background: #ffffff;
+  border: 1px solid #e7e9ee;
+  border-radius: 14px;
+  box-shadow: 0 16px 48px -18px rgba(15, 23, 42, 0.28), 0 2px 8px rgba(15, 23, 42, 0.06);
+  z-index: 30;
+  animation: cp-in .2s cubic-bezier(.22, .61, .36, 1);
+}
+@keyframes cp-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.cp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 0;
+}
+.cp-eyebrow {
+  font-size: 12px;
+  color: #9aa1ad;
+}
+.cp-close {
+  border: none;
+  background: none;
+  padding: 2px 5px;
+  border-radius: 6px;
+  color: #c2c7d0;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.cp-close:hover { color: #6b7280; background: #f3f4f6; }
+
+.cp-title {
+  padding: 7px 18px 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #191b1f;
+}
+.cp-subtitle {
+  margin: 6px 18px 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #9aa1ad;
+}
+
+.cp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 14px 4px;
+}
+.cp-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid #eef0f4;
+  border-radius: 10px;
+  background: #fafbfc;
+  transition: border-color .15s ease, background .15s ease;
+}
+.cp-item.is-confirm { border-color: #cbe9dc; background: #f7fdfa; }
+.cp-item.is-reject { border-color: #f0dcdc; background: #fdf9f9; }
+
+.cp-index {
+  width: 16px;
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: #a8aeb9;
+  font-variant-numeric: tabular-nums;
+}
+.cp-body { flex: 1; min-width: 0; }
+.cp-triple {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.cp-node { color: #1f2430; font-weight: 600; }
+.cp-pred {
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: #eef1f6;
+  color: #586070;
+  font-size: 12px;
+  font-weight: 500;
+}
+.cp-arrow { color: #b8bdc7; font-size: 12px; }
+.cp-hint {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #9aa1ad;
+}
+.cp-dot { margin: 0 4px; color: #d3d7de; }
+.cp-facts {
+  color: #aeb4be;
+  display: -webkit-inline-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  vertical-align: bottom;
+  max-width: 100%;
+}
+
+.cp-decide { display: flex; gap: 6px; flex-shrink: 0; }
+.cp-pill {
+  border: 1px solid #e4e7ed;
+  background: #ffffff;
+  color: #6b7280;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.cp-pill:hover { border-color: #d3d8e0; color: #374151; }
+.cp-pill:focus-visible,
+.cp-btn:focus-visible,
+.cp-close:focus-visible,
+.cp-collapsed-bar:focus-visible {
+  outline: 2px solid #4f6bff;
+  outline-offset: 2px;
+}
+.cp-pill-yes.active { background: #0f9d70; border-color: #0f9d70; color: #ffffff; }
+.cp-pill-no.active { background: #e5484d; border-color: #e5484d; color: #ffffff; }
+
+.cp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px 14px;
+}
+.cp-meta {
+  font-size: 12.5px;
+  color: #4b5563;
+}
+.cp-meta-dim { color: #a8aeb9; }
+.cp-actions { display: flex; gap: 8px; }
+.cp-btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.cp-btn-ghost { background: #f3f4f6; color: #4b5563; }
+.cp-btn-ghost:hover { background: #e9ebef; }
+.cp-btn-primary {
+  min-width: 84px;
+  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 60%, #7C3AED 100%);
+  color: #ffffff;
+  font-weight: 600;
+}
+.cp-btn-primary:hover:not(:disabled) { filter: brightness(1.05); }
+.cp-btn-primary:disabled { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
+
+.cp-collapsed-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  color: #4b5563;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 14px;
+}
+.cp-collapsed-bar:hover { background: #fafbfc; }
+.cp-collapsed-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f0a02c;
+}
+.cp-collapsed-action {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4f6bff;
+}
+
+@media (max-width: 880px) {
+  .confirm-panel { width: calc(100% - 24px); }
+  .cp-item { flex-wrap: wrap; }
+  .cp-decide { margin-left: 26px; }
 }
 
 /* ============ 响应式 ============ */

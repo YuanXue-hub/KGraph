@@ -127,7 +127,8 @@ class ReasonResult:
     query_count: int = 0          # 图查询次数
     matched_bindings: int = 0     # 命中事实绑定组数
     elapsed_ms: int = 0           # 推理耗时（毫秒）
-    pending_derived: int = 0      # 进入人工审核的推导关系数
+    pending_derived: int = 0      # 命中的推导关系候选数（待用户在对话中确认）
+    derivations: List[Dict[str, Any]] = field(default_factory=list)  # 推导关系候选明细
 
     def to_text(self) -> str:
         diag = (f"评估规则 {self.evaluated_rules} 条 / 图查询 {self.query_count} 次"
@@ -135,7 +136,7 @@ class ReasonResult:
         if not self.conclusions:
             msg = f"未命中任何规则（{diag}），无法给出基于规则的推演结论。"
             if self.pending_derived:
-                msg += f"\n另有 {self.pending_derived} 条推导关系已进入人工审核（pending）。"
+                msg += f"\n另有 {self.pending_derived} 条推导关系待用户确认。"
             return msg
         lines = [f"规则推演共命中 {len(self.conclusions)} 条结论（{diag}）："]
         for i, c in enumerate(self.conclusions, 1):
@@ -146,7 +147,7 @@ class ReasonResult:
                 for f in c.facts:
                     lines.append(f"    · {f}")
         if self.pending_derived:
-            lines.append(f"\n另有 {self.pending_derived} 条推导关系已进入人工审核（pending）。")
+            lines.append(f"\n另有 {self.pending_derived} 条推导关系待用户确认。")
         return "\n".join(lines)
 
 
@@ -408,18 +409,18 @@ class RuleEngine:
                             )
                         )
                     elif action.kind == "derive_relation":
-                        # 推导关系：实例化 head/tail，写 reasoning_conclusion（pending，走人工审核）
+                        # 推导关系：实例化 head/tail，收集为候选（交对话流中的确认节点处理）
                         head_name = self._substitute(action.head, binding)
                         tail_name = self._substitute(action.tail, binding)
-                        content = f"{head_name} --[{action.predicate}]--> {tail_name}"
-                        facts_json = json.dumps({
+                        result.derivations.append({
                             "head": head_name,
                             "predicate": action.predicate,
                             "tail": tail_name,
                             "confidence": action.confidence,
+                            "rule_id": rule.id,
+                            "rule_name": rule.name,
                             "facts": facts,
-                        }, ensure_ascii=False)
-                        self._save_derived_conclusion(model_id, rule, content, facts_json)
+                        })
                         result.pending_derived += 1
 
         result.evaluated_rules = min(len(rules), max_rules)
@@ -427,26 +428,6 @@ class RuleEngine:
         result.matched_bindings = matched_bindings
         result.elapsed_ms = int((time.time() - start) * 1000)
         return result
-
-    @staticmethod
-    def _save_derived_conclusion(model_id: int, rule: Rule, content: str, facts_json: str) -> None:
-        """写推导关系结论到 reasoning_conclusion（status=pending，待人工审核）。"""
-        from utils.db.mysql_client import MysqlClient
-
-        try:
-            rule_id = int(rule.id) if str(rule.id).isdigit() else None
-        except (TypeError, ValueError):
-            rule_id = None
-        try:
-            MysqlClient().save_reasoning_conclusion(
-                model_id=model_id,
-                rule_id=rule_id,
-                conclusion_type="derived_relation",
-                content=content,
-                facts_json=facts_json,
-            )
-        except Exception as e:
-            logger.warning("写推理结论表失败（规则「%s」）: %s", rule.name, e)
 
     @staticmethod
     def _goal_score(rule: Rule, goal: str) -> int:

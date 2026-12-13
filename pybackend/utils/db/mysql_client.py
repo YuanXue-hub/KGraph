@@ -385,17 +385,3 @@ class MysqlClient:
                 "actions": act_map.get(rid, []),
             })
         return result
-
-    def save_reasoning_conclusion(self, model_id: int, rule_id: Optional[int],
-                                  conclusion_type: str, content: str,
-                                  facts_json: str) -> int:
-        """写入一条推理结论（pending，待人工审核），返回结论 id。"""
-        self._ensure_connection()
-        with self.connection.cursor() as cursor:
-            cursor.execute(
-                "INSERT INTO reasoning_conclusion "
-                "(modelId, ruleId, conclusionType, content, factsJson, status) "
-                "VALUES (%s, %s, %s, %s, %s, 'pending')",
-                (model_id, rule_id, conclusion_type, content, facts_json),
-            )
-            return int(cursor.lastrowid)
