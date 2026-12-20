@@ -125,8 +125,36 @@ const router = createRouter({
   routes
 })
 
+const FAVICON_LINKS = [
+  { rel: 'icon', type: 'image/svg+xml', href: '/kgraph-mark.svg?v=3' },
+  { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/kgraph-mark-32.png?v=3' },
+  { rel: 'icon', type: 'image/x-icon', href: '/kgraph-mark.ico?v=3' },
+  { rel: 'apple-touch-icon', sizes: '180x180', href: '/kgraph-touch.png?v=3' }
+]
+
+function ensureFavicon() {
+  const existing = Array.from(
+    document.head.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]')
+  )
+  const currentKey = existing
+    .map((el) => `${el.getAttribute('rel')}|${el.getAttribute('href')}`)
+    .join(';')
+  const wantedKey = FAVICON_LINKS.map((item) => `${item.rel}|${item.href}`).join(';')
+  if (existing.length === FAVICON_LINKS.length && currentKey === wantedKey) return
+
+  existing.forEach((el) => el.remove())
+  for (const item of FAVICON_LINKS) {
+    const link = document.createElement('link')
+    for (const [key, value] of Object.entries(item)) {
+      link.setAttribute(key, value)
+    }
+    document.head.appendChild(link)
+  }
+}
+
 router.beforeEach(async (to, _from, next) => {
   document.title = (to.meta.title as string) || 'KGraph'
+  ensureFavicon()
   if (to.path === '/login' || to.path === '/') {
     next()
     return

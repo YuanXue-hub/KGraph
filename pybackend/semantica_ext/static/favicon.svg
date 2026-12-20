@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="kgRing" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6366f1" />
+      <stop offset="1" stop-color="#8b5cf6" />
+    </linearGradient>
+    <linearGradient id="kgNode" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#706af6" />
+      <stop offset="1" stop-color="#9e81fa" />
+    </linearGradient>
+  </defs>
+
+  <!-- 中心放射连线（呼吸流动） -->
+  <g stroke="url(#kgNode)" stroke-width="3.68" stroke-linecap="round">
+    <line x1="32" y1="32" x2="32" y2="7.2" opacity="0.55">
+      <animate attributeName="opacity" values="0.25;0.62;0.25" dur="4s" repeatCount="indefinite" />
+    </line>
+    <line x1="32" y1="32" x2="53.477" y2="19.6" opacity="0.55">
+      <animate attributeName="opacity" values="0.25;0.62;0.25" dur="4s" begin="0.66s" repeatCount="indefinite" />
+    </line>
+    <line x1="32" y1="32" x2="53.477" y2="44.4" opacity="0.55">
+      <animate attributeName="opacity" values="0.25;0.62;0.25" dur="4s" begin="1.33s" repeatCount="indefinite" />
+    </line>
+    <line x1="32" y1="32" x2="32" y2="56.8" opacity="0.55">
+      <animate attributeName="opacity" values="0.25;0.62;0.25" dur="4s" begin="2s" repeatCount="indefinite" />
+    </line>
+    <line x1="32" y1="32" x2="10.523" y2="44.4" opacity="0.55">
+      <animate attributeName="opacity" values="0.25;0.62;0.25" dur="4s" begin="2.66s" repeatCount="indefinite" />
+    </line>
+    <line x1="32" y1="32" x2="10.523" y2="19.6" opacity="0.55">
+      <animate attributeName="opacity" values="0.25;0.62;0.25" dur="4s" begin="3.33s" repeatCount="indefinite" />
+    </line>
+  </g>
+
+  <!-- 六边形关系骨架 -->
+  <polygon points="32,7.2 53.477,19.6 53.477,44.4 32,56.8 10.523,44.4 10.523,19.6"
+           fill="none" stroke="url(#kgRing)" stroke-width="4.6" stroke-linejoin="round" />
+
+  <!-- 外围 6 个知识节点（错位脉动） -->
+  <g fill="url(#kgNode)">
+    <circle cx="32" cy="7.2" r="5.2">
+      <animate attributeName="r" values="5.2;4.4;5.2" dur="3s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="53.477" cy="19.6" r="5.2">
+      <animate attributeName="r" values="5.2;4.4;5.2" dur="3s" begin="0.5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="53.477" cy="44.4" r="5.2">
+      <animate attributeName="r" values="5.2;4.4;5.2" dur="3s" begin="1s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="32" cy="56.8" r="5.2">
+      <animate attributeName="r" values="5.2;4.4;5.2" dur="3s" begin="1.5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="10.523" cy="44.4" r="5.2">
+      <animate attributeName="r" values="5.2;4.4;5.2" dur="3s" begin="2s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="10.523" cy="19.6" r="5.2">
+      <animate attributeName="r" values="5.2;4.4;5.2" dur="3s" begin="2.5s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- 中心核心节点（呼吸脉冲） -->
+  <circle cx="32" cy="32" r="8.8" fill="url(#kgRing)">
+    <animate attributeName="r" values="8.8;9.7;8.8" dur="3s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="32" cy="32" r="3.2" fill="#e0e7ff">
+    <animate attributeName="opacity" values="0.95;0.6;0.95" dur="3s" repeatCount="indefinite" />
+  </circle>
+</svg>

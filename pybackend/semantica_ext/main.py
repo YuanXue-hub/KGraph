@@ -159,6 +159,18 @@ def index():
     return FileResponse(os.path.join(BASE_DIR, "static", "index.html"))
 
 
+@app.get("/kgraph-mark.svg", include_in_schema=False)
+@app.get("/favicon.svg", include_in_schema=False)
+def favicon_svg():
+    return FileResponse(os.path.join(BASE_DIR, "static", "kgraph-mark.svg"), media_type="image/svg+xml")
+
+
+@app.get("/kgraph-mark.ico", include_in_schema=False)
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon_ico():
+    return FileResponse(os.path.join(BASE_DIR, "static", "kgraph-mark.ico"), media_type="image/x-icon")
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8002)
