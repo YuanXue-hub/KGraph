@@ -87,7 +87,7 @@ vim docker/config/config.json
 vim docker/config/application-local.yml
 
 # 2. 初始化数据库（外部 MySQL 与 Neo4j）
-mysql -h <host> -uroot -p < sql/kgraph.sql   # 按序导入 sql/*.sql
+mysql -h <host> -uroot -p seedboot < sql/init_all.sql   # 全量建表（25 张）
 cypher-shell -a bolt://<neo4j-host>:7687 -u neo4j -p <pwd> -f sql/graph.sql
 
 # 3. 构建并启动

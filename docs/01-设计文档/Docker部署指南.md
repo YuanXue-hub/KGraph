@@ -611,23 +611,16 @@ docker compose logs -f java pybackend
 mysql -h <mysql-host> -P 3306 -uroot -p \
   -e "CREATE DATABASE IF NOT EXISTS seedboot DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
-# 按序导入（chat_session.sql 为会话标题表，勿漏）
+# 全量初始化（25 张表，含本体、规则推理、工具调用记录）
 cd /Users/Yuan/xy_workspace/2.projects/java/KGraph
-for f in sql/kgraph.sql sql/user.sql sql/chat_history.sql sql/chat_session.sql sql/llm_model.sql sql/log.sql; do
-  mysql -h <mysql-host> -P 3306 -uroot -p seedboot < "$f"
-done
+mysql -h <mysql-host> -P 3306 -uroot -p seedboot < sql/init_all.sql
 ```
 
-> 脚本内均为 `CREATE TABLE IF NOT EXISTS`，可重复执行。
+> `init_all.sql` 包含全部表结构；规则、本体等数据在系统启动后通过页面配置。
 
-### 10.2 更新 `llm_model` 表的 API Key
+### 10.2 配置 `llm_model` 表
 
-[llm_model.sql](file:///Users/Yuan/xy_workspace/2.projects/java/KGraph/sql/llm_model.sql) 中三条初始记录的 `api_key` 为占位符 `REPLACE_ME`，不更新则智能问答无法调用模型：
-
-```bash
-mysql -h <mysql-host> -P 3306 -uroot -p seedboot \
-  -e "UPDATE llm_model SET api_key='sk-your-llm-api-key';"
-```
+`llm_model` 表初始无预置记录，启动后请在「模型管理」页面添加模型并填写 API Key（或通过 SQL 写入）。
 
 ### 10.3 Neo4j：执行约束/索引脚本
 
