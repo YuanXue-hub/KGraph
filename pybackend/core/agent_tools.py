@@ -766,15 +766,15 @@ def query_temporal(
     # 空字符串的 vt_from/vt_to 视为永久有效，不被过滤
     time_conds = []
     if as_of:
-        # 时间点：vt_from <= as_of 且 (vt_to >= as_of 或 vt_to 为空)
+        # 时间点：vt_from <= as_of 且 (vt_to >= as_of 或 vt_to 为空/缺失)
         time_conds.append(
-            "(r.vt_from = '' OR r.vt_from <= $as_of) AND "
-            "(r.vt_to = '' OR r.vt_to >= $as_of)"
+            "(coalesce(r.vt_from, '') = '' OR r.vt_from <= $as_of) AND "
+            "(coalesce(r.vt_to, '') = '' OR r.vt_to >= $as_of)"
         )
     if from_time:
-        time_conds.append("(r.vt_to = '' OR r.vt_to >= $from_time)")
+        time_conds.append("(coalesce(r.vt_to, '') = '' OR r.vt_to >= $from_time)")
     if to_time:
-        time_conds.append("(r.vt_from = '' OR r.vt_from <= $to_time)")
+        time_conds.append("(coalesce(r.vt_from, '') = '' OR r.vt_from <= $to_time)")
 
     where_time = " AND " + " AND ".join(time_conds) if time_conds else ""
 

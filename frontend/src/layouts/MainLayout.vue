@@ -238,6 +238,8 @@ async function handleCommand(command: string) {
   transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 /* 侧边栏右侧细分割线（更精致） */
@@ -253,6 +255,7 @@ async function handleCommand(command: string) {
 
 .logo {
   height: 60px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -289,6 +292,18 @@ async function handleCommand(command: string) {
   border-right: none;
   background-color: transparent;
   padding: 8px 0;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.side-menu::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .side-menu:not(.el-menu--collapse) {

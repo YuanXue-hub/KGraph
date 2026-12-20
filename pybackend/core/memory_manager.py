@@ -76,8 +76,8 @@ class MemoryManager:
         history = self.get_memory(session_id)
         return self._to_langchain_messages(history)
 
-    def add_memory(self, session_id: str, role: str, content: str, user_id: int) -> None:
-        """追加一条消息，同时写入 Redis 和 MySQL。
+    def add_memory(self, session_id: str, role: str, content: str, user_id: int) -> Optional[int]:
+        """追加一条消息，同时写入 Redis 和 MySQL，返回 MySQL 自增 id（作为该轮 turnId 来源）。
 
         Args:
             session_id: 会话 ID
@@ -88,7 +88,7 @@ class MemoryManager:
         # Redis（模型历史记忆，每天 0 点过期）
         self.redis.add_message(session_id, role, content)
         # MySQL（永久存储）
-        self.mysql.add_message(role, session_id, content, user_id)
+        return self.mysql.add_message(role, session_id, content, user_id)
 
     def clear_memory(self, session_id: str) -> None:
         """清除 Redis 记忆（MySQL 永久存储保留）。"""

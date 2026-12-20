@@ -238,37 +238,37 @@
         <div v-if="pendingConfirmMsg" class="confirm-panel" :class="{ collapsed: confirmCollapsed }">
           <template v-if="!confirmCollapsed">
             <div class="cp-head">
-              <span class="cp-eyebrow">写入确认</span>
+              <span class="cp-eyebrow">人工审核</span>
               <button type="button" class="cp-close" title="收起" @click.stop="confirmCollapsed = true">✕</button>
             </div>
-            <div class="cp-title">这 {{ pendingConfirmMsg.derivations.length }} 条推导关系要写入图谱吗？</div>
-            <p class="cp-subtitle">确认的会写入图谱，拒绝的会被忽略，之后可以继续追问。</p>
+            <div class="cp-title">这 {{ pendingConfirmMsg.derivations.length }} 条推导关系是否接受？</div>
+            <p class="cp-subtitle">接受的会写入图谱，拒绝的不会写入，之后可以继续追问。</p>
 
             <div class="cp-list">
               <div
-                v-for="(d, di) in pendingConfirmMsg.derivations"
-                :key="'cp-' + di"
+                v-for="item in pagedConfirmItems"
+                :key="'cp-' + item.index"
                 class="cp-item"
                 :class="{
-                  'is-confirm': pendingConfirmMsg.derivationDecisions[di] === true,
-                  'is-reject': pendingConfirmMsg.derivationDecisions[di] === false
+                  'is-confirm': pendingConfirmMsg.derivationDecisions[item.index] === true,
+                  'is-reject': pendingConfirmMsg.derivationDecisions[item.index] === false
                 }"
               >
-                <span class="cp-index">{{ di + 1 }}</span>
+                <span class="cp-index">{{ item.index + 1 }}</span>
                 <div class="cp-body">
                   <div class="cp-triple">
-                    <span class="cp-node">{{ d.head }}</span>
-                    <span class="cp-pred">{{ d.predicate }}</span>
+                    <span class="cp-node">{{ item.d.head }}</span>
+                    <span class="cp-pred">{{ item.d.predicate }}</span>
                     <span class="cp-arrow">→</span>
-                    <span class="cp-node">{{ d.tail }}</span>
+                    <span class="cp-node">{{ item.d.tail }}</span>
                   </div>
                   <div class="cp-hint">
-                    <span>{{ ruleSourceLabel(d) }}</span>
-                    <span v-if="d.confidence != null" class="cp-dot">·</span>
-                    <span v-if="d.confidence != null">置信度 {{ confidenceLabel(d) }}</span>
-                    <template v-if="d.facts && d.facts.length">
+                    <span>{{ ruleSourceLabel(item.d) }}</span>
+                    <span v-if="item.d.confidence != null" class="cp-dot">·</span>
+                    <span v-if="item.d.confidence != null">置信度 {{ confidenceLabel(item.d) }}</span>
+                    <template v-if="item.d.facts && item.d.facts.length">
                       <span class="cp-dot">·</span>
-                      <span class="cp-facts">{{ d.facts.join('；') }}</span>
+                      <span class="cp-facts">{{ item.d.facts.join('；') }}</span>
                     </template>
                   </div>
                 </div>
@@ -276,26 +276,42 @@
                   <button
                     type="button"
                     class="cp-pill cp-pill-yes"
-                    :class="{ active: pendingConfirmMsg.derivationDecisions[di] === true }"
-                    @click.stop="setDerivationDecision(pendingConfirmMsg, di, true)"
-                  >写入</button>
+                    :class="{ active: pendingConfirmMsg.derivationDecisions[item.index] === true }"
+                    @click.stop="setDerivationDecision(pendingConfirmMsg, item.index, true)"
+                  >接受</button>
                   <button
                     type="button"
                     class="cp-pill cp-pill-no"
-                    :class="{ active: pendingConfirmMsg.derivationDecisions[di] === false }"
-                    @click.stop="setDerivationDecision(pendingConfirmMsg, di, false)"
-                  >忽略</button>
+                    :class="{ active: pendingConfirmMsg.derivationDecisions[item.index] === false }"
+                    @click.stop="setDerivationDecision(pendingConfirmMsg, item.index, false)"
+                  >拒绝</button>
                 </div>
               </div>
             </div>
 
+            <div v-if="confirmTotalPages > 1" class="cp-pager">
+              <button
+                type="button"
+                class="cp-page-btn"
+                :disabled="confirmPage <= 1"
+                @click.stop="confirmPage--"
+              >上一页</button>
+              <span class="cp-page-info">{{ confirmPage }} / {{ confirmTotalPages }}</span>
+              <button
+                type="button"
+                class="cp-page-btn"
+                :disabled="confirmPage >= confirmTotalPages"
+                @click.stop="confirmPage++"
+              >下一页</button>
+            </div>
+
             <div class="cp-foot">
               <span class="cp-meta">
-                已选 {{ decisionCount(pendingConfirmMsg, true) }}
+                已接受 {{ decisionCount(pendingConfirmMsg, true) }}
                 <span class="cp-meta-dim">/ 共 {{ pendingConfirmMsg.derivations.length }}</span>
               </span>
               <div class="cp-actions">
-                <button type="button" class="cp-btn cp-btn-ghost" @click.stop="decideAll(pendingConfirmMsg, false)">全部忽略</button>
+                <button type="button" class="cp-btn cp-btn-ghost" @click.stop="decideAll(pendingConfirmMsg, false)">全部拒绝</button>
                 <button
                   type="button"
                   class="cp-btn cp-btn-primary"
@@ -308,7 +324,7 @@
 
           <button v-else type="button" class="cp-collapsed-bar" @click.stop="confirmCollapsed = false">
             <span class="cp-collapsed-dot"></span>
-            {{ pendingConfirmMsg.derivations.length }} 条推导关系待确认
+            {{ pendingConfirmMsg.derivations.length }} 条推导关系待审核
             <span class="cp-collapsed-action">展开</span>
           </button>
         </div>
@@ -773,8 +789,23 @@ async function loadSessionMessages(session: ChatSession) {
     const res = await fetch(`/api/v1/chat/session/${session.sessionId}/messages`, { credentials: 'include' })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const data = await res.json()
-    const list: { role: string; content: string }[] = data.messages || []
-    session.messages = list.map(m => createEmptyMessage(m.role === 'user' ? 'user' : 'ai', m.content))
+    const list: { role: string; content: string; toolCalls?: any[] }[] = data.messages || []
+    session.messages = list.map(m => {
+      const msg = createEmptyMessage(m.role === 'user' ? 'user' : 'ai', m.content)
+      // 历史消息合并工具调用信息：挂到对应的 ai 消息上，复用现有 toolcall-list 卡片渲染
+      if (m.role === 'ai' && Array.isArray(m.toolCalls) && m.toolCalls.length) {
+        msg.toolCalls = m.toolCalls.map((tc: any) => ({
+          tool: tc.tool || '工具',
+          input: tc.input || '',
+          output: tc.output || '',
+          status: tc.status === 'running' ? 'running' : 'done',
+          collapsed: true,
+          startedAt: 0,
+          durationMs: tc.durationMs || 0,
+        }))
+      }
+      return msg
+    })
     messages.value = [...session.messages]
   } catch (e) {
     console.error('加载会话消息失败', e)
@@ -1200,11 +1231,15 @@ function ruleSourceLabel(d: DerivationCandidate): string {
 
 function submitDerivations(aiMsg: Message) {
   if (aiMsg.derivationDecisions.some(d => d === null)) {
-    ElMessage.warning('请先对每条推导关系做出确认或拒绝')
+    ElMessage.warning('请先对每条推导关系做出接受或拒绝')
     return
   }
   resumeStream(aiMsg, aiMsg.derivationDecisions as boolean[])
 }
+
+// 人工审核卡片分页：每页 3 条
+const CONFIRM_PAGE_SIZE = 3
+const confirmPage = ref(1)
 
 // 当前等待确认的消息：从末尾向前找处于等待确认状态的 AI 消息
 const pendingConfirmMsg = computed(() => {
@@ -1215,9 +1250,29 @@ const pendingConfirmMsg = computed(() => {
   return undefined
 })
 
+const confirmTotalPages = computed(() => {
+  const total = pendingConfirmMsg.value?.derivations.length || 0
+  return Math.max(1, Math.ceil(total / CONFIRM_PAGE_SIZE))
+})
+
+const pagedConfirmItems = computed(() => {
+  const list = pendingConfirmMsg.value?.derivations || []
+  const start = (confirmPage.value - 1) * CONFIRM_PAGE_SIZE
+  return list.slice(start, start + CONFIRM_PAGE_SIZE).map((d, i) => ({
+    d,
+    index: start + i,
+  }))
+})
+
 const confirmCollapsed = ref(false)
 watch(pendingConfirmMsg, (val) => {
-  if (val) confirmCollapsed.value = false
+  if (val) {
+    confirmCollapsed.value = false
+    confirmPage.value = 1
+  }
+})
+watch(confirmTotalPages, (total) => {
+  if (confirmPage.value > total) confirmPage.value = total
 })
 
 function decideAll(aiMsg: Message, decision: boolean) {
@@ -2071,6 +2126,32 @@ watch(
 }
 .cp-pill-yes.active { background: #0f9d70; border-color: #0f9d70; color: #ffffff; }
 .cp-pill-no.active { background: #e5484d; border-color: #e5484d; color: #ffffff; }
+
+.cp-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 18px 0;
+}
+.cp-page-btn {
+  border: 1px solid #e4e7ed;
+  background: #ffffff;
+  color: #4b5563;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.cp-page-btn:hover:not(:disabled) { border-color: #d3d8e0; color: #1f2430; }
+.cp-page-btn:disabled { color: #c2c7d0; cursor: not-allowed; background: #fafbfc; }
+.cp-page-btn:focus-visible { outline: 2px solid #4f6bff; outline-offset: 2px; }
+.cp-page-info {
+  font-size: 12px;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+}
 
 .cp-foot {
   display: flex;

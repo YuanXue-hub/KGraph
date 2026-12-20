@@ -613,10 +613,11 @@ async def _stream_agent_response(config: Dict[str, Any], model_id: int, message:
 
     # ── 加载历史记忆并保存用户消息 ──
     history_messages = []
+    turn_id: Optional[int] = None
     if session_id:
         try:
             history_messages = memory_manager.get_langchain_memory(session_id)
-            memory_manager.add_memory(session_id, "user", message, user_id or 0)
+            turn_id = memory_manager.add_memory(session_id, "user", message, user_id or 0)
         except Exception as e:
             traceback.print_exc()
             # 记忆加载失败不阻断对话，降级为无记忆模式
@@ -628,13 +629,13 @@ async def _stream_agent_response(config: Dict[str, Any], model_id: int, message:
     input_payload = {"messages": agent_messages, "model_id": model_id, "pending_derivations": []}
     async for ev in _run_agent_stream(
         agent, input_payload, graph_config,
-        model_id=model_id, session_id=session_id, user_id=user_id,
+        model_id=model_id, session_id=session_id, user_id=user_id, turn_id=turn_id,
         message=message, chat_model_name=chat_model_name, is_resume=False,
     ):
         yield ev
 
 
-async def _run_agent_stream(agent, input_payload, graph_config: Dict[str, Any], *, model_id: int, session_id: Optional[str], user_id: Optional[int], message: str, chat_model_name: str, is_resume: bool = False):
+async def _run_agent_stream(agent, input_payload, graph_config: Dict[str, Any], *, model_id: int, session_id: Optional[str], user_id: Optional[int], turn_id: Optional[int] = None, message: str, chat_model_name: str, is_resume: bool = False):
     """运行 Agent 流式事件循环，产出 SSE 事件。
 
     首次运行 input_payload 为 {"messages": [...], "model_id":..., "pending_derivations":[]}；
@@ -646,7 +647,7 @@ async def _run_agent_stream(agent, input_payload, graph_config: Dict[str, Any], 
     tool_calls_made = is_resume
     tool_executed = is_resume  # 关键：是否已经有至少一个工具执行完成（on_tool_end 已触发）→ 进入正式回答阶段
     saw_chat_model_stream = False  # 是否已触发过 on_chat_model_stream（逐 token），用于去重 on_chain_stream
-    running_tools: Dict[str, str] = {}  # run_id → tool_name
+    running_tools: Dict[str, Dict[str, Any]] = {}  # run_id → {name, db_id, start}（工具调用落库追踪）
     thinking_streamed_len = 0   # 流式阶段实际已推送的思考字数
     answer_streamed_len = 0     # 流式阶段实际已推送的回答字数
     think_state: Optional[str] = None
@@ -687,18 +688,29 @@ async def _run_agent_stream(agent, input_payload, graph_config: Dict[str, Any], 
                 tool_input = event.get("data", {}).get("input", {})
                 if isinstance(tool_input, dict) and "model_id" not in tool_input:
                     tool_input["model_id"] = model_id
-                running_tools[run_id] = tool_name
+                args_str = json.dumps(tool_input, ensure_ascii=False)
+                # 落库：插入 running 状态，记录 db_id 供完成后更新
+                db_id: Optional[int] = None
+                if session_id and turn_id:
+                    try:
+                        db_id = MysqlClient().add_tool_call(
+                            session_id, turn_id, tool_name, args_str, user_id or 0, status="running"
+                        )
+                    except Exception:
+                        logger.exception("工具调用落库失败（start）")
+                running_tools[run_id] = {"name": tool_name, "db_id": db_id, "start": time.time()}
                 tool_calls_made = True
                 yield _sse_event("tool_call", {
                     "tool": tool_name,
-                    "input": json.dumps(tool_input, ensure_ascii=False),
+                    "input": args_str,
                     "status": "running",
                 })
 
             # ── 工具调用完成 ──
             elif kind == "on_tool_end":
                 run_id = event.get("run_id", "")
-                tool_name = running_tools.pop(run_id, event.get("name", ""))
+                info = running_tools.pop(run_id, None)
+                tool_name = (info or {}).get("name") or event.get("name", "")
                 raw_output = event.get("data", {}).get("output", "")
                 if hasattr(raw_output, "content"):
                     extracted: Any = raw_output.content
@@ -712,6 +724,15 @@ async def _run_agent_stream(agent, input_payload, graph_config: Dict[str, Any], 
                         cleaned_output = str(raw_output)
                 else:
                     cleaned_output = str(raw_output) if raw_output else ""
+                # 落库：更新 done + 结果 + 耗时
+                if info and info.get("db_id"):
+                    try:
+                        duration_ms = int((time.time() - info["start"]) * 1000) if info.get("start") else None
+                        MysqlClient().update_tool_call(
+                            info["db_id"], "done", result=cleaned_output, duration_ms=duration_ms
+                        )
+                    except Exception:
+                        logger.exception("工具调用落库失败（done）")
                 # 关键：有工具真正完成 → 此后的 LLM 输出是正式回答
                 tool_executed = True
                 yield _sse_event("tool_call", {
@@ -736,6 +757,15 @@ async def _run_agent_stream(agent, input_payload, graph_config: Dict[str, Any], 
                         tinput = (getattr(tm, "additional_kwargs", None) or {}).get("input", {})
                         if not isinstance(tinput, str):
                             tinput = json.dumps(tinput, ensure_ascii=False)
+                        # 落库：reason_with_rules 不经过 on_tool_start/end，此处直接按 done 记录
+                        if session_id and turn_id:
+                            try:
+                                MysqlClient().add_tool_call(
+                                    session_id, turn_id, tname, tinput, user_id or 0,
+                                    status="done", result=tcontent,
+                                )
+                            except Exception:
+                                logger.exception("规则推理工具调用落库失败")
                         tool_executed = True
                         yield _sse_event("tool_call", {
                             "tool": tname,
@@ -1233,10 +1263,17 @@ async def chat_agent_resume(body: Dict[str, Any], request: Request):
     agent, chat_model_name = _build_agent(model_cfg, model_id)
     graph_config = {"recursion_limit": 50, "configurable": {"thread_id": str(session_id)}}
 
+    # 恢复阶段：工具调用仍归属到该会话最近一条 user 消息对应的轮次
+    turn_id: Optional[int] = None
+    try:
+        turn_id = MysqlClient().get_latest_turn_id(str(session_id))
+    except Exception:
+        turn_id = None
+
     async def _resume_stream():
         async for ev in _run_agent_stream(
             agent, Command(resume=decisions), graph_config,
-            model_id=model_id, session_id=session_id, user_id=user_id,
+            model_id=model_id, session_id=session_id, user_id=user_id, turn_id=turn_id,
             message="", chat_model_name=chat_model_name, is_resume=True,
         ):
             yield ev

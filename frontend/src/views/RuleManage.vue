@@ -22,7 +22,7 @@
         </div>
         <div class="toolbar-right">
           <el-button :icon="Refresh" circle @click="loadList" />
-          <el-button type="primary" :icon="Plus" :disabled="!modelId" @click="openAdd">
+          <el-button type="primary" :disabled="!modelId" @click="openAdd">
             新建规则
           </el-button>
         </div>
@@ -150,24 +150,7 @@
                     <!-- 实体类型 -->
                     <div v-if="c.kind === 'entity_type'" class="fields">
                       <div class="f">
-                        <span class="f-label">实体</span>
-                        <el-select
-                          :model-value="c.varName"
-                          class="w-var"
-                          placeholder="选择实体"
-                          @change="(v: string) => onVarChange(c, 'varName', v)"
-                        >
-                          <el-option
-                            v-for="v in entityVarOptions(c.varName)"
-                            :key="v.value"
-                            :label="v.label"
-                            :value="v.value"
-                          />
-                          <el-option label="＋ 新增实体" value="__new__" />
-                        </el-select>
-                      </div>
-                      <div class="f">
-                        <span class="f-label">类型为</span>
+                        <span class="f-label">实体类型</span>
                         <el-select
                           v-model="c.entityType"
                           class="w-type"
@@ -184,25 +167,46 @@
                           />
                         </el-select>
                       </div>
+                      <span
+                        class="entity-alias"
+                        :class="{ 'is-pending': !c.entityType }"
+                        :title="c.entityType ? '后续条件用这个名称引用该实体' : '选择类型后自动命名'"
+                      >
+                        {{ c.entityType ? varLabel(c.varName) : '待命名' }}
+                      </span>
                     </div>
 
                     <!-- 属性 -->
                     <div v-else-if="c.kind === 'property'" class="fields">
-                      <div class="f">
+                      <template v-if="varList.length === 1">
+                        <span class="f-label">作用于</span>
+                        <span class="entity-ref">{{ varLabel(varList[0].value) }}</span>
+                      </template>
+                      <div v-else class="f">
                         <span class="f-label">实体</span>
                         <el-select
                           :model-value="c.varName"
                           class="w-var"
-                          placeholder="选择实体"
-                          @change="(v: string) => onVarChange(c, 'varName', v)"
+                          placeholder="选择或新建实体"
+                          @change="(v: string) => onEntityPick(c, 'varName', v)"
                         >
-                          <el-option
-                            v-for="v in varList"
-                            :key="v.value"
-                            :label="v.label"
-                            :value="v.value"
-                          />
-                          <el-option label="＋ 新增实体" value="__new__" />
+                          <el-option-group v-if="varList.length" label="已有实体">
+                            <el-option
+                              v-for="v in varList"
+                              :key="v.value"
+                              :label="v.label"
+                              :value="v.value"
+                            />
+                          </el-option-group>
+                          <el-option-group label="新建指定类型实体">
+                            <el-option
+                              v-for="e in entityTypes"
+                              :key="'new-' + e.id"
+                              :label="`＋ ${e.entityName}`"
+                              :value="`${NEW_TYPED_PREFIX}${e.entityName}`"
+                            />
+                          </el-option-group>
+                          <el-option label="＋ 不限类型实体" :value="NEW_UNTYPED" />
                         </el-select>
                       </div>
                       <div class="f">
@@ -237,30 +241,30 @@
                     <!-- 关系 -->
                     <div v-else-if="c.kind === 'relation'" class="fields">
                       <div class="f">
-                        <span class="f-label">从</span>
+                        <span class="f-label">头实体</span>
                         <el-select
                           :model-value="c.head"
                           class="w-var"
-                          placeholder="起点实体"
-                          @change="(v: string) => onVarChange(c, 'head', v)"
+                          placeholder="选择或新建头实体"
+                          @change="(v: string) => onEntityPick(c, 'head', v)"
                         >
-                          <el-option
-                            v-for="v in varList"
-                            :key="v.value"
-                            :label="v.label"
-                            :value="v.value"
-                          />
-                          <el-option label="＋ 新增实体" value="__new__" />
-                        </el-select>
-                      </div>
-                      <div class="f">
-                        <el-select
-                          v-model="c.direction"
-                          class="w-dir"
-                          @change="(v: string) => (c.direction = v as 'out' | 'in')"
-                        >
-                          <el-option label="指向" value="out" />
-                          <el-option label="被指向" value="in" />
+                          <el-option-group v-if="varList.length" label="已有实体">
+                            <el-option
+                              v-for="v in varList"
+                              :key="v.value"
+                              :label="v.label"
+                              :value="v.value"
+                            />
+                          </el-option-group>
+                          <el-option-group label="新建指定类型实体">
+                            <el-option
+                              v-for="e in entityTypes"
+                              :key="'new-' + e.id"
+                              :label="`＋ ${e.entityName}`"
+                              :value="`${NEW_TYPED_PREFIX}${e.entityName}`"
+                            />
+                          </el-option-group>
+                          <el-option label="＋ 不限类型实体" :value="NEW_UNTYPED" />
                         </el-select>
                       </div>
                       <div class="f">
@@ -281,20 +285,30 @@
                         </el-select>
                       </div>
                       <div class="f">
-                        <span class="f-label">→</span>
+                        <span class="f-label">→ 尾实体</span>
                         <el-select
                           :model-value="c.tail"
                           class="w-var"
-                          placeholder="终点实体"
-                          @change="(v: string) => onVarChange(c, 'tail', v)"
+                          placeholder="选择或新建尾实体"
+                          @change="(v: string) => onEntityPick(c, 'tail', v)"
                         >
-                          <el-option
-                            v-for="v in varList"
-                            :key="v.value"
-                            :label="v.label"
-                            :value="v.value"
-                          />
-                          <el-option label="＋ 新增实体" value="__new__" />
+                          <el-option-group v-if="varList.length" label="已有实体">
+                            <el-option
+                              v-for="v in varList"
+                              :key="v.value"
+                              :label="v.label"
+                              :value="v.value"
+                            />
+                          </el-option-group>
+                          <el-option-group label="新建指定类型实体">
+                            <el-option
+                              v-for="e in entityTypes"
+                              :key="'new-' + e.id"
+                              :label="`＋ ${e.entityName}`"
+                              :value="`${NEW_TYPED_PREFIX}${e.entityName}`"
+                            />
+                          </el-option-group>
+                          <el-option label="＋ 不限类型实体" :value="NEW_UNTYPED" />
                         </el-select>
                       </div>
                     </div>
@@ -423,11 +437,11 @@
                     <template v-else>
                       <div class="fields">
                         <div class="f">
-                          <span class="f-label">从</span>
+                          <span class="f-label">头实体</span>
                           <el-select
                             :model-value="a.head"
                             class="w-var"
-                            placeholder="起点实体"
+                            placeholder="头实体"
                             @change="(v: string) => onVarChange(a, 'head', v)"
                           >
                             <el-option
@@ -436,7 +450,6 @@
                               :label="v.label"
                               :value="v.value"
                             />
-                            <el-option label="＋ 新增实体" value="__new__" />
                           </el-select>
                         </div>
                         <div class="f">
@@ -444,11 +457,11 @@
                           <el-input v-model="a.predicate" class="w-pred" placeholder="关系名，如 需反制" />
                         </div>
                         <div class="f">
-                          <span class="f-label">→</span>
+                          <span class="f-label">→ 尾实体</span>
                           <el-select
                             :model-value="a.tail"
                             class="w-var"
-                            placeholder="终点实体"
+                            placeholder="尾实体"
                             @change="(v: string) => onVarChange(a, 'tail', v)"
                           >
                             <el-option
@@ -457,7 +470,6 @@
                               :label="v.label"
                               :value="v.value"
                             />
-                            <el-option label="＋ 新增实体" value="__new__" />
                           </el-select>
                         </div>
                         <div class="f">
@@ -565,7 +577,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Refresh, Delete, Plus, SetUp } from '@element-plus/icons-vue'
 import {
@@ -664,7 +676,6 @@ interface CondForm {
   head: string
   predicate: string
   tail: string
-  direction: 'out' | 'in'
   asOf: string
   fromTime: string
   toTime: string
@@ -688,12 +699,12 @@ const KINDS: { value: Kind; label: string }[] = [
 ]
 
 const OPS = [
-  { value: '=', label: '等于' },
-  { value: '!=', label: '不等于' },
-  { value: '>', label: '大于' },
-  { value: '>=', label: '不小于' },
-  { value: '<', label: '小于' },
-  { value: '<=', label: '不大于' },
+  { value: '=', label: '=' },
+  { value: '!=', label: '≠' },
+  { value: '>', label: '>' },
+  { value: '>=', label: '≥' },
+  { value: '<', label: '<' },
+  { value: '<=', label: '≤' },
   { value: 'contains', label: '包含' }
 ]
 
@@ -710,6 +721,10 @@ const nextUid = () => ++uidSeed
 /* ============ 变量 ============ */
 
 const norm = (v: string) => (v ? (v.startsWith('?') ? v : '?' + v) : '')
+
+/** 实体下拉里「新建」选项的占位值前缀 */
+const NEW_TYPED_PREFIX = '__new_type__:'
+const NEW_UNTYPED = '__new_untyped__'
 
 /** 条件中声明的全部实体变量（按出现顺序） */
 const varList = computed<{ value: string; label: string }[]>(() => {
@@ -733,7 +748,7 @@ const varList = computed<{ value: string; label: string }[]>(() => {
   }
 
   const total: Record<string, number> = {}
-  const bases = order.map((v) => typeOf[v] || '实体')
+  const bases = order.map((v) => typeOf[v] || '任意类型实体')
   bases.forEach((b) => (total[b] = (total[b] || 0) + 1))
 
   const seen: Record<string, number> = {}
@@ -758,21 +773,6 @@ const entityTypeOf = (v: string) => {
   return c?.entityType || ''
 }
 
-/** 已被 entity_type 定义过类型的变量 */
-const typedVars = computed<Record<string, string>>(() => {
-  const m: Record<string, string> = {}
-  conditions.value.forEach((c) => {
-    if (c.kind === 'entity_type' && c.entityType) m[norm(c.varName)] = c.entityType
-  })
-  return m
-})
-
-function entityVarOptions(current: string) {
-  return varList.value.filter(
-    (v) => !typedVars.value[v.value] || v.value === norm(current)
-  )
-}
-
 function newVarName(): string {
   const used = new Set(varList.value.map((v) => v.value))
   for (let i = 0; i < 26; i++) {
@@ -782,12 +782,51 @@ function newVarName(): string {
   return '?v' + Date.now()
 }
 
+// 只有一个实体时，属性条件自动绑定到它，无需再选实体
+watch(
+  () => varList.value.map((v) => v.value),
+  (vars) => {
+    if (vars.length !== 1) return
+    conditions.value.forEach((c) => {
+      if (c.kind === 'property' && norm(c.varName) !== vars[0]) {
+        c.varName = vars[0]
+      }
+    })
+  }
+)
+
 function onVarChange(
   target: any,
   field: 'varName' | 'head' | 'tail',
   value: string
 ) {
-  target[field] = value === '__new__' ? newVarName() : value
+  target[field] = value
+}
+
+/**
+ * 条件里的实体选择：已有实体直接引用；
+ * 新建指定类型实体时自动在条件链补一条实体类型条件并生成新变量；
+ * 新建不限类型实体时直接生成无类型变量（引擎按任意类型匹配）。
+ */
+function onEntityPick(target: CondForm, field: 'varName' | 'head' | 'tail', value: string) {
+  if (value === NEW_UNTYPED) {
+    target[field] = newVarName()
+    return
+  }
+  if (value.startsWith(NEW_TYPED_PREFIX)) {
+    const entityType = value.slice(NEW_TYPED_PREFIX.length)
+    const varName = newVarName()
+    const cond: CondForm = { ...blankCond('entity_type'), varName, entityType }
+    const idx = conditions.value.findIndex((x) => x.uid === target.uid)
+    if (idx >= 0) {
+      conditions.value.splice(idx, 0, cond)
+    } else {
+      conditions.value.push(cond)
+    }
+    target[field] = varName
+    return
+  }
+  target[field] = value
 }
 
 /* ============ 条件增删 ============ */
@@ -805,7 +844,6 @@ function blankCond(kind: Kind = 'entity_type'): CondForm {
     head: '',
     predicate: '',
     tail: '',
-    direction: 'out',
     asOf: '',
     fromTime: '',
     toTime: ''
@@ -815,10 +853,10 @@ function blankCond(kind: Kind = 'entity_type'): CondForm {
 function addCondition(kind: Kind = 'entity_type') {
   const c = blankCond(kind)
   if (kind === 'entity_type') c.varName = newVarName()
-  if (kind === 'property') c.varName = varList.value[0]?.value || newVarName()
+  if (kind === 'property') c.varName = varList.value[0]?.value || ''
   if (kind === 'relation') {
-    c.head = varList.value[0]?.value || newVarName()
-    c.tail = varList.value[1]?.value || newVarName()
+    c.head = varList.value[0]?.value || ''
+    c.tail = varList.value[1]?.value || ''
   }
   conditions.value.push(c)
 }
@@ -832,12 +870,17 @@ function changeKind(c: CondForm, kind: Kind) {
   c.kind = kind
   c.raw = {}
   if (kind === 'entity_type') {
-    if (!c.varName) c.varName = newVarName()
+    // 实体类型条件各自声明一个实体；若沿用的变量已被其他实体类型条件声明，则改用新变量
+    const n = norm(c.varName)
+    const declaredElsewhere = !!n && conditions.value.some(
+      (x) => x.uid !== c.uid && x.kind === 'entity_type' && norm(x.varName) === n
+    )
+    if (!n || declaredElsewhere) c.varName = newVarName()
   } else if (kind === 'property') {
-    if (!c.varName) c.varName = varList.value[0]?.value || newVarName()
+    if (!c.varName) c.varName = varList.value[0]?.value || ''
   } else if (kind === 'relation') {
-    if (!c.head) c.head = varList.value[0]?.value || newVarName()
-    if (!c.tail) c.tail = varList.value[1]?.value || newVarName()
+    if (!c.head) c.head = varList.value[0]?.value || ''
+    if (!c.tail) c.tail = varList.value[1]?.value || ''
   }
 }
 
@@ -918,9 +961,11 @@ const problems = computed<string[]>(() => {
         }
       }
     } else {
-      if (!a.head) out.push(`动作 ${n}：推导起点还没选`)
+      if (!a.head) out.push(`动作 ${n}：推导头实体还没选`)
+      else if (!declared.has(norm(a.head))) out.push(`动作 ${n}：推导头实体引用了未定义的实体「${a.head}」`)
       if (!a.predicate.trim()) out.push(`动作 ${n}：推导谓词还没填`)
-      if (!a.tail) out.push(`动作 ${n}：推导终点还没选`)
+      if (!a.tail) out.push(`动作 ${n}：推导尾实体还没选`)
+      else if (!declared.has(norm(a.tail))) out.push(`动作 ${n}：推导尾实体引用了未定义的实体「${a.tail}」`)
     }
   })
 
@@ -933,10 +978,19 @@ interface Part { t: string; k?: 'tok' | 'op' }
 
 function condParts(c: CondForm): Part[] {
   if (c.kind === 'entity_type') {
+    // 自然语言里明确写出实体类型；同类型多个实体用 A/B 区分
+    if (!c.entityType) {
+      return [
+        { t: varLabel(c.varName), k: 'tok' },
+        { t: ' 类型未选' }
+      ]
+    }
+    const label = varLabel(c.varName)
+    const suffix = label.startsWith(c.entityType) ? label.slice(c.entityType.length).trim() : ''
     return [
-      { t: varLabel(c.varName), k: 'tok' },
-      { t: ' 是 ' },
-      { t: c.entityType || '未选类型', k: 'tok' }
+      { t: '存在 类型为 ', k: 'op' },
+      { t: c.entityType, k: 'tok' },
+      { t: ` 的实体${suffix ? ` ${suffix}` : ''}` }
     ]
   }
   if (c.kind === 'property') {
@@ -949,13 +1003,10 @@ function condParts(c: CondForm): Part[] {
     ]
   }
   if (c.kind === 'relation') {
-    // 统一按图上的实际指向展示：起点 → 谓词 → 终点
-    const from = c.direction === 'in' ? c.tail : c.head
-    const to = c.direction === 'in' ? c.head : c.tail
     return [
-      { t: varLabel(from), k: 'tok' },
+      { t: varLabel(c.head), k: 'tok' },
       { t: ` → ${c.predicate || '未填关系'} → `, k: 'op' },
-      { t: varLabel(to), k: 'tok' }
+      { t: varLabel(c.tail), k: 'tok' }
     ]
   }
   const time = c.asOf || [c.fromTime, c.toTime].filter(Boolean).join(' 至 ')
@@ -996,7 +1047,7 @@ function condParams(c: CondForm): Record<string, any> {
       head: c.head,
       predicate: c.predicate,
       tail: c.tail,
-      direction: c.direction
+      direction: 'out'
     }
   } else {
     base = {}
@@ -1076,6 +1127,10 @@ function safeParseParams(p: unknown): Record<string, any> {
 function fromDetail(d: any): CondForm {
   const p = safeParseParams(d.params)
   const kind = (d.kind || 'entity_type') as Kind
+  const rawHead = norm(p.head || '')
+  const rawTail = norm(p.tail || '')
+  // 历史数据里的「被指向」统一换成头尾互换，界面只表达 头实体 → 尾实体
+  const reversed = p.direction === 'in'
   return {
     uid: nextUid(),
     kind,
@@ -1085,10 +1140,9 @@ function fromDetail(d: any): CondForm {
     attr: String(p.attr || ''),
     op: String(p.op || '='),
     value: p.value === undefined || p.value === null ? '' : String(p.value),
-    head: norm(p.head || ''),
+    head: reversed ? rawTail : rawHead,
     predicate: String(p.predicate || ''),
-    tail: norm(p.tail || ''),
-    direction: p.direction === 'in' ? 'in' : 'out',
+    tail: reversed ? rawHead : rawTail,
     asOf: String(p.as_of || ''),
     fromTime: String(p.from_time || ''),
     toTime: String(p.to_time || '')
@@ -1301,11 +1355,6 @@ onMounted(() => {
 .name-input {
   flex: 1;
 }
-.name-input :deep(.el-input__inner) {
-  height: 40px;
-  font-size: 16px;
-  font-weight: 600;
-}
 .priority-box {
   display: flex;
   align-items: center;
@@ -1490,6 +1539,29 @@ onMounted(() => {
 .w-type {
   width: 160px;
 }
+.entity-alias {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.entity-alias.is-pending {
+  background: var(--bg-soft);
+  color: var(--text-3);
+  font-weight: 400;
+}
+.entity-ref {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-1);
+  white-space: nowrap;
+}
 .w-attr {
   width: 130px;
 }
@@ -1498,9 +1570,6 @@ onMounted(() => {
 }
 .w-value {
   width: 128px;
-}
-.w-dir {
-  width: 84px;
 }
 .w-pred {
   width: 140px;

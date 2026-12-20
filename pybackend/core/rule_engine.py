@@ -311,16 +311,16 @@ class RuleEngine:
                 if p.get("as_of"):
                     k = f"asof_{idx}"
                     params[k] = p["as_of"]
-                    wheres.append(f"({rvar}.vt_from = '' OR {rvar}.vt_from <= ${k})")
-                    wheres.append(f"({rvar}.vt_to = '' OR {rvar}.vt_to >= ${k})")
+                    wheres.append(f"(coalesce({rvar}.vt_from, '') = '' OR {rvar}.vt_from <= ${k})")
+                    wheres.append(f"(coalesce({rvar}.vt_to, '') = '' OR {rvar}.vt_to >= ${k})")
                 if p.get("from_time"):
                     k = f"from_{idx}"
                     params[k] = p["from_time"]
-                    wheres.append(f"({rvar}.vt_to = '' OR {rvar}.vt_to >= ${k})")
+                    wheres.append(f"(coalesce({rvar}.vt_to, '') = '' OR {rvar}.vt_to >= ${k})")
                 if p.get("to_time"):
                     k = f"to_{idx}"
                     params[k] = p["to_time"]
-                    wheres.append(f"({rvar}.vt_from = '' OR {rvar}.vt_from <= ${k})")
+                    wheres.append(f"(coalesce({rvar}.vt_from, '') = '' OR {rvar}.vt_from <= ${k})")
             else:
                 raise ValueError(f"不支持的条件类型: {kind!r}")
             idx += 1

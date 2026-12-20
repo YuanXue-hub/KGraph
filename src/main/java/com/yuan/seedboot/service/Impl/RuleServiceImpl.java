@@ -40,6 +40,15 @@ public class RuleServiceImpl extends ServiceImpl<RuleMapper, Rule> implements Ru
     /** 动作中的变量占位符（?t / ?asset），与 rule_engine._PLACEHOLDER_RE 保持一致 */
     private static final Pattern PLACEHOLDER_PATTERN = Pattern.compile("\\?[A-Za-z_]\\w*");
 
+    /** 变量名格式：? 开头，与 rule_engine._VAR_RE 保持一致 */
+    private static final Pattern VAR_PATTERN = Pattern.compile("^\\?[A-Za-z_][A-Za-z0-9_]*$");
+
+    private static final Set<String> CONDITION_KINDS = Set.of("entity_type", "property", "relation", "temporal");
+
+    private static final Set<String> PROPERTY_OPS = Set.of("==", "=", "!=", ">", ">=", "<", "<=", "contains");
+
+    private static final Set<String> ACTION_KINDS = Set.of("recommend", "derive_relation");
+
     @Resource
     private RuleConditionMapper ruleConditionMapper;
 
@@ -180,13 +189,64 @@ public class RuleServiceImpl extends ServiceImpl<RuleMapper, Rule> implements Ru
         }
     }
 
+    /**
+     * 条件结构与变量校验，规则与 rule_engine.build_query 保持一致，
+     * 避免非法规则入库后在推理时抛错导致整轮推演失败。
+     */
     private void validateConditions(List<RuleConditionRequest> conditions) {
         if (CollUtil.isEmpty(conditions)) {
             return;
         }
-        for (RuleConditionRequest c : conditions) {
-            ThrowUtils.throwIf(!isValidJson(c.getParams()), ErrorCode.PARAMS_ERROR,
-                    "条件参数 JSON 非法: " + c.getParams());
+        Set<String> typedVars = new HashSet<>();
+        boolean hasRelation = false;
+        for (int i = 0; i < conditions.size(); i++) {
+            RuleConditionRequest c = conditions.get(i);
+            String label = "条件 " + (i + 1) + "：";
+            ThrowUtils.throwIf(c == null, ErrorCode.PARAMS_ERROR, label + "不能为空");
+            String kind = StrUtil.trim(c.getKind());
+            ThrowUtils.throwIf(!CONDITION_KINDS.contains(kind), ErrorCode.PARAMS_ERROR,
+                    label + "不支持的条件类型 " + c.getKind());
+            JSONObject params = parseParams(c.getParams(), label);
+            if ("entity_type".equals(kind)) {
+                String var = requireVar(c.getVarName(), label + "变量名");
+                ThrowUtils.throwIf(!typedVars.add(var), ErrorCode.PARAMS_ERROR,
+                        label + "变量 " + var + " 被重复声明为实体类型");
+                ThrowUtils.throwIf(StrUtil.isBlank(params.getStr("type")), ErrorCode.PARAMS_ERROR,
+                        label + "实体类型不能为空");
+            } else if ("property".equals(kind)) {
+                requireVar(c.getVarName(), label + "变量名");
+                ThrowUtils.throwIf(StrUtil.isBlank(params.getStr("attr")), ErrorCode.PARAMS_ERROR,
+                        label + "属性名不能为空");
+                String op = ObjUtil.defaultIfNull(params.getStr("op"), "=");
+                ThrowUtils.throwIf(!PROPERTY_OPS.contains(op), ErrorCode.PARAMS_ERROR,
+                        label + "不支持的属性比较操作符 " + op);
+            } else if ("relation".equals(kind)) {
+                hasRelation = true;
+                requireVar(params.getStr("head"), label + "关系起点");
+                requireVar(params.getStr("tail"), label + "关系终点");
+                ThrowUtils.throwIf(StrUtil.isBlank(params.getStr("predicate")), ErrorCode.PARAMS_ERROR,
+                        label + "关系谓词不能为空");
+                String direction = params.getStr("direction");
+                ThrowUtils.throwIf(StrUtil.isNotBlank(direction)
+                                && !"out".equals(direction) && !"in".equals(direction),
+                        ErrorCode.PARAMS_ERROR, label + "关系方向只能是 out 或 in");
+                Object hops = params.get("hops");
+                if (hops != null) {
+                    int h;
+                    try {
+                        h = Integer.parseInt(String.valueOf(hops).trim());
+                    } catch (NumberFormatException e) {
+                        h = 0;
+                    }
+                    ThrowUtils.throwIf(h < 1, ErrorCode.PARAMS_ERROR, label + "多跳 hops 必须是 >= 1 的整数");
+                }
+            } else if ("temporal".equals(kind)) {
+                ThrowUtils.throwIf(!hasRelation, ErrorCode.PARAMS_ERROR,
+                        label + "时间条件必须放在关系条件之后");
+                ThrowUtils.throwIf(StrUtil.isAllBlank(params.getStr("as_of"),
+                                params.getStr("from_time"), params.getStr("to_time")),
+                        ErrorCode.PARAMS_ERROR, label + "至少需要 as_of / from_time / to_time 之一");
+            }
         }
     }
 
@@ -201,13 +261,43 @@ public class RuleServiceImpl extends ServiceImpl<RuleMapper, Rule> implements Ru
             ThrowUtils.throwIf(a.getConfidence() != null
                             && (a.getConfidence() < 0 || a.getConfidence() > 1),
                     ErrorCode.PARAMS_ERROR, "置信度必须在 0~1 之间");
-            if ("recommend".equals(a.getKind())) {
+            String kind = StrUtil.trim(a.getKind());
+            ThrowUtils.throwIf(!ACTION_KINDS.contains(kind), ErrorCode.PARAMS_ERROR,
+                    "不支持的动作类型 " + a.getKind());
+            if ("recommend".equals(kind)) {
+                ThrowUtils.throwIf(StrUtil.isBlank(a.getContent()), ErrorCode.PARAMS_ERROR,
+                        "建议文案不能为空");
                 validatePlaceholders(a.getContent(), conditionVars, "建议文案");
-            } else if ("derive_relation".equals(a.getKind())) {
+            } else {
+                requireVar(a.getHead(), "推导关系头");
+                requireVar(a.getTail(), "推导关系尾");
+                ThrowUtils.throwIf(StrUtil.isBlank(a.getPredicate()), ErrorCode.PARAMS_ERROR,
+                        "推导关系谓词不能为空");
                 validatePlaceholders(a.getHead(), conditionVars, "关系头");
                 validatePlaceholders(a.getTail(), conditionVars, "关系尾");
             }
         }
+    }
+
+    /** 校验变量名格式（? 开头）并返回去空白后的变量名。 */
+    private String requireVar(String raw, String label) {
+        String var = StrUtil.trim(raw);
+        ThrowUtils.throwIf(StrUtil.isBlank(var), ErrorCode.PARAMS_ERROR, label + "不能为空");
+        ThrowUtils.throwIf(!VAR_PATTERN.matcher(var).matches(), ErrorCode.PARAMS_ERROR,
+                label + "格式非法（需以 ? 开头，如 ?a）：" + raw);
+        return var;
+    }
+
+    private JSONObject parseParams(String paramsText, String label) {
+        ThrowUtils.throwIf(StrUtil.isBlank(paramsText), ErrorCode.PARAMS_ERROR, label + "参数不能为空");
+        JSONObject obj;
+        try {
+            obj = JSONUtil.parseObj(paramsText);
+        } catch (Exception e) {
+            obj = null;
+        }
+        ThrowUtils.throwIf(obj == null, ErrorCode.PARAMS_ERROR, label + "参数 JSON 非法：" + paramsText);
+        return obj;
     }
 
     /**
@@ -270,18 +360,6 @@ public class RuleServiceImpl extends ServiceImpl<RuleMapper, Rule> implements Ru
             String ph = m.group();
             ThrowUtils.throwIf(!conditionVars.contains(ph), ErrorCode.PARAMS_ERROR,
                     label + "引用了未声明的变量 " + ph);
-        }
-    }
-
-    private boolean isValidJson(String params) {
-        if (StrUtil.isBlank(params)) {
-            return true;
-        }
-        try {
-            JSONUtil.parse(params);
-            return true;
-        } catch (Exception e) {
-            return false;
         }
     }
 

@@ -68,10 +68,33 @@ class MysqlClient:
                   COMMENT='会话元数据（AI生成标题等）';
                 """
             )
+            cursor.execute(
+                """
+                CREATE TABLE IF NOT EXISTS chat_tool_call (
+                    id           BIGINT        NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                    sessionId    VARCHAR(64)   CHARACTER SET utf8mb4
+                                                COLLATE utf8mb4_unicode_ci NOT NULL,
+                    turnId       BIGINT        NULL COMMENT '所属轮次（= chat_history 中该轮 user 消息的 id）',
+                    toolName     VARCHAR(128)  NOT NULL COMMENT '工具名',
+                    args         JSON          NULL COMMENT '入参',
+                    result       MEDIUMTEXT    NULL COMMENT '出参/返回文本',
+                    status       VARCHAR(16)   NOT NULL DEFAULT 'running' COMMENT 'running/done/error',
+                    errorMessage VARCHAR(512)  NULL COMMENT '失败信息',
+                    durationMs   INT           NULL COMMENT '耗时毫秒',
+                    userId       BIGINT        NOT NULL,
+                    createTime   DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    isDelete     TINYINT       NOT NULL DEFAULT 0,
+                    INDEX idx_session_turn (sessionId, turnId)
+                ) ENGINE=InnoDB
+                  DEFAULT CHARSET=utf8mb4
+                  COLLATE=utf8mb4_unicode_ci
+                  COMMENT='智能问答工具调用记录';
+                """
+            )
         self.connection.commit()
 
-    def add_message(self, role: str, session_id: str, content: str, user_id: int) -> None:
-        """写入一条对话消息到 chat_history 表。"""
+    def add_message(self, role: str, session_id: str, content: str, user_id: int) -> int:
+        """写入一条对话消息到 chat_history 表，返回自增 id（作为该轮的 turnId 来源）。"""
         self._ensure_connection()
         with self.connection.cursor() as cursor:
             cursor.execute(
@@ -80,6 +103,44 @@ class MysqlClient:
                 (content, role, session_id, user_id),
             )
             self.connection.commit()
+            return int(cursor.lastrowid)
+
+    def get_latest_turn_id(self, session_id: str) -> Optional[int]:
+        """获取会话最近一条 user 消息的 id，作为恢复（resume）阶段的轮次归属。"""
+        self._ensure_connection()
+        with self.connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT MAX(id) AS tid FROM chat_history "
+                "WHERE sessionId = %s AND messageType = 'user' AND isDelete = 0",
+                (session_id,),
+            )
+            row = cursor.fetchone()
+            return int(row["tid"]) if row and row.get("tid") is not None else None
+
+    def add_tool_call(self, session_id: str, turn_id: int, tool_name: str, args: str,
+                      user_id: int, status: str = "running", result: Optional[str] = None,
+                      duration_ms: Optional[int] = None) -> int:
+        """插入一条工具调用记录，返回自增 id。"""
+        self._ensure_connection()
+        with self.connection.cursor() as cursor:
+            cursor.execute(
+                "INSERT INTO chat_tool_call "
+                "(sessionId, turnId, toolName, args, result, status, durationMs, userId) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+                (session_id, turn_id, tool_name, args, result, status, duration_ms, user_id),
+            )
+            return int(cursor.lastrowid)
+
+    def update_tool_call(self, tool_call_id: int, status: str, result: Optional[str] = None,
+                         error_message: Optional[str] = None, duration_ms: Optional[int] = None) -> None:
+        """更新工具调用记录的状态/结果/耗时/错误。"""
+        self._ensure_connection()
+        with self.connection.cursor() as cursor:
+            cursor.execute(
+                "UPDATE chat_tool_call SET status = %s, result = %s, errorMessage = %s, "
+                "durationMs = %s WHERE id = %s",
+                (status, result, error_message, duration_ms, tool_call_id),
+            )
 
     def get_history(self, session_id: str, limit: int = 50) -> List[Dict[str, str]]:
         """获取历史消息（按时间正序，用于降级恢复到 Redis）。"""
@@ -225,20 +286,53 @@ class MysqlClient:
 
 
     def get_session_messages(self, session_id: str) -> List[Dict[str, str]]:
-        """获取会话的完整消息列表（供前端展示历史对话）。"""
+        """获取会话的完整消息列表（供前端展示历史对话），并合并工具调用信息。
+
+        工具调用按 turnId 归属到该轮 user 消息之后的第一条 ai 消息下；
+        不返回空 running 记录之外的内容，历史加载时统一以 done/error 状态展示。
+        """
         self._ensure_connection()
         with self.connection.cursor() as cursor:
             cursor.execute(
-                "SELECT message, messageType FROM chat_history "
+                "SELECT id, message, messageType FROM chat_history "
                 "WHERE sessionId = %s AND isDelete = 0 "
-                "ORDER BY createTime ASC",
+                "ORDER BY id ASC",
                 (session_id,),
             )
-            rows = cursor.fetchall()
-            return [
-                {"role": row["messageType"], "content": row["message"]}
-                for row in rows
-            ]
+            history = cursor.fetchall()
+            cursor.execute(
+                "SELECT id, turnId, toolName, args, result, status, errorMessage, durationMs "
+                "FROM chat_tool_call "
+                "WHERE sessionId = %s AND isDelete = 0 "
+                "ORDER BY id ASC",
+                (session_id,),
+            )
+            calls = cursor.fetchall()
+
+        calls_by_turn: Dict[int, List[Dict]] = {}
+        for c in calls:
+            calls_by_turn.setdefault(c["turnId"], []).append(c)
+
+        messages: List[Dict[str, str]] = []
+        current_turn: Optional[int] = None
+        for row in history:
+            role = row["messageType"]
+            msg: Dict[str, str] = {"role": role, "content": row["message"]}
+            if role == "user":
+                current_turn = int(row["id"])
+            elif role == "ai" and current_turn is not None and current_turn in calls_by_turn:
+                msg["toolCalls"] = [
+                    {
+                        "tool": c["toolName"],
+                        "input": c["args"] or "",
+                        "output": c["result"] or "",
+                        "status": c["status"],
+                        "durationMs": c["durationMs"] or 0,
+                    }
+                    for c in calls_by_turn[current_turn]
+                ]
+            messages.append(msg)
+        return messages
 
     def get_sessions(self, user_id: int, limit: int = 50) -> List[Dict]:
         """获取指定用户的历史会话列表（按最近活跃时间倒序）。
