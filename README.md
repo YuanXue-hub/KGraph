@@ -166,13 +166,18 @@ KGraph/
 │   ├── main.py               # FastAPI 入口
 │   └── mcp_server.py         # MCP Server
 ├── sql/                      # MySQL 表结构与 Neo4j 约束
+├── docs/                     # 设计与部署文档
+│   ├── 01-设计文档/          # 架构、方案、部署指南
+│   ├── 02-数据与案例/        # 可公开的案例与测试数据
+│   └── skills/               # Agent Skill（如 ontology-modeler 本体建模助手）
+├── ontology-output/          # 本体建模产物（spec / OWL / 设计说明 / 校验报告）
 ├── docker/                   # 容器编排与配置
 │   └── config/               # config.json、application-local.yml
 ├── docker-compose.yml
 ├── Dockerfile                # Java
 ├── frontend/Dockerfile       # 前端（多阶段：node 构建 + nginx 运行）
 ├── pybackend/Dockerfile      # Python
-└── docs/                     # 设计与部署文档
+└── .gitignore                # 排除敏感配置、本地测试用例与工具目录
 ```
 
 ## 配置说明
@@ -187,6 +192,17 @@ KGraph/
 | `docker/config/application-local.yml` | Java 容器配置（外部地址） |
 
 本地开发用前两份（localhost），Docker 部署用后两份（host.docker.internal 或外部 IP），互不干扰。
+
+### 本地专用目录（不纳入版本库）
+
+以下目录由 `.gitignore` 排除，仅存在于本机，克隆仓库后不会出现，也不会因提交而上传：
+
+| 目录 | 用途 |
+|------|------|
+| `.trae/` | Trae 工具目录（含 `.trae/documents` 等本地工作产物） |
+| `test_cases/` | 本地联调用测试用例（如 `contract_dispute_001` 卷宗） |
+
+如需在本地复现 `test_cases/` 中的案例，请自行准备对应文件；仓库只保留 `docs/02-数据与案例` 下的可公开案例数据。
 
 ## 测试
 

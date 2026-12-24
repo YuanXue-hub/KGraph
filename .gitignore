@@ -81,5 +81,9 @@ Thumbs.db
 
 model_store/
 
-# trae 工具目录
+# trae 工具目录（含 .trae/documents 等本地工作产物）
 .trae/
+.trae/documents/
+
+# 本地测试用例目录（仅本机联调使用，不入库）
+test_cases/
