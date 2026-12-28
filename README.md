@@ -108,7 +108,7 @@ curl http://localhost/                    # 前端登录页
 
 # Java 主服务
 cp src/main/resources/application-local.example.yml src/main/resources/application-local.yml
-./mvnw spring-boot:run                    # http://localhost:8888/api
+mvn spring-boot:run                       # http://localhost:8888/api
 
 # Python 微服务
 cd pybackend
@@ -168,9 +168,8 @@ KGraph/
 ├── sql/                      # MySQL 表结构与 Neo4j 约束
 ├── docs/                     # 设计与部署文档
 │   ├── 01-设计文档/          # 架构、方案、部署指南
-│   ├── 02-数据与案例/        # 可公开的案例与测试数据
-│   └── skills/               # Agent Skill（如 ontology-modeler 本体建模助手）
-├── ontology-output/          # 本体建模产物（spec / OWL / 设计说明 / 校验报告）
+│   ├── 03-参考/              # 参考实现与脚本
+│   └── 05-实验与评估/        # 实验与评估文档
 ├── docker/                   # 容器编排与配置
 │   └── config/               # config.json、application-local.yml
 ├── docker-compose.yml
@@ -192,32 +191,6 @@ KGraph/
 | `docker/config/application-local.yml` | Java 容器配置（外部地址） |
 
 本地开发用前两份（localhost），Docker 部署用后两份（host.docker.internal 或外部 IP），互不干扰。
-
-### 本地专用目录（不纳入版本库）
-
-以下目录由 `.gitignore` 排除，仅存在于本机，克隆仓库后不会出现，也不会因提交而上传：
-
-| 目录 | 用途 |
-|------|------|
-| `.trae/` | Trae 工具目录（含 `.trae/documents` 等本地工作产物） |
-| `test_cases/` | 本地联调用测试用例（如 `contract_dispute_001` 卷宗） |
-
-如需在本地复现 `test_cases/` 中的案例，请自行准备对应文件；仓库只保留 `docs/02-数据与案例` 下的可公开案例数据。
-
-## 测试
-
-```bash
-# Java 单元测试（纯函数，不需要 MySQL / Neo4j / Redis）
-./mvnw -Dtest=ResultUtilsTest test
-./mvnw -Dtest=RuleValidationTest test      # 规则动作变量引用校验
-
-# Python 单元测试（不需要 LLM / Neo4j）
-cd pybackend
-python3 -m unittest test.test_splitter test.test_extraction_validator \
-  test.test_evaluation_intrinsic test.test_extraction_json -v
-```
-
-> `pybackend/test/test_rt_filter.py`、`test_semantica_eel.py` 是需要 Neo4j 或外部 Semantica 包的集成脚本，不纳入单元测试。
 
 ## License
 

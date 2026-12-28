@@ -137,7 +137,7 @@ const service: AxiosInstance = axios.create({
 
 ### 5.1 Java 主服务 —— `./Dockerfile`
 
-> `.gitignore` 排除了 `maven-wrapper.jar`，因此**不要**在镜像里用 `./mvnw`，直接使用官方 maven 镜像。
+> 项目未使用 Maven Wrapper，镜像构建直接使用官方 maven 镜像。
 
 ```dockerfile
 # ---------- 构建阶段 ----------
